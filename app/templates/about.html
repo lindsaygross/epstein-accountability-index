@@ -2,7 +2,6 @@
   Project: The Impunity Index
   Authors: Lindsay Gross, Shreya Mendi, Andrew Jin
   Advisor: Brinnae Bent, PhD
-  Claude chat: https://claude.ai/chat/f8744002-3279-48ab-9d9a-8efa1fdb1af1
   Built with Claude AI assistance
 -->
 <!DOCTYPE html>
@@ -10,281 +9,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | The Impunity Index</title>
+    <title>Method, ethics and disclaimers — The Impunity Index</title>
+    <meta name="description" content="How the Impunity Index is calculated, who is and is not scored, where the data comes from, and how to report an error.">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('impunity-theme');
+                if (t) document.documentElement.dataset.theme = t;
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-        .about-page {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 4rem 2rem 6rem;
-        }
-        .about-page h1 {
-            font-family: var(--font-heading);
-            font-size: 2.4rem;
-            font-weight: 700;
-            color: var(--text-accent);
-            margin-bottom: 0.5rem;
-        }
-        .about-page .subtitle {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            margin-bottom: 3rem;
-            line-height: 1.7;
-        }
-        .about-section {
-            margin-bottom: 3rem;
-        }
-        .about-section h2 {
-            font-family: var(--font-heading);
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-accent);
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        .about-section p, .about-section li {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 0.8rem;
-        }
-        .about-section ul {
-            list-style: none;
-            padding: 0;
-        }
-        .about-section ul li {
-            padding-left: 1.2rem;
-            position: relative;
-        }
-        .about-section ul li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.65em;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--accent-blue);
-        }
-        .disclaimer-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent-amber);
-            border-radius: var(--radius-sm);
-            padding: 1rem 1.2rem;
-            margin-bottom: 0.8rem;
-        }
-        .disclaimer-card strong {
-            color: var(--accent-amber);
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-        .disclaimer-card p {
-            margin-bottom: 0;
-            font-size: 0.85rem;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: var(--accent-blue);
-            text-decoration: none;
-            font-size: 0.85rem;
-            margin-bottom: 2rem;
-            transition: var(--transition);
-        }
-        .back-link:hover { opacity: 0.8; }
-        .pipeline-step {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 1rem 1.2rem;
-            margin-bottom: 0.6rem;
-        }
-        .pipeline-step strong {
-            color: var(--text-accent);
-            font-size: 0.88rem;
-        }
-        .ack-link {
-            color: var(--accent-cyan);
-            text-decoration: none;
-        }
-        .ack-link:hover { text-decoration: underline; }
-        .ethics-highlight {
-            background: rgba(59, 130, 246, 0.06);
-            border: 1px solid rgba(59, 130, 246, 0.15);
-            border-radius: var(--radius-sm);
-            padding: 1.2rem;
-            margin-top: 1rem;
-        }
-        .ethics-highlight p {
-            color: var(--text-primary);
-            font-size: 0.88rem;
-        }
-        @media (max-width: 600px) {
-            .score-comparison-grid {
-                grid-template-columns: 1fr !important;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-    <div class="about-page">
-        <a href="/" class="back-link">&larr; Back to Dashboard</a>
+    <header class="masthead">
+        <a class="wordmark" href="./"><span class="wordmark-bar" aria-hidden="true"></span>The Impunity Index</a>
+        <nav class="mast-nav" aria-label="Sections">
+            <a href="./#index">Index</a>
+            <a href="./#gap">The gap</a>
+            <a href="./#timeline">Since release</a>
+            <a href="./#network">Network</a>
+            <a href="./#models">Models</a>
+            <a href="about.html" class="current">Method</a>
+        </nav>
+        <div class="mast-tools"><a class="tool-btn" href="./">← Back to the index</a></div>
+    </header>
 
-        <h1>About the Impunity Index</h1>
-        <p class="subtitle">An NLP-powered research tool analyzing publicly released Epstein case documents to surface patterns of evidence density versus legal accountability.</p>
+    <main class="prose">
+        <p class="eyebrow">Method, ethics and disclaimers</p>
+        <h1>How to read the Impunity Index</h1>
+        <p class="dek">The index does not measure guilt. It measures the gap between how much documentary evidence exists about a person and what, if anything, happened to them.</p>
 
-        <!-- Section: Why We Created This -->
-        <div class="about-section">
-            <h2>Why We Created This</h2>
-            <p>Plenty of incredible work has been done mapping who shows up in the Epstein files. Journalists, researchers, and open-source communities have built searchable archives, entity graphs, and document indexes. But nobody had built a way for people to actually measure the gap between evidence and accountability. That is what the Impunity Index does.</p>
-            <p>It takes the documentary footprint of every named individual in the corpus and cross-references it against whether they ever faced real consequences. The result is a single, corpus-derived metric that quantifies impunity: high evidence plus low accountability equals a high impunity score. We built this because the data was public but the pattern was not visible. We wanted to make it visible.</p>
+        <div class="callout">
+            <p><strong>Inclusion does not imply wrongdoing.</strong> Many people named in the Epstein files were witnesses, were mentioned in passing, or had ordinary professional contact. A high score means a large paper trail and little recorded consequence. It is not an accusation, a prediction or a legal finding.</p>
         </div>
 
-        <!-- Section 1: What is the Impunity Index? -->
-        <div class="about-section">
-            <h2>What is the Impunity Index?</h2>
-            <p>The Impunity Index is an NLP-powered tool that analyzes publicly available Epstein court documents and government records to surface patterns of evidence density versus legal accountability.</p>
-            <p>Each individual in the dataset receives an <strong style="color:var(--text-accent)">Evidence Index</strong> (0&ndash;10) based on how frequently and severely they appear across the document corpus. This is multiplied by a <strong style="color:var(--text-accent)">Consequence Modifier</strong> based on whether they faced legal consequences, producing a final <strong style="color:var(--text-accent)">Impunity Index</strong> score.</p>
-            <p>The goal is simple: make it easier to see who had the most evidence against them and whether anything happened as a result. The gap between evidence and consequences is what we call impunity.</p>
+        <h2>Why we built it</h2>
+        <p>Journalists, researchers and open-source communities have built searchable archives, entity graphs and document indexes of the Epstein files. Nobody had built a way to measure the distance between evidence and accountability. The data was public, but the pattern was not visible. We wanted to make it visible.</p>
+
+        <h2>The score</h2>
+        <p>Each scored person gets an <strong>evidence index</strong> from 0 to 10, calculated from the documents alone. That number is multiplied by a <strong>consequence modifier</strong> to give the impunity index.</p>
+        <table>
+            <thead><tr><th>Consequence</th><th>What counts</th><th>Modifier</th></tr></thead>
+            <tbody>
+                <tr><td>None</td><td>No consequence connected to Epstein on record</td><td class="num">× 1.3 (capped at 10)</td></tr>
+                <tr><td>Soft</td><td>Resigned or was removed, lost titles, fined by a regulator, sued or settled, formally investigated, or arrested without charge</td><td class="num">× 1.0</td></tr>
+                <tr><td>Hard</td><td>Criminally charged, convicted or imprisoned</td><td class="num">× 0.7</td></tr>
+            </tbody>
+        </table>
+        <p>Consequences that have nothing to do with Epstein are not counted. An arrest is not a charge, and a charge is not a conviction; profile text says which applies.</p>
+
+        <div class="examples">
+            <article>
+                <p class="eyebrow">Hard consequence</p>
+                <span class="score">6.6</span>
+                <h3>Jeffrey Epstein</h3>
+                <p>One of the largest evidence footprints in the corpus (9.5). He was arrested and charged, and died in federal custody. The modifier pulls the score down: the evidence was acted on.</p>
+            </article>
+            <article>
+                <p class="eyebrow">No consequence</p>
+                <span class="score crit">10.0</span>
+                <h3>A heavily documented name</h3>
+                <p>Someone with an evidence index of 8 or more and no recorded consequence reaches the cap. The score reflects the gap, not a judgment about what the documents mean.</p>
+            </article>
         </div>
+        <p>It is counterintuitive that Epstein scores lower than some of the people around him. That is the point of the measure.</p>
 
-        <!-- Section: Understanding the Score -->
-        <div class="about-section">
-            <h2>How to Read the Impunity Index</h2>
-            <p>The Impunity Index does not measure guilt. It measures the gap between documentary evidence and legal accountability. A high score means the evidence outpaced the consequences. Here is how that works in practice.</p>
+        <h3>What goes into the evidence index</h3>
+        <ul>
+            <li>Number of emails and EFTA documents the person appears in</li>
+            <li>Mentions across the wider DOJ corpus</li>
+            <li>How often the name appears near case keywords</li>
+            <li>Legs recorded in the flight logs</li>
+            <li>Number of other people named in the same documents</li>
+            <li>Whether the name is in Epstein's contact book</li>
+        </ul>
+        <p>Features are log-scaled and capped at the 90th percentile so that a few very heavily documented people do not flatten everyone else.</p>
 
-            <div class="score-comparison-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.5rem;">
-                <!-- Epstein card -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:1.3rem;border-left:3px solid var(--color-high);">
-                    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.6rem;">
-                        <strong style="color:var(--text-accent);font-size:1rem;">Jeffrey Epstein</strong>
-                        <span style="font-family:var(--font-heading);font-size:1.6rem;font-weight:700;color:var(--color-high);">6.7</span>
-                    </div>
-                    <div style="margin-bottom:0.8rem;">
-                        <span style="display:inline-block;font-size:0.65rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.15rem 0.5rem;border-radius:3px;background:rgba(239,68,68,0.12);color:var(--color-critical);">Evidence: 9.5 / 10</span>
-                        <span style="display:inline-block;font-size:0.65rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.15rem 0.5rem;border-radius:3px;background:rgba(239,68,68,0.12);color:var(--accent-red);margin-left:0.3rem;">Tier 2: Convicted</span>
-                    </div>
-                    <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.7;margin:0;">Epstein has one of the highest evidence footprints in the entire corpus. But he was arrested, charged, and died in federal custody. The conviction modifier (x0.7) pulls his score down significantly. His score is not zero because the evidence density is extremely high, but the consequence meaningfully reduces his impunity.</p>
-                </div>
+        <h2 id="who">Who is scored, and who is not</h2>
+        <p>The source registry lists 1,263 names pulled automatically from the documents. Many are not usable: redaction markers, job titles, first names with no surname, protected witnesses. We publish a score only for identifiable people with a measurable footprint in the files.</p>
+        <p>A second group is <strong>listed for context and never scored</strong>: survivors and accusers, the police and prosecutors who investigated, judges, lawyers who appear because they represented a party, reporters who covered the case, and members of Congress who worked on the release. They are in the files because of what they did about Epstein or what was done to them. Ranking them for "impunity" would be wrong. The list lives in <code>data/processed/context_roles.json</code> in the repository and can be corrected there.</p>
 
-                <!-- Clinton card -->
-                <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:1.3rem;border-left:3px solid var(--color-critical);">
-                    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.6rem;">
-                        <strong style="color:var(--text-accent);font-size:1rem;">Bill Clinton</strong>
-                        <span style="font-family:var(--font-heading);font-size:1.6rem;font-weight:700;color:var(--color-critical);">10.0</span>
-                    </div>
-                    <div style="margin-bottom:0.8rem;">
-                        <span style="display:inline-block;font-size:0.65rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.15rem 0.5rem;border-radius:3px;background:rgba(239,68,68,0.12);color:var(--color-critical);">Evidence: 9.4 / 10</span>
-                        <span style="display:inline-block;font-size:0.65rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.15rem 0.5rem;border-radius:3px;background:rgba(71,85,105,0.15);color:var(--text-secondary);margin-left:0.3rem;">Tier 0: No consequence</span>
-                    </div>
-                    <p style="font-size:0.82rem;color:var(--text-secondary);line-height:1.7;margin:0;">Clinton appears frequently in the documents with significant evidence signals: 26+ documented flight legs, black book entry, and high keyword co-occurrence. He has faced no criminal charges or legal consequences related to the Epstein case. With no consequence modifier reduction, his raw evidence score translates almost directly into impunity.</p>
-                </div>
-            </div>
+        <h2>Where the data comes from</h2>
+        <ul>
+            <li>U.S. Department of Justice releases under the Epstein Files Transparency Act, data sets 8 to 12 (1,413,024 documents in our snapshot)</li>
+            <li>Court filings from <em>Giuffre v. Maxwell</em> and related cases</li>
+            <li>Publicly released flight logs and contact records</li>
+            <li>Published reporting from named news organisations, for consequences</li>
+        </ul>
+        <p>Scores are calculated from a snapshot of the corpus taken in March 2026. The DOJ has since removed and reposted some records, so a document link may no longer open. The EFTA number on each citation can be searched in the <a href="https://www.justice.gov/epstein" target="_blank" rel="noopener">DOJ Epstein library</a>.</p>
 
-            <p style="margin-top:1.2rem;font-size:0.88rem;color:var(--text-secondary);text-align:center;line-height:1.7;">
-                It is counterintuitive that Epstein's score is lower than some of his associates. That is exactly the point. <strong style="color:var(--text-accent);">The Impunity Index measures the gap, not the guilt. A high score means the evidence outpaced the consequences.</strong>
-            </p>
-        </div>
+        <h2>Keeping it current</h2>
+        <p>Consequence labels are checked against published reporting and each profile shows the date of the last check and links to the sources used. The "Since release" timeline on the home page follows the same rule: every entry carries a link. When reporting is thin or sources conflict, we leave a label unchanged.</p>
 
-        <!-- Section 2: How it works -->
-        <div class="about-section">
-            <h2>How It Works</h2>
-            <div class="pipeline-step">
-                <strong>1. Document Ingestion</strong>
-                <p>We process over 1.4 million pages from DOJ/EFTA releases, court filings, depositions, and publicly available Epstein case documents. Text is extracted programmatically from PDFs and organized into a searchable corpus.</p>
-            </div>
-            <div class="pipeline-step">
-                <strong>2. Entity Extraction</strong>
-                <p>Named Entity Recognition (spaCy) identifies mentions of individuals across the document corpus. Each person is linked to the specific documents where they appear, along with contextual information about the nature of each mention.</p>
-            </div>
-            <div class="pipeline-step">
-                <strong>3. Classification</strong>
-                <p>Three model families produce independent evidence signals: Logistic Regression on tabular NLP features, Random Forest with TF-IDF text features, and Sentence Transformers (all-MiniLM-L6-v2) combined with Support Vector Classification for semantic analysis. Legal-BERT was evaluated but failed due to insufficient training data &mdash; that failure is documented as a finding.</p>
-            </div>
-            <div class="pipeline-step">
-                <strong>4. Scoring</strong>
-                <p>The Evidence Index combines six features using log-scaled, percentile-capped normalization: email/EFTA document count, DOJ corpus mentions, keyword co-occurrence with incriminating terms, flight log entries, person-to-person connections, and black book presence. The ML Evidence Signals shown on each profile represent consensus across three model families, not a single model&rsquo;s output.</p>
-            </div>
-            <div class="pipeline-step">
-                <strong>5. Semantic Relevance</strong>
-                <p>Documents are scored for relevance using semantic similarity (sentence-transformer embeddings), not just keyword matching. A document containing detailed allegations scores higher than a passing name mention. Document summaries shown on profiles are extractive (first sentences of the source document) and should be verified against original source documents.</p>
-            </div>
-        </div>
+        <h2>The models</h2>
+        <p>We trained four classifiers on 66 hand-labelled people to test whether document features can predict who faces consequences: a majority baseline, logistic regression, a random forest with TF-IDF text features, and sentence embeddings with a support vector classifier. A fine-tuned Legal-BERT model failed for lack of data, and we report that result. None of the models is strong. Their outputs on profiles describe document patterns and should not be read as statements about a person.</p>
 
-        <!-- Section 3: Data Sources -->
-        <div class="about-section">
-            <h2>Data Sources</h2>
-            <ul>
-                <li>Court filings from <em>Giuffre v. Maxwell</em> and related cases</li>
-                <li>Department of Justice released documents (<a href="https://www.justice.gov/epstein" class="ack-link" target="_blank">justice.gov/epstein</a>)</li>
-                <li>Federal court records and unsealed depositions</li>
-                <li>Published investigative reporting from verified news sources</li>
-                <li>Publicly available flight logs and contact records</li>
-            </ul>
-            <div class="disclaimer-card" style="margin-top:1rem;">
-                <strong>Note on document links</strong>
-                <p>Some document links in the app may not resolve. Our DOJ document reference numbers (EFTA numbers) are accurate and can be used to look up the original documents on the <a href="https://www.justice.gov/epstein" class="ack-link" target="_blank">DOJ Epstein files page</a>.</p>
-            </div>
-        </div>
+        <h2>Limits you should know about</h2>
+        <h3>Automated extraction</h3>
+        <p>Text was pulled from PDFs by software. Handwriting, scanned images and some formats are missed. Names are matched automatically and can be confused with other people of the same name.</p>
+        <h3>Automated excerpts</h3>
+        <p>Document excerpts on profiles are selected by software and may be partial or out of context. Read the original before relying on one.</p>
+        <h3>An incomplete record</h3>
+        <p>The DOJ says it has released about 3.5 million pages of roughly 6 million it identified. What has not been released cannot be measured.</p>
+        <h3>Not legal advice</h3>
+        <p>This is an academic project for information only.</p>
 
-        <!-- Section 4: Important Disclaimers -->
-        <div class="about-section">
-            <h2>Important Disclaimers</h2>
-            <div class="disclaimer-card">
-                <strong>Inclusion does not imply guilt</strong>
-                <p>Many individuals referenced in the Epstein files appeared as witnesses, were mentioned in passing, or had legitimate professional relationships. Being named in a document does not indicate involvement in criminal activity.</p>
-            </div>
-            <div class="disclaimer-card">
-                <strong>AI-generated analysis</strong>
-                <p>Summaries, scores, and classifications are produced by machine learning models and may contain errors or misinterpretations. Always refer to the original source documents for authoritative information. The Impunity Index is a research tool, not a factual determination.</p>
-            </div>
-            <div class="disclaimer-card">
-                <strong>Not legal advice</strong>
-                <p>This site is for informational and academic purposes only and does not constitute legal advice or official legal analysis.</p>
-            </div>
-            <div class="disclaimer-card">
-                <strong>Data limitations</strong>
-                <p>All text was extracted programmatically from PDFs. Handwritten documents, image-embedded text, and certain file formats may not be fully captured. The dataset is not comprehensive &mdash; it represents the publicly released portion of Epstein case files.</p>
-            </div>
-            <div class="disclaimer-card">
-                <strong>Model inconsistencies</strong>
-                <p>Multiple models were used across the pipeline. While we use consensus scoring to mitigate this, scores are not perfect and should be interpreted as directional indicators, not precise measurements.</p>
-            </div>
-        </div>
+        <h2 id="corrections">Report an error</h2>
+        <p>If a label is wrong or out of date, a person is misidentified, or someone is scored who should be listed for context, please <a href="https://github.com/lindsaygross/epstein-accountability-index/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> with a link to a source. We will check it and correct the record.</p>
 
-        <!-- Section 5: Inspiration and Acknowledgments -->
-        <div class="about-section">
-            <h2>Inspiration &amp; Acknowledgments</h2>
-            <p>This project was built for Duke AIPI by <strong style="color:var(--text-accent)">Lindsay Gross</strong>, <strong style="color:var(--text-accent)">Shreya Mendi</strong>, and <strong style="color:var(--text-accent)">Andrew Jin</strong>.</p>
-            <p>We built on the shoulders of others who believed this information should be accessible to the public:</p>
-            <ul>
-                <li><a href="https://epsteinoverview.com" class="ack-link" target="_blank">Epstein Overview</a> &mdash; for pioneering the approach of making Epstein files accessible and searchable with AI-generated analysis, and for their transparent methodology</li>
-                <li><a href="https://jmail.world" class="ack-link" target="_blank">JMail World</a> &mdash; for their work organizing and surfacing Epstein-related documents</li>
-                <li>Open-source contributors: <a href="https://github.com/Surebob/epstein-files-downloader" class="ack-link" target="_blank">epstein-files-downloader</a>, <a href="https://github.com/yung-megafone/Epstein-Files" class="ack-link" target="_blank">Epstein-Files</a>, <a href="https://github.com/dBrogle/EpsteinProcessor" class="ack-link" target="_blank">EpsteinProcessor</a></li>
-            </ul>
-        </div>
+        <h2>Ethics</h2>
+        <p>Our aim is to make accountability visible, not to accuse. Everything here comes from records that are already public through court proceedings and government release. We designed the scoring to be reproducible: every score traces back to features anyone can recompute from the documents, and the code is open.</p>
 
-        <!-- Section 6: Ethics Statement -->
-        <div class="about-section">
-            <h2>Ethics Statement</h2>
-            <div class="ethics-highlight">
-                <p>Our goal is accountability transparency, not accusation.</p>
-                <p>We believe the public has a right to understand patterns in publicly released legal documents. These are court records, government filings, and depositions that have already been made public through legal proceedings and FOIA requests. We are not revealing private information &mdash; we are making existing public information more accessible and analyzable.</p>
-                <p>We designed the scoring methodology to be evidence-based and reproducible, not sensationalized. Every score traces back to specific document features that can be independently verified. We chose log-scaled, percentile-capped normalization specifically to avoid arbitrary score inflation.</p>
-                <p>We welcome scrutiny of our methodology and corrections to our data. If you find an error in our analysis or believe a score is miscalibrated, we want to know. The code is open-source and the methodology is documented.</p>
-            </div>
-        </div>
-    </div>
+        <h2>Credits</h2>
+        <p>Built at Duke by Lindsay Gross, Shreya Mendi and Andrew Jin, advised by Brinnae Bent, PhD. We are indebted to Epstein Overview and JMail World for organising the documents, and to the open-source tools epstein-files-downloader, Epstein-Files and EpsteinProcessor.</p>
+        <p><a href="https://docs.google.com/document/d/1wkXUOo-BXnn0kI2f1_4g1x1zsEUOykprVHxX1lAG3O8/edit?usp=sharing" target="_blank" rel="noopener">White paper</a> · <a href="https://youtu.be/9y8Qd8SjJng" target="_blank" rel="noopener">Demo video</a> · <a href="https://github.com/lindsaygross/epstein-accountability-index" target="_blank" rel="noopener">Code</a></p>
+    </main>
 
     <footer class="site-footer">
-        <p>Data sourced from publicly released DOJ/EFTA documents. Built with Python, Flask, scikit-learn, SentenceTransformers, D3.js, and Plotly.</p>
+        <div><p class="wordmark"><span class="wordmark-bar" aria-hidden="true"></span>The Impunity Index</p></div>
+        <nav aria-label="Project links"><a href="./">Back to the index</a></nav>
     </footer>
 </body>
 </html>

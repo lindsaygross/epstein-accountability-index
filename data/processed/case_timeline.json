@@ -1,0 +1,1177 @@
+{
+ "as_of": "2026-12-30",
+ "items": [
+  {
+   "date": "2025-04",
+   "headline": "Virginia Giuffre dies in Western Australia",
+   "detail": "Giuffre, one of the most prominent accusers of Epstein and of the former Prince Andrew, died by suicide at her farm in Western Australia, her family said. (Background: predates the Act.)",
+   "category": "survivors",
+   "people": [
+    "Virginia Giuffre"
+   ],
+   "sources": [
+    {
+     "outlet": "Yahoo News",
+     "title": "Virginia Giuffre, accuser of Jeffrey Epstein and Prince Andrew, dies by suicide: Family",
+     "url": "https://www.yahoo.com/news/virginia-giuffre-accuser-jeffrey-epstein-012700801.html",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "date": "2025-10-21",
+   "headline": "Giuffre's posthumous memoir 'Nobody's Girl' is published",
+   "detail": "The memoir, completed before her death, was published by Knopf on 21 October 2025. (Background: predates the Act.)",
+   "category": "survivors",
+   "people": [
+    "Virginia Giuffre"
+   ],
+   "sources": [
+    {
+     "outlet": "NPR via KPBS",
+     "title": "Virginia Giuffre recounts a lifetime of abuse in her memoir 'Nobody's Girl'",
+     "url": "https://www.kpbs.org/news/national/2025/10/20/virginia-giuffre-recounts-a-lifetime-of-abuse-in-her-memoir-nobodys-girl",
+     "date": "2025-10-20"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-14",
+   "headline": "Bondi assigns SDNY's Jay Clayton to examine Epstein ties of Democrats",
+   "detail": "After a public request from President Trump, the Attorney General asked the U.S. Attorney in Manhattan to look into Epstein's ties to Bill Clinton, Larry Summers, Reid Hoffman and JPMorgan. No outcome of that inquiry was found in later coverage.",
+   "category": "us_proceedings",
+   "people": [
+    "Pam Bondi",
+    "Jay Clayton",
+    "Bill Clinton",
+    "Larry Summers",
+    "Reid Hoffman"
+   ],
+   "sources": [
+    {
+     "outlet": "CNN",
+     "title": "Epstein investigation is latest test for US attorney Jay Clayton",
+     "url": "https://www.cnn.com/2025/11/15/politics/jay-clayton-sdny-epstein-investigation",
+     "date": "2025-11-15"
+    }
+   ]
+  },
+  {
+   "date": "2025-11-19",
+   "headline": "Epstein Files Transparency Act signed into law",
+   "detail": "The Act required the Justice Department to publish its unclassified Epstein records in searchable, downloadable form within 30 days, by 19 December 2025.",
+   "category": "release",
+   "people": [
+    "Donald Trump"
+   ],
+   "sources": [
+    {
+     "outlet": "GovInfo / U.S. Congress",
+     "title": "H.R. 4405 (enrolled) - Epstein Files Transparency Act",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr4405enr/pdf/BILLS-119hr4405enr.pdf",
+     "date": "2025-11"
+    },
+    {
+     "outlet": "NPR",
+     "title": "DOJ says it has met legal obligations with latest Epstein files release",
+     "url": "https://www.npr.org/2026/01/30/nx-s1-5694006/doj-says-it-has-met-legal-obligations-with-latest-epstein-files-release",
+     "date": "2026-01-30"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-19",
+   "headline": "DOJ posts first batch of files on the statutory deadline",
+   "detail": "The first release was partial and heavily redacted; CBS News counted at least 550 fully blacked-out pages. Co-sponsors of the Act said the release did not comply with the law.",
+   "category": "release",
+   "people": [
+    "Pam Bondi",
+    "Todd Blanche",
+    "Ro Khanna",
+    "Thomas Massie"
+   ],
+   "sources": [
+    {
+     "outlet": "NPR",
+     "title": "DOJ releases Epstein files and the first batch is short on new information",
+     "url": "https://npr.org/2025/12/19/nx-s1-5615152/epstein-files-release-trump-pam-bondi-democrats",
+     "date": "2025-12-19"
+    },
+    {
+     "outlet": "PBS NewsHour",
+     "title": "Justice Department begins releasing long-awaited Epstein investigation files",
+     "url": "https://www.pbs.org/newshour/nation/justice-department-begins-releasing-long-awaited-epstein-investigation-files",
+     "date": "2025-12-19"
+    },
+    {
+     "outlet": "CBS News",
+     "title": "Over 500 pages in Epstein files were entirely blacked out, CBS News finds",
+     "url": "https://www.cbsnews.com/news/epstein-files-redaction-over-500-entirely-blacked-out/",
+     "date": "2025-12"
+    }
+   ]
+  },
+  {
+   "date": "2025-12-23",
+   "headline": "Second December tranche of about 30,000 pages",
+   "detail": "DOJ released more than 11,000 files totalling nearly 30,000 pages; days later it said over a million additional potentially relevant documents had been located and would take weeks to process.",
+   "category": "release",
+   "people": [],
+   "sources": [
+    {
+     "outlet": "CBS News",
+     "title": "DOJ releases huge set of Epstein files with many mentions of Trump, says more documents to come",
+     "url": "https://www.cbsnews.com/live-updates/epstein-files-released-documents-2025/",
+     "date": "2025-12-23"
+    },
+    {
+     "outlet": "NBC News",
+     "title": "DOJ says it could take 'a few more weeks' to process Epstein files after receiving more than 1 million additional docs",
+     "url": "https://www.nbcnews.com/politics/justice-department/doj-weeks-process-epstein-files-1-million-additional-documents-fbi-rcna250847",
+     "date": "2025-12"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-21",
+   "headline": "House Oversight votes to recommend contempt for the Clintons",
+   "detail": "After Bill and Hillary Clinton did not appear for depositions on 13-14 January, the committee voted 34-8 and 28-15 to advance contempt resolutions. The full House vote was shelved when they agreed to testify.",
+   "category": "us_proceedings",
+   "people": [
+    "Bill Clinton",
+    "Hillary Clinton",
+    "James Comer"
+   ],
+   "sources": [
+    {
+     "outlet": "TIME",
+     "title": "House Panel Votes to Hold Clintons in Contempt in Epstein Probe",
+     "url": "https://time.com/7355906/bill-clinton-hillary-epstein-investigation-contempt-house-oversight-committee/",
+     "date": "2026-01-21"
+    },
+    {
+     "outlet": "Axios",
+     "title": "House Oversight holds Clintons in contempt of Congress in Epstein probe",
+     "url": "https://www.axios.com/2026/01/21/clinton-contempt-of-congress-house-gop",
+     "date": "2026-01-21"
+    },
+    {
+     "outlet": "NPR",
+     "title": "Clintons agree to testify in House Epstein investigation ahead of contempt of Congress vote",
+     "url": "https://www.npr.org/2026/02/03/nx-s1-5697831/clintons-agree-testify-house-epstein-investigation-contempt-congress-vote",
+     "date": "2026-02-03"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-30",
+   "headline": "DOJ releases over 3 million more pages, says it has complied",
+   "detail": "The release included more than 2,000 videos and 180,000 images, bringing the total to roughly 3.5 million pages. DOJ said about 6 million pages were potentially responsive and that the rest was withheld as duplicative, privileged, or to protect victims.",
+   "category": "release",
+   "people": [
+    "Todd Blanche"
+   ],
+   "sources": [
+    {
+     "outlet": "U.S. Department of Justice",
+     "title": "Department of Justice Publishes 3.5 Million Responsive Pages in Compliance with the Epstein Files Transparency Act",
+     "url": "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files",
+     "date": "2026-01-30"
+    },
+    {
+     "outlet": "NPR",
+     "title": "DOJ says it has met legal obligations with latest Epstein files release",
+     "url": "https://www.npr.org/2026/01/30/nx-s1-5694006/doj-says-it-has-met-legal-obligations-with-latest-epstein-files-release",
+     "date": "2026-01-30"
+    },
+    {
+     "outlet": "Axios",
+     "title": "DOJ concludes Epstein files review with release of 3.5 million records",
+     "url": "https://www.axios.com/2026/01/30/epstein-files-release-january-trump-clinton",
+     "date": "2026-01-30"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-31",
+   "headline": "Slovak national security adviser Miroslav Lajčák resigns",
+   "detail": "Lajčák stepped down as adviser to Prime Minister Robert Fico after his messages with Epstein appeared in the files; he denied wrongdoing.",
+   "category": "international",
+   "people": [
+    "Miroslav Lajčák",
+    "Robert Fico"
+   ],
+   "sources": [
+    {
+     "outlet": "Reuters via The Star",
+     "title": "Slovakia national security adviser resigns over Epstein files, denies wrongdoing",
+     "url": "https://www.thestar.com.my/news/world/2026/02/01/slovakia-national-security-adviser-resigns-over-epstein-files-denies-wrongdoing",
+     "date": "2026-02-01"
+    },
+    {
+     "outlet": "Euronews",
+     "title": "Slovak ex-minister and Fico adviser who quit over Epstein messages 'feels like a fool'",
+     "url": "https://www.euronews.com/2026/02/03/slovak-ex-minister-and-fico-adviser-who-quit-over-epstein-messages-feels-like-a-fool",
+     "date": "2026-02-03"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-03",
+   "headline": "Peter Mandelson quits the House of Lords",
+   "detail": "Mandelson announced his retirement from the Lords (effective 4 February) after files suggested he passed government information to Epstein while a minister; police began reviewing the reports.",
+   "category": "international",
+   "people": [
+    "Peter Mandelson"
+   ],
+   "sources": [
+    {
+     "outlet": "PBS NewsHour (AP)",
+     "title": "British politician Peter Mandelson quits House of Lords, could face police investigation over Epstein ties",
+     "url": "https://www.pbs.org/newshour/world/british-politician-peter-mandelson-quits-house-of-lords-could-face-police-investigation-over-epstein-ties",
+     "date": "2026-02-03"
+    },
+    {
+     "outlet": "NPR",
+     "title": "The U.K. investigates its ex-ambassador to the U.S. over alleged leaks to Epstein",
+     "url": "https://www.npr.org/2026/02/03/g-s1-108529/epstein-files-uk-peter-mandelson",
+     "date": "2026-02-03"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-04",
+   "headline": "Brad Karp steps down as chairman of Paul, Weiss",
+   "detail": "Karp left the chairmanship of the law firm after his email exchanges with Epstein were disclosed.",
+   "category": "institutional",
+   "people": [
+    "Brad Karp"
+   ],
+   "sources": [
+    {
+     "outlet": "Axios",
+     "title": "The powerful people who have been fired, ousted because of ties to Epstein",
+     "url": "https://www.axios.com/2026/02/05/epstein-files-brad-karp-peter-mandelson",
+     "date": "2026-02-05"
+    },
+    {
+     "outlet": "NPR",
+     "title": "Goldman Sachs' top lawyer resigns over Epstein ties",
+     "url": "https://www.npr.org/2026/02/13/nx-s1-5713309/goldman-sachs-epstein-ties-resignation",
+     "date": "2026-02-13"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-06",
+   "headline": "Norway's Crown Princess Mette-Marit apologises; French probe opens into Jack Lang",
+   "detail": "Mette-Marit issued a written apology for her contacts with Epstein. In France, financial prosecutors opened a preliminary investigation into Jack Lang and his daughter for suspected laundering of aggravated tax fraud; Lang resigned as head of the Arab World Institute.",
+   "category": "international",
+   "people": [
+    "Mette-Marit",
+    "Jack Lang",
+    "Caroline Lang"
+   ],
+   "sources": [
+    {
+     "outlet": "PBS NewsHour (AP)",
+     "title": "Norwegian crown princess apologizes to those 'disappointed' by her Epstein contacts",
+     "url": "https://www.pbs.org/newshour/world/norwegian-crown-princess-apologizes-to-those-disappointed-by-her-epstein-contacts",
+     "date": "2026-02-06"
+    },
+    {
+     "outlet": "Al Jazeera",
+     "title": "France's ex-minister resigns from Arab World Institute over Epstein ties",
+     "url": "https://www.aljazeera.com/news/2026/2/7/france-to-investigate-former-culture-minister-lang-over-epstein-links",
+     "date": "2026-02-07"
+    },
+    {
+     "outlet": "Ouest-France",
+     "title": "Affaire Epstein : le PNF ouvre une enquête pour « blanchiment de fraude fiscale aggravée » visant Jack et Caroline Lang",
+     "url": "https://www.ouest-france.fr/monde/etats-unis/jeffrey-epstein/affaire-epstein-le-pnf-ouvre-une-enquete-pour-blanchiment-de-fraude-fiscale-aggravee-visant-jack-et-caroline-lang-fabc2a5a-03aa-11f1-b297-4335c8ab3868",
+     "date": "2026-02"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-06",
+   "headline": "Redaction failures expose victims' identities",
+   "detail": "Reporting found victims' names and images left visible in the release while other names were blacked out; DOJ acknowledged errors and pulled and reposted documents. DOJ and victims' lawyers reached an agreement on protecting identities.",
+   "category": "survivors",
+   "people": [],
+   "sources": [
+    {
+     "outlet": "NPR",
+     "title": "DOJ admits redaction errors in Epstein docs while names in files face scrutiny",
+     "url": "https://www.npr.org/2026/02/06/nx-s1-5702692/latest-release-of-epstein-files-puts-spotlight-on-prominent-names",
+     "date": "2026-02-06"
+    },
+    {
+     "outlet": "AP via KCRA",
+     "title": "Justice Department under scrutiny for revealing victim info and concealing possible enablers in Epstein files",
+     "url": "https://www.kcra.com/article/doj-epstein-redactions-victims/70255327",
+     "date": "2026-02"
+    },
+    {
+     "outlet": "The Hill",
+     "title": "DOJ, Jeffrey Epstein victims reach deal to protect identities",
+     "url": "https://thehill.com/regulation/court-battles/5722262-doj-epstein-victims-reach-deal-to-protect-identities/",
+     "date": "2026-02"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-08",
+   "headline": "Resignations in Oslo and London",
+   "detail": "Mona Juul resigned as Norway's ambassador to Jordan and Iraq. In the UK, Morgan McSweeney resigned as Keir Starmer's chief of staff over the earlier appointment of Mandelson as ambassador to Washington.",
+   "category": "international",
+   "people": [
+    "Mona Juul",
+    "Morgan McSweeney",
+    "Keir Starmer"
+   ],
+   "sources": [
+    {
+     "outlet": "Government of Norway",
+     "title": "Mona Juul Steps Down as Ambassador",
+     "url": "https://www.regjeringen.no/en/whats-new/mona-juul-steps-down-as-ambassador/id3148469",
+     "date": "2026-02-08"
+    },
+    {
+     "outlet": "PBS NewsHour (AP)",
+     "title": "Norwegian ambassador resigns amid scrutiny over her contacts with Epstein",
+     "url": "https://www.pbs.org/newshour/world/norwegian-ambassador-resigns-amid-scrutiny-over-her-contacts-with-epstein",
+     "date": "2026-02-09"
+    },
+    {
+     "outlet": "NPR",
+     "title": "UK prime minister's chief of staff quits over appointment of Epstein friend as US ambassador",
+     "url": "https://www.npr.org/2026/02/08/nx-s1-5705924/uk-prime-minister-chief-of-staff-quits-epstein-friend-us-ambassador",
+     "date": "2026-02-08"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-09",
+   "headline": "Ghislaine Maxwell invokes the Fifth before House Oversight",
+   "detail": "Appearing remotely from prison, Maxwell declined to answer questions; her lawyer said she would testify if granted clemency. The same day, members of Congress began viewing unredacted files at DOJ.",
+   "category": "us_proceedings",
+   "people": [
+    "Ghislaine Maxwell",
+    "James Comer"
+   ],
+   "sources": [
+    {
+     "outlet": "ABC News",
+     "title": "Ghislaine Maxwell invokes 5th Amendment in closed-door House Oversight deposition",
+     "url": "https://abcnews.com/Politics/maxwell-expected-invoke-amendment-closed-virtual-house-oversight/story?id=129991066",
+     "date": "2026-02-09"
+    },
+    {
+     "outlet": "NPR",
+     "title": "Ghislaine Maxwell appeals for clemency from Trump as she declines to answer questions",
+     "url": "https://www.npr.org/2026/02/10/g-s1-109413/maxwell-appeals-for-clemency",
+     "date": "2026-02-10"
+    },
+    {
+     "outlet": "AP via KSAT",
+     "title": "Justice Department will allow lawmakers to see unredacted versions of released Epstein files",
+     "url": "https://www.ksat.com/news/politics/2026/02/06/justice-department-will-allow-lawmakers-to-see-unredacted-versions-of-released-epstein-files/",
+     "date": "2026-02-06"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-10",
+   "headline": "Commerce Secretary Lutnick confirms 2012 visit to Epstein's island",
+   "detail": "At a Senate hearing Howard Lutnick said he had lunch on the island with his family; lawmakers of both parties called for him to resign. He remained in office in later coverage found (May 2026).",
+   "category": "us_proceedings",
+   "people": [
+    "Howard Lutnick"
+   ],
+   "sources": [
+    {
+     "outlet": "NBC News",
+     "title": "Under fire for Epstein ties, Commerce Secretary Howard Lutnick defends visiting his private island",
+     "url": "https://www.nbcnews.com/politics/congress/howard-lutnick-jeffrey-epstein-island-rcna258333",
+     "date": "2026-02-10"
+    },
+    {
+     "outlet": "CNBC",
+     "title": "Dems demand Lutnick resign over Epstein interview: 'You lied'",
+     "url": "https://www.cnbc.com/2026/05/14/howard-lutnick-jeffrey-epstein-commerce-trump.html",
+     "date": "2026-05-14"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-12",
+   "headline": "Norway's Økokrim names Thorbjørn Jagland a formal suspect",
+   "detail": "Norway's economic-crime unit searched Jagland's properties and gave him the status of 'siktet' (formal suspect) for aggravated corruption; English-language reports say 'charged'. He denies it. Mona Juul has the same status and Terje Rød-Larsen is suspected of complicity. No indictment had been reported by late 2026.",
+   "category": "international",
+   "people": [
+    "Thorbjørn Jagland",
+    "Mona Juul",
+    "Terje Rød-Larsen"
+   ],
+   "sources": [
+    {
+     "outlet": "CNN",
+     "title": "Thorbjørn Jagland: Norwegian ex-prime minister charged after probe into alleged Epstein ties, lawyers say",
+     "url": "https://edition.cnn.com/2026/02/13/europe/norway-pm-jagland-charged-epstein-ties-intl-hnk",
+     "date": "2026-02-13"
+    },
+    {
+     "outlet": "News in English Norway",
+     "title": "Jagland also charged with corruption",
+     "url": "https://www.newsinenglish.no/2026/02/12/jagland-also-charged-with-corruption/",
+     "date": "2026-02-12"
+    },
+    {
+     "outlet": "NRK",
+     "title": "Økokrim: Epstein-etterforskning pågår fortsatt",
+     "url": "https://www.nrk.no/nyheter/okokrim_-epstein-etterforskning-pagar-fortsatt-1.18020323",
+     "date": "2026-08"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-12",
+   "headline": "Goldman Sachs general counsel Kathryn Ruemmler announces resignation",
+   "detail": "Ruemmler said she would step down as chief legal officer and general counsel effective 30 June 2026 after emails showed a close relationship with Epstein.",
+   "category": "institutional",
+   "people": [
+    "Kathryn Ruemmler"
+   ],
+   "sources": [
+    {
+     "outlet": "NPR",
+     "title": "Goldman Sachs' top lawyer resigns over Epstein ties",
+     "url": "https://www.npr.org/2026/02/13/nx-s1-5713309/goldman-sachs-epstein-ties-resignation",
+     "date": "2026-02-13"
+    },
+    {
+     "outlet": "Axios",
+     "title": "Top Goldman Sachs lawyer resigns after Epstein files release",
+     "url": "https://www.axios.com/2026/02/13/epstein-files-goldman-sachs-lawyer-kathryn-ruemmler-resigns",
+     "date": "2026-02-13"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-13",
+   "headline": "DP World replaces chairman Sultan Ahmed bin Sulayem",
+   "detail": "Dubai announced new leadership at the ports company after bin Sulayem's extensive correspondence with Epstein appeared in the files. The emails were not reported to implicate him in Epstein's crimes.",
+   "category": "international",
+   "people": [
+    "Sultan Ahmed bin Sulayem"
+   ],
+   "sources": [
+    {
+     "outlet": "Al Jazeera",
+     "title": "Logistics giant DP World replaces chief named in Epstein files",
+     "url": "https://www.aljazeera.com/news/2026/2/13/logistics-giant-dp-world-replaces-chief-named-in-epstein-files",
+     "date": "2026-02-13"
+    },
+    {
+     "outlet": "NBC News",
+     "title": "Businessman named in Jeffrey Epstein files replaced as chairman of major logistics company",
+     "url": "https://www.nbcnews.com/politics/politics-news/sultan-ahmed-bin-sulayem-jeffrey-epstein-rcna258902?rand=315",
+     "date": "2026-02-13"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-16",
+   "headline": "Thomas Pritzker retires as Hyatt executive chairman",
+   "detail": "Pritzker stepped down with immediate effect, saying he showed 'terrible judgment' in maintaining contact with Epstein and Maxwell.",
+   "category": "institutional",
+   "people": [
+    "Thomas Pritzker"
+   ],
+   "sources": [
+    {
+     "outlet": "PBS NewsHour (AP)",
+     "title": "Thomas Pritzker steps down from Hyatt board saying he deeply regrets association with Epstein",
+     "url": "https://www.pbs.org/newshour/nation/thomas-pritzker-steps-down-from-hyatt-board-saying-he-deeply-regrets-association-with-epstein",
+     "date": "2026-02-16"
+    },
+    {
+     "outlet": "Al Jazeera",
+     "title": "Hyatt Hotels chairman Thomas Pritzker steps down over Epstein ties",
+     "url": "https://www.aljazeera.com/news/2026/2/17/hyatt-hotels-chairman-thomas-pritzker-steps-down-over-epstein-ties",
+     "date": "2026-02-17"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-18",
+   "headline": "Paris prosecutors open two Epstein-linked investigations",
+   "detail": "The Paris prosecutor announced inquiries into human trafficking and financial offences, a re-examination of the Jean-Luc Brunel file, and appealed for victims to come forward. Les Wexner was deposed by House Oversight the same day and denied knowledge of Epstein's crimes.",
+   "category": "international",
+   "people": [
+    "Laure Beccuau",
+    "Jean-Luc Brunel",
+    "Les Wexner"
+   ],
+   "sources": [
+    {
+     "outlet": "AP via Local10",
+     "title": "Paris prosecutors open 2 Epstein-linked probes and call on victims to come forward",
+     "url": "https://www.local10.com/news/world/2026/02/18/paris-prosecutors-open-2-epstein-linked-probes-and-call-on-victims-to-come-forward/",
+     "date": "2026-02-18"
+    },
+    {
+     "outlet": "Euronews",
+     "title": "French prosecutors widen Epstein probe with raid on Jack Lang's former institute",
+     "url": "https://www.euronews.com/2026/02/16/french-prosecutors-widen-epstein-probe-with-raid-on-jack-langs-former-institute",
+     "date": "2026-02-16"
+    },
+    {
+     "outlet": "House (reposted news report)",
+     "title": "Les Wexner denies knowledge of Epstein crimes in deposition with skeptical Democrats",
+     "url": "https://min.house.gov/media/in-the-news/les-wexner-denies-knowledge-epstein-crimes-deposition-skeptical-democrats",
+     "date": "2026-02"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-19",
+   "headline": "Andrew Mountbatten-Windsor arrested in the UK",
+   "detail": "Thames Valley Police arrested the former prince on suspicion of misconduct in public office over alleged sharing of confidential trade-envoy material with Epstein. He was held about 11 hours and released; he has not been charged and denies wrongdoing.",
+   "category": "international",
+   "people": [
+    "Andrew Mountbatten-Windsor"
+   ],
+   "sources": [
+    {
+     "outlet": "Yahoo News",
+     "title": "Andrew Mountbatten-Windsor arrested on suspicion of misconduct in public office",
+     "url": "https://www.yahoo.com/news/articles/andrew-mountbatten-windsor-arrested-suspicion-105408375.html",
+     "date": "2026-02-19"
+    },
+    {
+     "outlet": "Euronews",
+     "title": "Police continue searches at Andrew Mountbatten-Windsor's residences after release from custody",
+     "url": "https://euronews.com/2026/02/20/police-continue-searches-at-andrew-mountbatten-windsors-residences-after-release-from-cust",
+     "date": "2026-02-20"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-20",
+   "headline": "New Mexico reopens criminal investigation of Zorro Ranch",
+   "detail": "Attorney General Raúl Torrez reopened the state inquiry citing the January release; state legislators separately created a truth commission.",
+   "category": "us_proceedings",
+   "people": [
+    "Raúl Torrez"
+   ],
+   "sources": [
+    {
+     "outlet": "CNN",
+     "title": "Investigations into Epstein's mysterious New Mexico ranch add pressure on the Justice Department",
+     "url": "https://www.cnn.com/2026/08/05/politics/epstein-new-mexico-investigation-zorro-ranch",
+     "date": "2026-08-05"
+    },
+    {
+     "outlet": "Al Jazeera",
+     "title": "New Mexico lawmakers launch probe into Epstein's Zorro Ranch",
+     "url": "https://www.aljazeera.com/news/2026/2/17/new-mexico-lawmakers-launch-probe-into-epsteins-zorro-ranch",
+     "date": "2026-02-17"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-23",
+   "headline": "Peter Mandelson arrested by the Metropolitan Police",
+   "detail": "The former UK ambassador to Washington was arrested on suspicion of misconduct in public office and later released. He has not been charged and denies criminal wrongdoing.",
+   "category": "international",
+   "people": [
+    "Peter Mandelson"
+   ],
+   "sources": [
+    {
+     "outlet": "NPR",
+     "title": "U.K. arrests ex-ambassador to the U.S. on suspicion of misconduct over Epstein ties",
+     "url": "https://www.npr.org/2026/02/23/g-s1-111196/uk-peter-mandelson-epstein-misconduct-investigation",
+     "date": "2026-02-23"
+    },
+    {
+     "outlet": "Malay Mail (AFP)",
+     "title": "UK police arrest ex-envoy Peter Mandelson in Epstein-linked probe",
+     "url": "https://www.malaymail.com/news/world/2026/02/24/uk-police-arrest-ex-envoy-peter-mandelson-in-epstein-linked-probe/210171",
+     "date": "2026-02-24"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-24",
+   "headline": "NPR reports DOJ removed or withheld files on accusations about Trump",
+   "detail": "NPR found that some records relating to allegations involving President Trump had been taken down or not published. DOJ has said documents are sometimes removed and reposted to fix redactions.",
+   "category": "release",
+   "people": [
+    "Donald Trump"
+   ],
+   "sources": [
+    {
+     "outlet": "NPR",
+     "title": "DOJ removed, withheld Epstein files related to accusations about Trump",
+     "url": "https://www.npr.org/2026/02/24/nx-s1-5723968/epstein-files-trump-accusation-maxwell",
+     "date": "2026-02-24"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-25",
+   "headline": "Larry Summers to leave Harvard",
+   "detail": "Harvard said Summers would give up his teaching and faculty roles at the end of the academic year while the university reviewed his Epstein ties. Børge Brende resigned as World Economic Forum president the next day.",
+   "category": "institutional",
+   "people": [
+    "Larry Summers",
+    "Børge Brende"
+   ],
+   "sources": [
+    {
+     "outlet": "PBS NewsHour (AP)",
+     "title": "Larry Summers will resign from teaching at Harvard during review of Epstein ties, university says",
+     "url": "https://www.pbs.org/newshour/nation/larry-summers-will-resign-from-teaching-at-harvard-during-review-of-epstein-ties-university-says",
+     "date": "2026-02-25"
+    },
+    {
+     "outlet": "The Harvard Crimson",
+     "title": "Summers to retire from Harvard",
+     "url": "https://thecrimson.com/article/2026/2/25/summers-retire-harvard-epstein",
+     "date": "2026-02-25"
+    },
+    {
+     "outlet": "Axios",
+     "title": "WEF CEO resigns as Epstein shame topples global careers",
+     "url": "https://www.axios.com/2026/02/26/wef-ceo-resigns-epstein-files-fallout-brende",
+     "date": "2026-02-26"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-26",
+   "headline": "Hillary and Bill Clinton deposed by House Oversight",
+   "detail": "Hillary Clinton (26 Feb) said she never interacted with Epstein; Bill Clinton (27 Feb) said he never saw Epstein abuse anyone. The committee later released video of both depositions.",
+   "category": "us_proceedings",
+   "people": [
+    "Hillary Clinton",
+    "Bill Clinton"
+   ],
+   "sources": [
+    {
+     "outlet": "ABC News",
+     "title": "Hillary Clinton told House panel probing Epstein, 'I've given the same answers over and over again'",
+     "url": "https://abcnews.com/US/hillary-clinton-told-house-panel-probing-epstein-ive/story?id=130699453",
+     "date": "2026-03"
+    },
+    {
+     "outlet": "ABC News",
+     "title": "Bill Clinton, in deposition, said he never saw Epstein sexually abuse women or girls",
+     "url": "https://abcnews.com/US/video-clintons-depositions-house-epstein-probe-released/story?id=130678170",
+     "date": "2026-03"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-27",
+   "headline": "Bank of America agrees to $72.5 million settlement",
+   "detail": "The bank settled a class action by Epstein accusers without admitting liability; Judge Jed Rakoff gave final approval in late August 2026.",
+   "category": "survivors",
+   "people": [],
+   "sources": [
+    {
+     "outlet": "CNBC",
+     "title": "Epstein victims to get $72.5M from Bank of America settlement",
+     "url": "https://www.cnbc.com/2026/03/27/jeffrey-epstein-bank-of-america-lawsuit-settle.html",
+     "date": "2026-03-27"
+    },
+    {
+     "outlet": "ABC News",
+     "title": "Judge approves Bank of America's $72 million settlement with Epstein accusers",
+     "url": "https://abcnews.com/US/judge-final-approval-bank-americas-72-million-settlement/story?id=136002279",
+     "date": "2026-08"
+    },
+    {
+     "outlet": "Claims Journal",
+     "title": "Court OKs Bank of America's $72.5 Million Settlement With Epstein Accusers",
+     "url": "https://www.claimsjournal.com/news/national/2026/08/28/339818.htm",
+     "date": "2026-08-28"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-02",
+   "headline": "Trump removes Attorney General Pam Bondi",
+   "detail": "Deputy Attorney General Todd Blanche became acting Attorney General. Reports cited dissatisfaction with the handling of the Epstein files among the reasons; Blanche denied that.",
+   "category": "us_proceedings",
+   "people": [
+    "Pam Bondi",
+    "Todd Blanche",
+    "Donald Trump"
+   ],
+   "sources": [
+    {
+     "outlet": "Al Jazeera",
+     "title": "Trump fires Pam Bondi as US attorney general, elevates Todd Blanche",
+     "url": "https://aljazeera.com/news/2026/4/2/trump-says-pam-bondi-out-as-attorney-general",
+     "date": "2026-04-02"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "headline": "No new US charges had followed the releases",
+   "detail": "NPR reported that federal prosecutors had brought no new charges based on the released files. No later report of US federal charges arising from the files was found.",
+   "category": "us_proceedings",
+   "people": [],
+   "sources": [
+    {
+     "outlet": "NPR",
+     "title": "After the release of the Epstein files, why have there been so few arrests?",
+     "url": "https://npr.org/2026/04/03/nx-s1-5766260/epstein-files-arrests-doj-prosecutors",
+     "date": "2026-04-03"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-23",
+   "headline": "DOJ Inspector General opens audit of compliance with the Act",
+   "detail": "The audit covers how DOJ identified, redacted and released records. No published findings were found as of late December 2026.",
+   "category": "release",
+   "people": [],
+   "sources": [
+    {
+     "outlet": "UPI",
+     "title": "DOJ Inspector General to audit release of Jeffrey Epstein files",
+     "url": "https://www.upi.com/Top_News/US/2026/04/23/justice-department-inspector-general-audit-epstein-files-release/7901776973145/",
+     "date": "2026-04-23"
+    },
+    {
+     "outlet": "The Hill",
+     "title": "DOJ watchdog to review department's compliance with Epstein files law",
+     "url": "https://thehill.com/homenews/administration/5845360-doj-ig-epstein-files-transparency/",
+     "date": "2026-04"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-29",
+   "headline": "Bondi questioned by House Oversight",
+   "detail": "After being subpoenaed in March and initially not appearing, the former Attorney General gave a transcribed interview; the transcript (released 4 June) shows she said Blanche was 'in charge' of the files release.",
+   "category": "us_proceedings",
+   "people": [
+    "Pam Bondi",
+    "Todd Blanche"
+   ],
+   "sources": [
+    {
+     "outlet": "PBS NewsHour",
+     "title": "Bondi defends Trump administration's release of Epstein case files as she testifies before lawmakers",
+     "url": "https://www.pbs.org/newshour/politics/pam-bondi-will-face-a-closed-door-questioning-from-house-lawmakers-over-the-epstein-files",
+     "date": "2026-05-29"
+    },
+    {
+     "outlet": "CNN",
+     "title": "Todd Blanche was 'in charge' of Epstein matter, Bondi told lawmakers, according to new transcript",
+     "url": "https://edition.cnn.com/2026/06/04/politics/pam-bondi-epstein-testimony-todd-blanche-transcript",
+     "date": "2026-06-04"
+    },
+    {
+     "outlet": "The Hill",
+     "title": "House Oversight panel releases transcript of Pam Bondi interview about Jeffrey Epstein files",
+     "url": "https://thehill.com/homenews/house/5910756-bondi-interview-epstein-files-oversight/",
+     "date": "2026-06-04"
+    }
+   ]
+  },
+  {
+   "date": "2026-06",
+   "headline": "Judge orders DOJ to unredact files or justify redactions",
+   "detail": "In journalist Katie Phang's lawsuit, U.S. District Judge Emmet Sullivan ordered DOJ to produce unredacted material or show cause, and later reviewed disputed redactions himself.",
+   "category": "release",
+   "people": [
+    "Emmet Sullivan",
+    "Katie Phang",
+    "Todd Blanche"
+   ],
+   "sources": [
+    {
+     "outlet": "The Hill",
+     "title": "Judge orders DOJ to produce, unredact sought after Epstein files",
+     "url": "https://thehill.com/regulation/court-battles/5941665-doj-epstein-files-lawsuit/",
+     "date": "2026-06"
+    },
+    {
+     "outlet": "CBS News",
+     "title": "Judge orders DOJ to either unredact more Epstein files or explain why they must stay blacked out",
+     "url": "https://www.cbsnews.com/news/judge-orders-doj-unredact-more-epstein-files-or-explain-why-blanche/",
+     "date": "2026-06"
+    },
+    {
+     "outlet": "Courthouse News Service",
+     "title": "Feds struggle to explain redactions in Epstein files compliance case",
+     "url": "https://www.courthousenews.com/feds-struggle-to-explain-redactions-in-epstein-files-compliance-case/",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "date": "2026-06",
+   "headline": "UK prosecutor says Andrew and Mandelson inquiries may exceed a year",
+   "detail": "The Director of Public Prosecutions said the two misconduct-in-public-office investigations could take more than a year; the CPS is giving police early advice.",
+   "category": "international",
+   "people": [
+    "Andrew Mountbatten-Windsor",
+    "Peter Mandelson"
+   ],
+   "sources": [
+    {
+     "outlet": "AOL (PA)",
+     "title": "Probe into Mandelson and Andrew may last over a year, top prosecutor says",
+     "url": "https://www.aol.com/articles/probe-mandelson-andrew-may-last-205811723.html",
+     "date": "2026-06"
+    },
+    {
+     "outlet": "LBC",
+     "title": "Prosecutors 'giving advice' to police forces amid probes into Mandelson and Andrew's Epstein links",
+     "url": "https://www.lbc.co.uk/article/prosecutors-advice-police-mandelson-andrew-epstein-5HjdXBS_2/",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-05",
+   "headline": "New Mexico truth commission issues interim report",
+   "detail": "The legislative commission reported evidence that at least five women and girls were abused at Zorro Ranch between 1996 and 2012 and said it knew of no FBI investigation focused on the ranch.",
+   "category": "us_proceedings",
+   "people": [],
+   "sources": [
+    {
+     "outlet": "KOB 4",
+     "title": "New Mexico's Epstein commission releases initial report",
+     "url": "https://www.kob.com/new-mexico/new-mexicos-epstein-commission-releases-initial-report/",
+     "date": "2026-08"
+    },
+    {
+     "outlet": "New Mexico Political Report",
+     "title": "Epstein's New Mexico secrets: Truth Commission details failures, evidence and what comes next",
+     "url": "https://nmpoliticalreport.com/2026/08/05/truth-commission-aug-5-meeting/",
+     "date": "2026-08-05"
+    },
+    {
+     "outlet": "CNN",
+     "title": "Investigations into Epstein's mysterious New Mexico ranch add pressure on the Justice Department",
+     "url": "https://www.cnn.com/2026/08/05/politics/epstein-new-mexico-investigation-zorro-ranch",
+     "date": "2026-08-05"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-08",
+   "headline": "Senate confirms Todd Blanche as Attorney General, 50-49",
+   "detail": "Two Republican senators voted no, citing among other things the handling of the Epstein files; survivors had urged senators to reject him.",
+   "category": "us_proceedings",
+   "people": [
+    "Todd Blanche"
+   ],
+   "sources": [
+    {
+     "outlet": "CNBC",
+     "title": "Senate Republicans narrowly confirm Todd Blanche as attorney general",
+     "url": "https://www.cnbc.com/2026/08/08/senate-republicans-narrowly-confirm-todd-blanche-as-attorney-general.html",
+     "date": "2026-08-08"
+    },
+    {
+     "outlet": "NPR",
+     "title": "Senate votes to confirm Todd Blanche as attorney general",
+     "url": "https://www.npr.org/2026/08/08/g-s1-137631/senate-confirms-todd-blanche-attorney-general",
+     "date": "2026-08-08"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-25",
+   "headline": "Judge denies Ghislaine Maxwell's habeas petition",
+   "detail": "Judge Paul Engelmayer called her bid to overturn her conviction meritless. She remains at a federal prison camp in Texas serving a 20-year sentence; no clemency has been reported.",
+   "category": "us_proceedings",
+   "people": [
+    "Ghislaine Maxwell",
+    "Paul Engelmayer"
+   ],
+   "sources": [
+    {
+     "outlet": "CNBC",
+     "title": "Federal judge rejects Ghislaine Maxwell's 'miscarriage of justice' claim and bid for prison release",
+     "url": "https://www.cnbc.com/2026/08/25/federal-judge-rejects-ghislaine-maxwells-bid-for-prison-release.html",
+     "date": "2026-08-25"
+    },
+    {
+     "outlet": "PBS NewsHour",
+     "title": "Federal judge rejects Ghislaine Maxwell's 'miscarriage of justice' claim and bid for prison release",
+     "url": "https://www.pbs.org/newshour/nation/federal-judge-rejects-ghislaine-maxwells-miscarriage-of-justice-claim-and-bid-for-prison-release",
+     "date": "2026-08-25"
+    }
+   ]
+  },
+  {
+   "date": "2026-09",
+   "headline": "Norwegian investigations continue, awaiting US assistance",
+   "detail": "Økokrim said its inquiries into Jagland, Juul and Rød-Larsen would not conclude in 2026 and that a legal-assistance request to the US had not yet been approved.",
+   "category": "international",
+   "people": [
+    "Thorbjørn Jagland",
+    "Mona Juul",
+    "Terje Rød-Larsen"
+   ],
+   "sources": [
+    {
+     "outlet": "Finansavisen",
+     "title": "Norsk Epstein-etterforskning går tregt: USA har ikke godkjent rettsanmodning",
+     "url": "https://www.finansavisen.no/jus/2026/09/10/8379488/norsk-epstein-etterforskning-gar-tregt-usa-har-ikke-godkjent-rettsanmodning",
+     "date": "2026-09-10"
+    },
+    {
+     "outlet": "VG",
+     "title": "Økokrim: Epstein-etterforskninger ikke ferdige i år",
+     "url": "https://www.vg.no/nyheter/i/q6JzmE/oekokrim-epstein-etterforskninger-ikke-ferdige-i-aar",
+     "date": "2026-05"
+    },
+    {
+     "outlet": "NRK",
+     "title": "Økokrim: Epstein-etterforskning pågår fortsatt",
+     "url": "https://www.nrk.no/nyheter/okokrim_-epstein-etterforskning-pagar-fortsatt-1.18020323",
+     "date": "2026-08"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-16",
+   "headline": "House holds Leon Black in contempt of Congress",
+   "detail": "After Black skipped a deposition and sued the committee on 3 September, House Oversight voted 41-0 and the full House adopted a contempt resolution, referring it to DOJ. Black's lawyers called it retaliation.",
+   "category": "us_proceedings",
+   "people": [
+    "Leon Black"
+   ],
+   "sources": [
+    {
+     "outlet": "PBS NewsHour (AP)",
+     "title": "Billionaire Leon Black skips Epstein deposition and sues House committee over subpoenas",
+     "url": "https://www.pbs.org/newshour/politics/billionaire-leon-black-skips-epstein-deposition-and-sues-house-committee-over-subpoenas",
+     "date": "2026-09-03"
+    },
+    {
+     "outlet": "House Oversight Committee",
+     "title": "Oversight Committee Republicans and Democrats Hold Leon Black in Contempt for Defying Lawful Subpoenas",
+     "url": "https://oversight.house.gov/release/oversight-committee-republicans-and-democrats-hold-leon-black-in-contempt-for-defying-lawful-subpoenas/",
+     "date": "2026-09-15"
+    },
+    {
+     "outlet": "CNBC",
+     "title": "House votes to hold Leon Black in contempt of Congress over Epstein subpoenas defiance",
+     "url": "https://www.cnbc.com/2026/09/16/leon-black-contempt-house-epstein-subpoenas-refusal.html",
+     "date": "2026-09-16"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "headline": "Search warrants in Andrew investigation ruled unlawful",
+   "detail": "The High Court recorded that warrants used to search two homes were unlawfully issued; police said the investigation continues and a further hearing on seized material is expected in 2027. (Police statements also cite 22 July as the date the warrants were quashed.)",
+   "category": "international",
+   "people": [
+    "Andrew Mountbatten-Windsor"
+   ],
+   "sources": [
+    {
+     "outlet": "Police Professional",
+     "title": "Search warrants used in Andrew Mountbatten-Windsor investigation quashed",
+     "url": "https://policeprofessional.com/news/search-warrants-used-in-andrew-mountbatten-windsor-investigation-quashed/",
+     "date": "2026-10"
+    },
+    {
+     "outlet": "GB News",
+     "title": "Thames Valley Police admits its search warrants were unlawful as force reaches agreement with Andrew",
+     "url": "https://www.gbnews.com/royal/andrew-mountbatten-windsor-thames-valley-police-agree",
+     "date": "2026-10"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-10",
+   "headline": "House Oversight Republicans publish Epstein report",
+   "detail": "The majority report, after a 15-month inquiry, concluded that federal authorities failed for decades to hold Epstein accountable and said the evidence did not implicate Trump. Democrats called the investigation incomplete.",
+   "category": "us_proceedings",
+   "people": [
+    "James Comer",
+    "Robert Garcia"
+   ],
+   "sources": [
+    {
+     "outlet": "House Oversight Committee",
+     "title": "House Oversight Committee Releases Report on the Federal Government's Mishandling of Epstein and Maxwell Criminal Investigations",
+     "url": "https://oversight.house.gov/release/house-oversight-committee-releases-report-on-the-federal-governments-mishandling-of-epstein-and-maxwell-criminal-investigations/",
+     "date": "2026-11-10"
+    },
+    {
+     "outlet": "NPR",
+     "title": "Republicans release Epstein report, cite government failures",
+     "url": "https://www.npr.org/2026/11/10/nx-s1-6036135/federal-government-failed-to-hold-epstein-accountable-republican-committee-says",
+     "date": "2026-11-10"
+    },
+    {
+     "outlet": "PBS NewsHour",
+     "title": "4 key findings in the Jeffrey Epstein report from GOP-led House Oversight panel",
+     "url": "https://www.pbs.org/newshour/politics/4-key-findings-in-the-jeffrey-epstein-report-from-gop-led-house-oversight-panel",
+     "date": "2026-11"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "headline": "Congress passes Epstein Files Transparency Act II; estate settlement approved",
+   "detail": "The House (419-4, 1 Dec) and Senate (unanimous, 2 Dec) passed a bill letting survivors, state attorneys general and members of Congress sue DOJ over withheld records. Separately, a judge approved the Epstein estate's settlement of up to $35 million with accusers.",
+   "category": "release",
+   "people": [],
+   "sources": [
+    {
+     "outlet": "TIME",
+     "title": "What's in the New Epstein Files Bill Congress Just Passed?",
+     "url": "https://time.com/article/2026/12/02/epstein-files-transparency-act-ii-house-senate-passed/",
+     "date": "2026-12-02"
+    },
+    {
+     "outlet": "NBC News",
+     "title": "Senate unanimously passes Epstein files enforcement bill, sending it to Trump's desk",
+     "url": "https://www.nbcnews.com/politics/congress/senate-passes-bill-epstein-files-trump-rcna612390",
+     "date": "2026-12-02"
+    },
+    {
+     "outlet": "Office of Sen. Jack Reed",
+     "title": "To Crack Through Trump DOJ Stonewalling, Congress Passes Epstein Transparency Act II",
+     "url": "https://www.reed.senate.gov/news/releases/to-crack-through-trump-doj-stonewalling-congress-passes-epstein-transparency-act-ii",
+     "date": "2026-12"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Congress overrides Trump's veto; first lawsuits filed",
+   "detail": "Trump vetoed the bill on 16 December; the House (415-5) and Senate (98-1) overrode it the next day, the first override of his second term. Survivors sued the same day, including a proposed class action alleging 180 victims' names were left unredacted.",
+   "category": "release",
+   "people": [
+    "Donald Trump",
+    "Todd Blanche",
+    "Lara Blume McGee"
+   ],
+   "sources": [
+    {
+     "outlet": "The Washington Post",
+     "title": "Trump vetoes new Epstein files measure, risking override by Congress",
+     "url": "https://www.washingtonpost.com/politics/2026/12/16/trump-vetoes-epstein-files-disclosure-bill/",
+     "date": "2026-12-16"
+    },
+    {
+     "outlet": "PBS NewsHour",
+     "title": "Epstein files bill becomes law after Senate and House swiftly override Trump's veto",
+     "url": "https://www.pbs.org/newshour/politics/epstein-files-bill-becomes-law-after-senate-and-house-swiftly-override-trumps-veto",
+     "date": "2026-12-17"
+    },
+    {
+     "outlet": "The Hill",
+     "title": "In stunning rebuke to Trump, Epstein bill becomes law after Senate overrides veto",
+     "url": "https://thehill.com/homenews/senate/6288031-trump-epstein-files-bill-override/",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "Oklahoma sues DOJ under the new law",
+   "detail": "Attorney General Gentner Drummond filed the first state suit, seeking unredacted records tied to a 2020 FBI tip. Incoming Oversight chair Robert Garcia demanded records by 24 December.",
+   "category": "us_proceedings",
+   "people": [
+    "Gentner Drummond",
+    "Robert Garcia",
+    "Todd Blanche"
+   ],
+   "sources": [
+    {
+     "outlet": "The Hill",
+     "title": "Oklahoma sues Todd Blanche over Jeffrey Epstein files under new law",
+     "url": "https://thehill.com/homenews/state-watch/6292203-oklahoma-sues-blanche-epstein-files/",
+     "date": "2026-12-18"
+    },
+    {
+     "outlet": "The Washington Post",
+     "title": "The Epstein documents the incoming Oversight Committee chair is requesting",
+     "url": "https://www.washingtonpost.com/politics/2026/12/18/epstein-documents-incoming-oversight-committee-chair-is-requesting/",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "DOJ declines to hand over records by Democrats' deadline",
+   "detail": "DOJ offered lawmakers in-person review in a reading room instead and said it would contest parts of the law in court. Reports say the public library had not been updated since 11 December.",
+   "category": "release",
+   "people": [
+    "Robert Garcia",
+    "Stanley Woodward",
+    "Todd Blanche"
+   ],
+   "sources": [
+    {
+     "outlet": "NBC News",
+     "title": "New law on Epstein files sparks fight between Democrats and DOJ",
+     "url": "https://www.nbcnews.com/politics/congress/new-epstein-files-law-democrats-doj-robert-garcia-stanley-woodward-rcna616414",
+     "date": "2026-12"
+    },
+    {
+     "outlet": "Scripps News",
+     "title": "DOJ ignores Epstein files deadlines, says court battles are coming",
+     "url": "https://scrippsnews.com/us-news/crime/epstein-files/doj-ignores-epstein-files-deadlines-says-court-battles-are-coming",
+     "date": "2026-12"
+    },
+    {
+     "outlet": "House Oversight Democrats",
+     "title": "Ranking Member Robert Garcia Statement in Response to Department of Justice Not Turning Over Documents",
+     "url": "https://oversightdemocrats.house.gov/news/press-releases/garcia-statement-doj-efta-ii-compliance",
+     "date": "2026-12"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "headline": "Judge sets deadline for DOJ in survivor's suit",
+   "detail": "In McGee v. DOJ, Judge Emmet Sullivan ordered the department to respond by 29 December to a request for a faster schedule. No ruling had been reported at the time of writing.",
+   "category": "release",
+   "people": [
+    "Emmet Sullivan",
+    "Lara Blume McGee"
+   ],
+   "sources": [
+    {
+     "outlet": "Raw Story",
+     "title": "One-day deadline puts Trump's DOJ on the spot over Epstein law he tried to kill",
+     "url": "https://www.rawstory.com/jeffrey-epstein-2678873145/",
+     "date": "2026-12"
+    },
+    {
+     "outlet": "Civil Rights Litigation Clearinghouse",
+     "title": "Blue McGee v. U.S. Department of Justice 1:26-cv-04437 (D.D.C.)",
+     "url": "https://clearinghouse.net/case/48736/",
+     "date": ""
+    },
+    {
+     "outlet": "Eastern Herald",
+     "title": "DOJ Slams the Door on Epstein Files as Survivors Demand Answers",
+     "url": "https://easternherald.com/2026/12/29/epstein-files-doj-defies-congress-deadline/",
+     "date": "2026-12-29"
+    }
+   ]
+  }
+ ]
+}

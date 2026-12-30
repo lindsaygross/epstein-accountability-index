@@ -2,7 +2,6 @@
   Project: The Impunity Index
   Authors: Lindsay Gross, Shreya Mendi, Andrew Jin
   Advisor: Brinnae Bent, PhD
-  Claude chat: https://claude.ai/chat/f8744002-3279-48ab-9d9a-8efa1fdb1af1
   Built with Claude AI assistance
 -->
 <!DOCTYPE html>
@@ -10,335 +9,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Impunity Index | Epstein Case NLP Analysis</title>
-    <meta name="description" content="NLP-driven analysis of 1.4 million Epstein case documents measuring impunity gaps across 1,264 individuals.">
-
-    <!-- Google Fonts: Space Grotesk + DM Sans -->
+    <title>The Impunity Index — evidence and consequences in the Epstein files</title>
+    <meta name="description" content="An NLP analysis of 1.4 million DOJ documents from the Epstein files, measuring the gap between how much documentary evidence exists about each person named and what happened to them.">
+    <meta property="og:title" content="The Impunity Index">
+    <meta property="og:description" content="Measuring the gap between evidence and consequences across the Epstein files.">
+    <meta property="og:type" content="website">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('impunity-theme');
+                if (t) document.documentElement.dataset.theme = t;
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- D3.js v7 -->
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <!-- Plotly.js -->
-    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
-    <!-- GSAP + ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#index">Skip to the index</a>
 
-    <!-- SIDE NAVIGATION -->
-    <nav class="side-nav" aria-label="Section navigation">
-        <ul>
-            <li><a href="#hero" class="nav-dot active" aria-label="Overview"><span class="dot"></span><span class="nav-tooltip">Overview</span></a></li>
-            <li><a href="#stats" class="nav-dot" aria-label="Key Stats"><span class="dot"></span><span class="nav-tooltip">Stats</span></a></li>
-            <li><a href="#network" class="nav-dot" aria-label="Network"><span class="dot"></span><span class="nav-tooltip">Network</span></a></li>
-            <li><a href="#people" class="nav-dot" aria-label="People"><span class="dot"></span><span class="nav-tooltip">People</span></a></li>
-            <li><a href="#geography" class="nav-dot" aria-label="Geography"><span class="dot"></span><span class="nav-tooltip">Geography</span></a></li>
-            <li><a href="#semantic" class="nav-dot" aria-label="Semantic Space"><span class="dot"></span><span class="nav-tooltip">Semantic Space</span></a></li>
-            <li><a href="#models" class="nav-dot" aria-label="Models"><span class="dot"></span><span class="nav-tooltip">Models</span></a></li>
-            <li><a href="#analysis" class="nav-dot" aria-label="Analysis"><span class="dot"></span><span class="nav-tooltip">Analysis</span></a></li>
-        </ul>
-    </nav>
-
-    <!-- ABOUT LINK -->
-    <a href="/about" class="about-link" title="About / Disclaimer / Ethics">About</a>
-
-    <!-- THEME TOGGLE -->
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
-        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-
-    <!-- SECTION 0: HERO -->
-    <section id="hero" class="hero-section">
-        <div class="hero-grid-bg"></div>
-        <div class="hero-content">
-            <div class="hero-badge">NLP-Driven Investigation</div>
-            <h1 class="hero-title">THE IMPUNITY<br><span class="hero-accent">INDEX</span></h1>
-            <p class="hero-tagline">Analyzing 1.4 million Epstein case documents with machine learning to measure the gap between evidence and justice across 1,264 individuals.</p>
-            <div class="hero-cta-row">
-                <a href="#models" class="hero-btn primary">Explore Models</a>
-                <a href="#people" class="hero-btn secondary">View Individuals</a>
-            </div>
-        </div>
-        <a href="#stats" class="scroll-indicator" aria-label="Scroll down">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    <header class="masthead" id="top">
+        <a class="wordmark" href="#top" aria-label="The Impunity Index, top of page">
+            <span class="wordmark-bar" aria-hidden="true"></span>The Impunity Index
         </a>
-    </section>
-
-    <!-- SECTION 1: KEY STATS -->
-    <section id="stats" class="section stats-section">
-        <div class="stats-grid">
-            <div class="stat-card" data-count="1413024" data-suffix="">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Documents Analyzed</div>
-            </div>
-            <div class="stat-card" data-count="1264" data-suffix="">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Individuals Tracked</div>
-            </div>
-            <div class="stat-card" data-count="3" data-suffix=" Models">
-                <div class="stat-number">0</div>
-                <div class="stat-label">ML Models Trained</div>
-            </div>
-            <div class="stat-card" data-count="98" data-suffix="%">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Face No Consequences</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 2: NETWORK -->
-    <section id="network" class="section network-section">
-        <header class="section-header">
-            <h2 class="section-title">Connection <span class="title-accent">Network</span></h2>
-            <p class="section-subtitle">Co-occurrence relationships between individuals across case documents. Node size reflects impunity index. Click any node for details.</p>
-        </header>
-        <div class="network-container">
-            <div id="network-graph" role="img" aria-label="Interactive network graph"></div>
-            <aside class="network-legend">
-                <h3 class="legend-title">Impunity Level</h3>
-                <ul class="legend-list">
-                    <li><span class="legend-swatch" style="background:var(--color-critical)"></span> Critical</li>
-                    <li><span class="legend-swatch" style="background:var(--color-high)"></span> High</li>
-                    <li><span class="legend-swatch" style="background:var(--color-moderate)"></span> Moderate</li>
-                    <li><span class="legend-swatch" style="background:var(--color-low)"></span> Low</li>
-                    <li><span class="legend-swatch" style="background:var(--color-minimal)"></span> Minimal</li>
-                </ul>
-            </aside>
-        </div>
-    </section>
-
-    <!-- SECTION 3: PEOPLE GRID -->
-    <section id="people" class="section people-section">
-        <header class="section-header">
-            <h2 class="section-title">The <span class="title-accent">Individuals</span></h2>
-        </header>
-        <div class="people-controls">
-            <div class="search-wrapper">
-                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <input type="text" id="personSearch" class="search-input" placeholder="Search by name..." autocomplete="off">
-            </div>
-            <div class="filter-row">
-                <div class="filter-pills" role="group" aria-label="Filter by impunity level">
-                    <button class="pill active" data-filter="all">All</button>
-                    <button class="pill" data-filter="critical">Critical</button>
-                    <button class="pill" data-filter="high">High</button>
-                    <button class="pill" data-filter="moderate">Moderate</button>
-                    <button class="pill" data-filter="low">Low</button>
-                </div>
-                <div class="sort-wrapper">
-                    <label for="sortSelect" class="sort-label">Sort</label>
-                    <select id="sortSelect" class="sort-select">
-                        <option value="impunity" selected>Impunity</option>
-                        <option value="name">Name A&ndash;Z</option>
-                        <option value="consequence">Consequence</option>
-                        <option value="evidence">Evidence</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-        <div id="people-grid" class="people-grid" role="list" aria-label="Individuals grid">
-            <!-- Cards rendered by app.js -->
-        </div>
-        <div style="text-align:center;margin-top:2rem;">
-            <button id="people-expand-btn" class="people-expand-btn" style="display:none;">
-                Show all individuals ↓
+        <nav class="mast-nav" aria-label="Sections">
+            <a href="#index">Index</a>
+            <a href="#gap">The gap</a>
+            <a href="#timeline">Since release</a>
+            <a href="#network">Network</a>
+            <a href="#models">Models</a>
+            <a href="about.html">Method</a>
+        </nav>
+        <div class="mast-tools">
+            <button class="tool-btn" id="open-search" type="button" aria-label="Search people">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span>Search</span><kbd>/</kbd>
+            </button>
+            <button class="tool-btn icon" id="theme-toggle" type="button" aria-label="Switch between light and dark">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
             </button>
         </div>
-    </section>
+    </header>
 
-    <!-- SECTION 4: GEOGRAPHIC MAP -->
-    <section id="geography" class="section geography-section">
-        <header class="section-header">
-            <h2 class="section-title">Geographic <span class="title-accent">Distribution</span></h2>
-            <p class="section-subtitle">Individuals mapped by country of origin. Node size reflects average impunity index. Click a country to filter individuals.</p>
-        </header>
-        <div id="geo-map" style="width:100%;height:500px;"></div>
-    </section>
-
-    <!-- SECTION 5: SEMANTIC SPACE -->
-    <section id="semantic" class="section semantic-section">
-        <header class="section-header">
-            <h2 class="section-title">Semantic <span class="title-accent">Space</span></h2>
-            <p class="section-subtitle">t-SNE projection of 384-dimensional person embeddings built from 1.4M case documents. Each point is a person — proximity reflects similar document contexts. Color = impunity level.</p>
-        </header>
-        <div id="semantic-plot" style="width:100%;height:550px;"></div>
-    </section>
-
-    <!-- SECTION 6: MODELS & EVALUATION -->
-    <section id="models" class="section models-section">
-        <header class="section-header">
-            <h2 class="section-title">Models & <span class="title-accent">Evaluation</span></h2>
-            <p class="section-subtitle">Three complementary ML approaches evaluated with multiple metrics and stress tests to understand model limitations and guide improvement.</p>
-        </header>
-
-        <!-- NLP Approach -->
-        <div class="approach-panel">
-            <h3 class="panel-heading">ML Pipeline</h3>
-            <div class="approach-grid">
-                <div class="approach-step">
-                    <div class="step-number">01</div>
-                    <h4>Feature Extraction</h4>
-                    <p>7 tabular features per person: Epstein email/EFTA document count, DOJ corpus mentions, keyword co-occurrence with abuse-related terms, Epstein flight legs, person-to-person connections, black book inclusion, and a raw evidence index.</p>
-                </div>
-                <div class="approach-step">
-                    <div class="step-number">02</div>
-                    <h4>Semantic Embeddings</h4>
-                    <p>all-MiniLM-L6-v2 (SentenceTransformer) encodes each person's full document evidence text into 384-dimensional vectors via sliding-window mean pooling, capturing contextual meaning across 1.4 million documents.</p>
-                </div>
-                <div class="approach-step">
-                    <div class="step-number">03</div>
-                    <h4>Classification</h4>
-                    <p>Two models trained on labeled individuals: Logistic Regression on 7 tabular features (class-balanced, StandardScaler). ST + SVC combines 384-dim embeddings with tabular features into a 391-dim space, classified by a calibrated LinearSVC.</p>
-                </div>
-                <div class="approach-step">
-                    <div class="step-number">04</div>
-                    <h4>Consensus</h4>
-                    <p>Final probability is the mean of both models' calibrated scores. Inference runs over all 1,264 individuals, producing per-person consequence probabilities that surface patterns invisible to simple rule-based approaches.</p>
+    <main>
+        <!-- ── HERO ─────────────────────────────────────────── -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow" id="hero-stamp">Epstein files</p>
+                <h1 id="hero-title">
+                    <span class="h-line"><span data-n="scored">—</span> people leave a trail in the Epstein files.</span>
+                    <span class="h-line"><mark class="redact"><span data-n="any">—</span> have faced</mark> any consequence.</span>
+                </h1>
+                <p class="dek">We read 1.4 million documents released by the U.S. Department of Justice, measured how much documentary evidence exists about each person named, and compared it with what happened to them. The difference is the impunity index.</p>
+                <p class="caveat">Being named in the files is not evidence of wrongdoing. A score measures paperwork and outcomes, not guilt. <a href="about.html">How to read it</a></p>
+                <div class="hero-actions">
+                    <a class="btn solid" href="#index">Open the index</a>
+                    <a class="btn" href="#timeline">What has happened since</a>
                 </div>
             </div>
-        </div>
+            <figure class="unit-figure">
+                <figcaption>
+                    <span class="fig-label">One square per person, most documented first</span>
+                    <ul class="legend" id="unit-legend"></ul>
+                </figcaption>
+                <div class="unit-grid" id="unit-grid"></div>
+                <p class="fig-readout" id="unit-readout" aria-live="polite">Hover or tap a square</p>
+            </figure>
+        </section>
 
-        <!-- Model Tabs -->
-        <div class="model-tabs-container">
-            <div class="tab-bar" role="tablist">
-                <button class="tab active" data-tab="comparison" role="tab">Model Comparison</button>
-                <button class="tab" data-tab="confusion" role="tab">Confusion Matrices</button>
-                <button class="tab" data-tab="stress" role="tab">Stress Tests</button>
-                <button class="tab" data-tab="limitations" role="tab">Limitations & Insights</button>
-            </div>
+        <section class="numbers" aria-label="Key figures">
+            <div><b data-n="documents">—</b><span>DOJ documents analysed</span></div>
+            <div><b data-n="scored">—</b><span>people with a measurable footprint</span></div>
+            <div><b data-n="pct0">—</b><span>of them have faced no consequence</span></div>
+            <div><b data-n="tier2">—</b><span>charged, convicted or imprisoned</span></div>
+        </section>
 
-            <div class="tab-content active" id="tab-comparison">
-                <div class="models-comparison-grid">
-                    <div id="modelCards"></div>
-                </div>
-                <div class="metrics-chart-row">
-                    <div id="metricsBarChart" class="chart-container"></div>
-                </div>
-            </div>
-
-            <div class="tab-content" id="tab-confusion">
-                <div class="confusion-grid" id="confusionMatrices"></div>
-            </div>
-
-            <div class="tab-content" id="tab-stress">
-                <div class="stress-panel">
-                    <h4>Feature Ablation Study</h4>
-                    <p class="panel-desc">How much does each feature contribute? Bars show F1 score when each feature is removed. Dashed line = full model baseline.</p>
-                    <div id="ablationChart" class="chart-container"></div>
-                </div>
-            </div>
-
-            <div class="tab-content" id="tab-limitations">
-                <div class="limitations-grid" id="limitationsContent"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 5: ANALYSIS -->
-    <section id="analysis" class="section analysis-section">
-        <header class="section-header">
-            <h2 class="section-title">The <span class="title-accent">Gap</span></h2>
-            <p class="section-subtitle">Does evidence of involvement predict real-world consequences?</p>
-        </header>
-        <div class="analysis-grid">
-            <div class="analysis-panel panel-scatter">
-                <h3 class="panel-heading">Impunity Gap: Evidence vs. Consequences</h3>
-                <div id="scatterPlot" class="chart-container"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PERSON MODAL -->
-    <div id="person-modal" class="modal-overlay" role="dialog" aria-modal="true" hidden>
-        <div class="modal-panel">
-            <button class="modal-close" aria-label="Close">&times;</button>
-            <header class="modal-header-content">
-                <img id="modal-image" class="modal-person-image" src="" alt="" />
-                <div>
-                    <h2 id="modal-name" class="modal-person-name"></h2>
-                    <span id="modal-level" class="modal-impunity-badge"></span>
-                    <p id="modal-bio" style="margin:0.35rem 0 0;font-size:0.82rem;color:var(--text-secondary);font-weight:500;line-height:1.4;"></p>
-                </div>
+        <!-- ── INDEX ────────────────────────────────────────── -->
+        <section class="block" id="index" aria-labelledby="index-title">
+            <header class="block-head">
+                <p class="eyebrow">01 · The index</p>
+                <h2 id="index-title">Who is in the files, and what happened to them</h2>
+                <p class="block-dek">Ranked by impunity: strong documentary evidence and little consequence puts a name near the top. Select a row for the documents, sources and score behind it.</p>
             </header>
-            <div class="modal-body-content">
-                <!-- Row 1: Gauge + NLP Features -->
-                <div class="modal-columns">
-                    <div class="modal-col-left">
-                        <div class="modal-gauge-wrapper">
-                            <h3 class="modal-section-title modal-tooltip-wrap">Impunity Index <span class="modal-info-icon">&#9432;<span class="modal-info-tooltip">A high Impunity Score means strong documentary evidence of involvement but little to no legal consequence. A low score means they were held accountable relative to their evidence footprint.</span></span></h3>
-                            <div id="modal-gauge"></div>
-                            <div id="modal-score-breakdown" class="score-breakdown"></div>
-                        </div>
-                    </div>
-                    <div class="modal-col-right">
-                        <div class="modal-features-wrapper">
-                            <h3 class="modal-section-title">NLP Features</h3>
-                            <div id="modal-features" class="features-grid"></div>
-                        </div>
-                    </div>
+
+            <div class="controls">
+                <div class="search-field">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="q" type="search" placeholder="Search a name" autocomplete="off" spellcheck="false" aria-label="Search by name">
                 </div>
-                <!-- Row 2: Consequence + ML Evidence (full width) -->
-                <div class="modal-columns" style="margin-bottom:1rem;">
-                    <div>
-                        <div class="modal-consequence-wrapper">
-                            <h3 class="modal-section-title">Consequence</h3>
-                            <div id="modal-consequence"></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="modal-predictions-wrapper">
-                            <h3 class="modal-section-title">ML Evidence Signals</h3>
-                            <div id="modal-predictions"></div>
-                        </div>
-                    </div>
+                <div class="seg" role="group" aria-label="Filter by consequence" id="tier-filter">
+                    <button type="button" data-tier="all" aria-pressed="true">All</button>
+                    <button type="button" data-tier="0" aria-pressed="false"><i class="sw t0"></i>None</button>
+                    <button type="button" data-tier="1" aria-pressed="false"><i class="sw t1"></i>Soft</button>
+                    <button type="button" data-tier="2" aria-pressed="false"><i class="sw t2"></i>Hard</button>
                 </div>
-                <!-- Citations -->
-                <div class="modal-summary-wrapper" id="modal-summary-section">
-                    <h3 class="modal-section-title">Top Supporting Documents</h3>
-                    <p id="modal-summary-text" class="summary-text" style="margin-bottom:0.6rem;font-size:0.85rem;color:var(--text-secondary);line-height:1.6;"></p>
-                    <div id="modal-citations" class="citations-list"></div>
+                <label class="select"><span class="sr-only">Sector</span>
+                    <select id="sector-filter"><option value="">All sectors</option></select>
+                </label>
+                <label class="select"><span class="sr-only">Country</span>
+                    <select id="country-filter"><option value="">All countries</option></select>
+                </label>
+                <label class="check"><input type="checkbox" id="flights-filter"><span>Flew on Epstein aircraft</span></label>
+                <label class="check"><input type="checkbox" id="bb-filter"><span>In the black book</span></label>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Lists">
+                <button role="tab" id="tab-scored" aria-selected="true" data-list="scored">Scored <span data-n="scored"></span></button>
+                <button role="tab" id="tab-context" aria-selected="false" data-list="context">Listed for context <span data-n="context"></span></button>
+                <p class="result-count" id="result-count" aria-live="polite"></p>
+            </div>
+            <p class="context-note" id="context-note" hidden>Survivors, investigators, prosecutors, judges, lawyers and reporters appear in the files because of what they did about Epstein or what was done to them. They are listed here without a score.</p>
+
+            <div class="table-wrap">
+                <table class="index-table" id="index-table">
+                    <thead>
+                        <tr>
+                            <th class="c-rank" scope="col">#</th>
+                            <th scope="col"><button type="button" data-sort="name">Name</button></th>
+                            <th class="c-sector" scope="col"><button type="button" data-sort="sector">Sector</button></th>
+                            <th class="c-ev" scope="col"><button type="button" data-sort="ev">Evidence</button></th>
+                            <th class="c-tier" scope="col"><button type="button" data-sort="tier">Consequence</button></th>
+                            <th class="c-imp" scope="col"><button type="button" data-sort="imp">Impunity</button></th>
+                        </tr>
+                    </thead>
+                    <tbody id="index-body"></tbody>
+                </table>
+                <p class="empty" id="index-empty" hidden>No one matches those filters. <button type="button" class="linkish" id="reset-filters">Clear filters</button></p>
+            </div>
+            <div class="more-row"><button type="button" class="btn" id="show-more">Show more</button></div>
+        </section>
+
+        <!-- ── THE GAP ──────────────────────────────────────── -->
+        <section class="block" id="gap" aria-labelledby="gap-title">
+            <header class="block-head">
+                <p class="eyebrow">02 · The gap</p>
+                <h2 id="gap-title">More evidence has not meant more consequence</h2>
+                <p class="block-dek">Each dot is a person, placed by how much evidence the files hold about them. If accountability tracked evidence, the lower rows would fill up toward the right.</p>
+            </header>
+            <div class="panel">
+                <div id="strip-chart" class="chart"></div>
+                <p class="chart-readout" id="strip-readout" aria-live="polite">Hover a dot for the name. Select it to open the profile.</p>
+            </div>
+            <div class="split">
+                <div class="panel">
+                    <h3>Share facing any consequence, by sector</h3>
+                    <div id="sector-bars" class="bars"></div>
                 </div>
-                <!-- Connections -->
-                <div class="modal-connections-wrapper">
-                    <h3 class="modal-section-title">Connected Individuals</h3>
-                    <div id="modal-connections" class="connections-list" role="list"></div>
+                <div class="panel">
+                    <h3>Where the people named are from</h3>
+                    <div id="country-bars" class="bars"></div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
+
+        <!-- ── TIMELINE ─────────────────────────────────────── -->
+        <section class="block" id="timeline" aria-labelledby="timeline-title">
+            <header class="block-head">
+                <p class="eyebrow">03 · Since release</p>
+                <h2 id="timeline-title">What has happened since the files came out</h2>
+                <p class="block-dek" id="timeline-dek">Resignations, investigations, arrests and court action tied to the releases. Every entry links to its source.</p>
+            </header>
+            <div class="seg small" role="group" aria-label="Filter timeline" id="timeline-filter"></div>
+            <ol class="timeline" id="timeline-list"></ol>
+            <div class="more-row"><button type="button" class="btn" id="timeline-more" hidden>Show earlier entries</button></div>
+        </section>
+
+        <!-- ── NETWORK ──────────────────────────────────────── -->
+        <section class="block" id="network" aria-labelledby="network-title">
+            <header class="block-head">
+                <p class="eyebrow">04 · Network</p>
+                <h2 id="network-title">Who appears alongside whom</h2>
+                <p class="block-dek">The most-documented people, linked when they are named in the same documents. Larger circles mean more evidence. Sharing a document is not sharing conduct.</p>
+            </header>
+            <div class="panel network-panel">
+                <div id="network-chart" class="chart tall"></div>
+                <p class="chart-readout" id="network-readout" aria-live="polite">Hover a circle to see its links. Select it to open the profile.</p>
+            </div>
+        </section>
+
+        <!-- ── MODELS ───────────────────────────────────────── -->
+        <section class="block" id="models" aria-labelledby="models-title">
+            <header class="block-head">
+                <p class="eyebrow">05 · Models</p>
+                <h2 id="models-title">Can the documents predict who faces consequences?</h2>
+                <p class="block-dek">We trained four classifiers on 66 hand-labelled people. The honest answer: barely better than guessing "no one", and that is the finding.</p>
+            </header>
+            <div class="panel">
+                <div class="table-wrap"><table class="model-table" id="model-table"></table></div>
+                <p class="fine">Held-out test set of 14 people, 3 with a consequence. With so few positives, one wrong call moves F1 a long way. Model scores on profiles are a signal about documents, never a finding about a person.</p>
+            </div>
+            <div class="split">
+                <div class="panel">
+                    <h3>What each feature contributes</h3>
+                    <p class="fine">Macro F1 when the model is retrained on a different set of features.</p>
+                    <div id="ablation-bars" class="bars"></div>
+                </div>
+                <div class="panel">
+                    <h3>Map of document language</h3>
+                    <p class="fine">Each dot is a person, placed by the language of the documents that mention them. Nearby dots are written about in similar terms.</p>
+                    <div id="semantic-chart" class="chart"></div>
+                    <p class="chart-readout" id="semantic-readout" aria-live="polite">&nbsp;</p>
+                </div>
+            </div>
+            <div class="limits">
+                <article><h3>Few labels</h3><p>Only 66 people were labelled by hand: 51 with no consequence and 15 with one. Every model here is limited by that before anything else.</p></article>
+                <article><h3>Imbalance</h3><p>A model that always answers "no consequence" is right 79% of the time. Accuracy flatters, so we report macro F1 and MCC beside it.</p></article>
+                <article><h3>A documented failure</h3><p>Fine-tuning Legal-BERT on this little data scored 46%, below the baseline. We kept the result because it shows where the method stops working.</p></article>
+                <article><h3>Approximated features</h3><p>Full text features exist for the 66 labelled people. For everyone else the models use corpus counts as stand-ins.</p></article>
+            </div>
+        </section>
+    </main>
 
     <footer class="site-footer">
-        <p>Data sourced from publicly released DOJ/EFTA documents. Built with Python, Flask, scikit-learn, SentenceTransformers, ChromaDB, D3.js, and Plotly.</p>
-        <p><a href="https://github.com/lindsaygross/epstein-accountability-index" style="color:var(--accent-cyan);text-decoration:none;" target="_blank">View on GitHub</a></p>
+        <div>
+            <p class="wordmark"><span class="wordmark-bar" aria-hidden="true"></span>The Impunity Index</p>
+            <p>Built at Duke by Lindsay Gross, Shreya Mendi and Andrew Jin. Advised by Brinnae Bent, PhD.</p>
+            <p class="fine" id="footer-stamp"></p>
+        </div>
+        <nav aria-label="Project links">
+            <a href="about.html">Method, ethics and disclaimers</a>
+            <a href="about.html#corrections">Report an error</a>
+            <a href="https://github.com/lindsaygross/epstein-accountability-index" target="_blank" rel="noopener">Code on GitHub</a>
+            <a href="https://docs.google.com/document/d/1wkXUOo-BXnn0kI2f1_4g1x1zsEUOykprVHxX1lAG3O8/edit?usp=sharing" target="_blank" rel="noopener">White paper</a>
+            <a href="https://www.justice.gov/epstein" target="_blank" rel="noopener">DOJ Epstein library</a>
+        </nav>
     </footer>
 
-    <!-- CONTENT WARNING GATE -->
-    <div id="content-gate" class="content-gate">
-        <div class="gate-inner">
-            <div class="gate-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
-                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                    <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-                </svg>
+    <!-- ── PROFILE DRAWER ───────────────────────────────────── -->
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Profile" hidden tabindex="-1">
+        <div class="drawer-bar">
+            <span class="eyebrow" id="drawer-kicker">Profile</span>
+            <div class="drawer-tools">
+                <button type="button" class="tool-btn" id="drawer-copy">Copy link</button>
+                <button type="button" class="tool-btn icon" id="drawer-close" aria-label="Close profile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+                </button>
             </div>
-            <h2 class="gate-title">Content Warning</h2>
-            <p class="gate-body">This site contains AI-generated analysis of publicly released court documents related to the Jeffrey Epstein case. Some content describes allegations of sexual abuse, trafficking, and exploitation of minors. This material may be disturbing.</p>
-            <p class="gate-secondary">This tool is for research and informational purposes only. It does not constitute legal advice or imply guilt of any named individual.</p>
-            <label class="gate-checkbox-label">
-                <input type="checkbox" id="gate-age-check" class="gate-checkbox">
-                <span>I confirm I am 18 years or older</span>
-            </label>
-            <button id="gate-continue" class="gate-btn" disabled>I Understand, Continue</button>
-            <a href="/about" class="gate-about-link">Learn more about this project &rarr;</a>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <!-- ── CONTENT NOTICE ───────────────────────────────────── -->
+    <div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="notice-title" hidden>
+        <div class="notice-card">
+            <p class="eyebrow">Before you continue</p>
+            <h2 id="notice-title">This site discusses sexual abuse and trafficking</h2>
+            <p>It analyses publicly released court and government records from the Jeffrey Epstein case. Some quoted material describes the abuse of minors.</p>
+            <p>Scores are produced by software and can be wrong. Nothing here is a legal finding, and being named in the files does not imply guilt.</p>
+            <div class="hero-actions">
+                <button type="button" class="btn solid" id="notice-ok">I understand, continue</button>
+                <a class="btn" href="about.html">Read the method first</a>
+            </div>
         </div>
     </div>
 
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="static/vendor/d3.v7.min.js" defer></script>
+    <script src="static/js/app.js" defer></script>
 </body>
 </html>

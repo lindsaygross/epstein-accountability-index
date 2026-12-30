@@ -1,76 +1,1052 @@
 {
   "Jeffrey Epstein": [
-    {"title": "Jeffrey Epstein indicted on sex trafficking charges", "url": "https://www.justice.gov/usao-sdny/pr/jeffrey-epstein-charged-sex-trafficking-conspiracy", "source": "DOJ"},
-    {"title": "Epstein found dead in jail cell", "url": "https://www.nytimes.com/2019/08/10/nyregion/jeffrey-epstein-suicide.html", "source": "NYT"},
-    {"title": "2008 Florida plea deal for solicitation of prostitution", "url": "https://www.miamiherald.com/news/local/article220097825.html", "source": "Miami Herald"}
+    {
+      "title": "Jeffrey Epstein indicted on sex trafficking charges",
+      "url": "https://www.justice.gov/usao-sdny/pr/jeffrey-epstein-charged-sex-trafficking-conspiracy",
+      "source": "DOJ"
+    },
+    {
+      "title": "Epstein found dead in jail cell",
+      "url": "https://www.nytimes.com/2019/08/10/nyregion/jeffrey-epstein-suicide.html",
+      "source": "NYT"
+    },
+    {
+      "title": "2008 Florida plea deal for solicitation of prostitution",
+      "url": "https://www.miamiherald.com/news/local/article220097825.html",
+      "source": "Miami Herald"
+    }
   ],
   "Ghislaine Maxwell": [
-    {"title": "Ghislaine Maxwell sentenced to 20 years for sex trafficking", "url": "https://www.justice.gov/usao-sdny/pr/ghislaine-maxwell-sentenced-20-years-prison-sex-trafficking-minor", "source": "DOJ"},
-    {"title": "Maxwell convicted on five of six counts", "url": "https://www.nytimes.com/2021/12/29/nyregion/ghislaine-maxwell-verdict.html", "source": "NYT"}
+    {
+      "title": "Federal judge rejects Ghislaine Maxwell's 'miscarriage of justice' claim and bid for prison release",
+      "url": "https://www.pbs.org/newshour/nation/federal-judge-rejects-ghislaine-maxwells-miscarriage-of-justice-claim-and-bid-for-prison-release",
+      "source": "PBS NewsHour / AP",
+      "date": "2026-08"
+    },
+    {
+      "title": "Federal judge rejects Ghislaine Maxwell's 'miscarriage of justice' claims and bid for prison release",
+      "url": "https://www.inquirer.com/news/nation-world/ghislaine-maxwell-habeas-petition-new-evidence-judge-rejects-prison-release-jeffrey-epstein-20260825.html",
+      "source": "Philadelphia Inquirer / AP",
+      "date": "2026-08-25"
+    },
+    {
+      "title": "Lawyer: Ghislaine Maxwell will clear Trump, Clinton in return for clemency",
+      "url": "https://www.upi.com/Top_News/US/2026/02/09/ghislaine-maxwell-plead-fifth-amendment-house-deposition/3451770646829/",
+      "source": "UPI",
+      "date": "2026-02-09"
+    }
   ],
   "Jean-Luc Brunel": [
-    {"title": "Jean-Luc Brunel found dead in Paris jail cell", "url": "https://www.bbc.com/news/world-europe-60390702", "source": "BBC"},
-    {"title": "Brunel charged with rape of minors and sex trafficking", "url": "https://www.theguardian.com/us-news/2020/dec/16/jean-luc-brunel-arrested-paris-epstein", "source": "Guardian"}
+    {
+      "title": "Former Model Agent Tied to Epstein Found Dead in Paris Jail",
+      "url": "https://www.bloomberg.com/news/articles/2022-02-19/former-model-agent-with-ties-to-epstein-found-dead-in-paris-jail",
+      "source": "Bloomberg",
+      "date": "2022-02-19"
+    },
+    {
+      "title": "Epstein-linked modeling agent found dead in French jail cell",
+      "url": "https://www.timesofisrael.com/epstein-linked-modeling-agent-found-dead-in-french-jail-cell/",
+      "source": "Times of Israel / AFP",
+      "date": "2022-02-19"
+    }
   ],
   "Prince Andrew": [
-    {"title": "Prince Andrew settles sexual abuse lawsuit with Virginia Giuffre", "url": "https://www.bbc.com/news/uk-60393843", "source": "BBC"},
-    {"title": "Andrew stripped of military titles and royal patronages", "url": "https://www.theguardian.com/uk-news/2022/jan/13/prince-andrew-stripped-military-affiliations-patronages", "source": "Guardian"}
+    {
+      "title": "Andrew Mountbatten-Windsor investigation could examine sexual misconduct allegations",
+      "url": "https://abc17news.com/news/national-world/cnn-world/2026/05/22/british-police-appeal-for-information-relating-to-andrew-mountbatten-windsor-investigation/",
+      "source": "CNN via ABC17",
+      "date": "2026-05-22"
+    },
+    {
+      "title": "Epstein files: The arrests and the resignations",
+      "url": "https://www.aljazeera.com/news/2026/2/24/epstein-files-the-arrests-and-the-resignations",
+      "source": "Al Jazeera",
+      "date": "2026-02-24"
+    },
+    {
+      "title": "Relive the Royal family's turbulent 2026",
+      "url": "https://yahoo.com/news/world/articles/relive-royal-family-turbulent-2026-112159735.html",
+      "source": "Yahoo News (Telegraph)",
+      "date": "2026-12"
+    }
   ],
   "Donald Trump": [
-    {"title": "No criminal charges filed related to Epstein; served as 45th and 47th President", "url": "https://www.reuters.com/article/factcheck-trump-epstein-idUSL1N2Y61GS", "source": "Reuters"},
-    {"title": "2016 lawsuit alleging rape of 13-year-old dropped before election", "url": "https://www.theguardian.com/us-news/2016/nov/04/donald-trump-teenage-rape-accusations-lawsuit-dropped", "source": "Guardian"},
-    {"title": "FBI complaint reports on Trump-Epstein allegations in released DOJ files", "url": "https://www.justice.gov/epstein", "source": "DOJ"}
+    {
+      "title": "No criminal charges filed related to Epstein; served as 45th and 47th President",
+      "url": "https://www.reuters.com/article/factcheck-trump-epstein-idUSL1N2Y61GS",
+      "source": "Reuters"
+    },
+    {
+      "title": "2016 lawsuit alleging rape of 13-year-old dropped before election",
+      "url": "https://www.theguardian.com/us-news/2016/nov/04/donald-trump-teenage-rape-accusations-lawsuit-dropped",
+      "source": "Guardian"
+    },
+    {
+      "title": "FBI complaint reports on Trump-Epstein allegations in released DOJ files",
+      "url": "https://www.justice.gov/epstein",
+      "source": "DOJ"
+    }
   ],
   "Bill Clinton": [
-    {"title": "No charges filed; Clinton denied close relationship with Epstein", "url": "https://www.nytimes.com/2019/07/09/nyregion/bill-clinton-jeffrey-epstein.html", "source": "NYT"},
-    {"title": "Flight logs show Clinton flew on Epstein's plane 26 times", "url": "https://www.foxnews.com/us/flight-logs-show-bill-clinton-flew-on-sex-offenders-jet-much-more-than-previously-known", "source": "Fox News"}
+    {
+      "title": "No charges filed; Clinton denied close relationship with Epstein",
+      "url": "https://www.nytimes.com/2019/07/09/nyregion/bill-clinton-jeffrey-epstein.html",
+      "source": "NYT"
+    },
+    {
+      "title": "Flight logs show Clinton flew on Epstein's plane 26 times",
+      "url": "https://www.foxnews.com/us/flight-logs-show-bill-clinton-flew-on-sex-offenders-jet-much-more-than-previously-known",
+      "source": "Fox News"
+    }
   ],
   "Alan Dershowitz": [
-    {"title": "Dershowitz accused by Virginia Giuffre; denied allegations", "url": "https://www.newyorker.com/magazine/2019/08/05/alan-dershowitz-devils-advocate", "source": "New Yorker"},
-    {"title": "Giuffre later recanted accusations against Dershowitz", "url": "https://apnews.com/article/virginia-giuffre-alan-dershowitz-epstein-recant-aa47e4c91c76a5a7eb6e40bee82361fb", "source": "AP"}
+    {
+      "title": "Epstein victim drops her lawsuit against lawyer Alan Dershowitz",
+      "url": "https://www.nbcnews.com/news/epstein-victim-drops-lawsuit-lawyer-alan-dershowitz-rcna56250",
+      "source": "NBC News",
+      "date": "2022-11-08"
+    },
+    {
+      "title": "Dershowitz Told By Attorneys He Cannot Legally Testify on Epstein Ties",
+      "url": "https://www.thecrimson.com/article/2026/7/18/dershowitz-epstein-testimony/",
+      "source": "The Harvard Crimson",
+      "date": "2026-07-18"
+    },
+    {
+      "title": "Comer warns Dershowitz of subpoena after backing out of Epstein testimony",
+      "url": "https://www.foxnews.com/politics/comer-threatens-subpoena-dershowitz-after-he-refuses-epstein-testimony",
+      "source": "Fox News",
+      "date": "2026-07-21"
+    }
   ],
   "Leon Black": [
-    {"title": "Leon Black paid Epstein $158 million for advice; stepped down as Apollo CEO", "url": "https://www.nytimes.com/2021/01/25/business/leon-black-jeffrey-epstein.html", "source": "NYT"},
-    {"title": "No criminal charges; settled civil lawsuit", "url": "https://www.reuters.com/business/finance/apollo-global-managements-leon-black-sued-by-woman-who-alleged-rape-2021-10-01/", "source": "Reuters"}
+    {
+      "title": "House votes to hold Leon Black in contempt of Congress over Epstein subpoenas defiance",
+      "url": "https://www.cnbc.com/2026/09/16/leon-black-contempt-house-epstein-subpoenas-refusal.html",
+      "source": "CNBC",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "US House Refers Apollo Co-Founder Leon Black to DOJ Over Epstein Probe",
+      "url": "https://www.bloomberg.com/news/articles/2026-09-16/billionaire-leon-black-referred-by-us-house-to-doj-for-contempt",
+      "source": "Bloomberg",
+      "date": "2026-09-16"
+    },
+    {
+      "title": "House votes unanimously to hold Epstein business associate Leon Black in contempt of Congress",
+      "url": "https://www.cbsnews.com/news/house-votes-to-hold-leon-black-jeffrey-epstein-contempt-of-congress/",
+      "source": "CBS News",
+      "date": "2026-09-16"
+    }
   ],
   "Les Wexner": [
-    {"title": "Wexner severed ties with Epstein in 2007; said Epstein misappropriated funds", "url": "https://www.nytimes.com/2019/08/07/business/les-wexner-epstein.html", "source": "NYT"},
-    {"title": "No charges filed against Wexner", "url": "https://www.wsj.com/articles/l-brands-ceo-les-wexner-likely-to-step-down-11580777765", "source": "WSJ"}
+    {
+      "title": "Wexner severed ties with Epstein in 2007; said Epstein misappropriated funds",
+      "url": "https://www.nytimes.com/2019/08/07/business/les-wexner-epstein.html",
+      "source": "NYT"
+    },
+    {
+      "title": "No charges filed against Wexner",
+      "url": "https://www.wsj.com/articles/l-brands-ceo-les-wexner-likely-to-step-down-11580777765",
+      "source": "WSJ"
+    }
   ],
   "Kevin Spacey": [
-    {"title": "Spacey acquitted of sexual assault charges in UK", "url": "https://www.bbc.com/news/uk-66293620", "source": "BBC"},
-    {"title": "Found not liable in civil sexual abuse case", "url": "https://www.nytimes.com/2022/10/20/nyregion/kevin-spacey-trial-verdict.html", "source": "NYT"}
+    {
+      "title": "Kevin Spacey calls for release of Epstein files",
+      "url": "https://www.yahoo.com/news/kevin-spacey-calls-release-epstein-030721755.html",
+      "source": "Yahoo (syndicated)",
+      "date": "2025-07"
+    },
+    {
+      "title": "LIST: Which public figures are in the Epstein files?",
+      "url": "https://cnycentral.com/news/nation-world/which-public-figures-are-in-epstein-files-bill-clinton-diana-ross-michael-jackson-mick-jagger-kevin-spacey-chris-tucker-phil-collins-minnie-driver-wiesel-names-images-documents",
+      "source": "CNY Central",
+      "date": "2025-12"
+    }
   ],
   "Harvey Weinstein": [
-    {"title": "Weinstein convicted of rape in New York", "url": "https://www.nytimes.com/2020/02/24/nyregion/harvey-weinstein-verdict.html", "source": "NYT"},
-    {"title": "Sentenced to 23 years in New York, 16 years in Los Angeles", "url": "https://www.reuters.com/legal/weinstein-convicted-los-angeles-rape-trial-2022-12-19/", "source": "Reuters"}
+    {
+      "title": "Weinstein convicted of rape in New York",
+      "url": "https://www.nytimes.com/2020/02/24/nyregion/harvey-weinstein-verdict.html",
+      "source": "NYT"
+    },
+    {
+      "title": "Sentenced to 23 years in New York, 16 years in Los Angeles",
+      "url": "https://www.reuters.com/legal/weinstein-convicted-los-angeles-rape-trial-2022-12-19/",
+      "source": "Reuters"
+    }
   ],
   "Bill Cosby": [
-    {"title": "Cosby convicted of sexual assault; conviction later overturned", "url": "https://www.nytimes.com/2021/06/30/arts/television/bill-cosby-release-prison.html", "source": "NYT"}
+    {
+      "title": "Cosby convicted of sexual assault; conviction later overturned",
+      "url": "https://www.nytimes.com/2021/06/30/arts/television/bill-cosby-release-prison.html",
+      "source": "NYT"
+    }
   ],
   "R. Kelly": [
-    {"title": "R. Kelly convicted of racketeering and sex trafficking", "url": "https://www.justice.gov/usao-edny/pr/r-kelly-convicted-racketeering-and-sex-trafficking", "source": "DOJ"},
-    {"title": "Sentenced to 30 years in prison", "url": "https://www.nytimes.com/2022/06/29/arts/music/r-kelly-sentencing.html", "source": "NYT"}
+    {
+      "title": "R. Kelly convicted of racketeering and sex trafficking",
+      "url": "https://www.justice.gov/usao-edny/pr/r-kelly-convicted-racketeering-and-sex-trafficking",
+      "source": "DOJ"
+    },
+    {
+      "title": "Sentenced to 30 years in prison",
+      "url": "https://www.nytimes.com/2022/06/29/arts/music/r-kelly-sentencing.html",
+      "source": "NYT"
+    }
   ],
   "Ehud Barak": [
-    {"title": "No charges; Barak acknowledged visiting Epstein's residences", "url": "https://www.thedailybeast.com/jeffrey-epstein-accuser-says-she-was-forced-to-have-sex-with-ehud-barak", "source": "Daily Beast"}
+    {
+      "title": "No charges; Barak acknowledged visiting Epstein's residences",
+      "url": "https://www.thedailybeast.com/jeffrey-epstein-accuser-says-she-was-forced-to-have-sex-with-ehud-barak",
+      "source": "Daily Beast"
+    }
   ],
   "Woody Allen": [
-    {"title": "No charges related to Epstein; separate sexual abuse allegations denied", "url": "https://www.nytimes.com/2021/02/21/arts/television/allen-v-farrow-review.html", "source": "NYT"}
+    {
+      "title": "No charges related to Epstein; separate sexual abuse allegations denied",
+      "url": "https://www.nytimes.com/2021/02/21/arts/television/allen-v-farrow-review.html",
+      "source": "NYT"
+    }
   ],
   "Bill Richardson": [
-    {"title": "Richardson denied Giuffre's allegations; died in 2023", "url": "https://apnews.com/article/bill-richardson-dies-former-new-mexico-governor-1ac3e9c80e01b6e4be6c89ad86e3e3f2", "source": "AP"}
+    {
+      "title": "Richardson denied Giuffre's allegations; died in 2023",
+      "url": "https://apnews.com/article/bill-richardson-dies-former-new-mexico-governor-1ac3e9c80e01b6e4be6c89ad86e3e3f2",
+      "source": "AP"
+    }
   ],
   "Sarah Kellen": [
-    {"title": "Named as co-conspirator but received immunity in 2008 plea deal", "url": "https://www.miamiherald.com/news/local/article221897990.html", "source": "Miami Herald"}
+    {
+      "title": "Named as co-conspirator but received immunity in 2008 plea deal",
+      "url": "https://www.miamiherald.com/news/local/article221897990.html",
+      "source": "Miami Herald"
+    }
   ],
   "Lesley Groff": [
-    {"title": "Named as co-conspirator; received immunity in 2008 plea deal", "url": "https://www.miamiherald.com/news/local/article221897990.html", "source": "Miami Herald"}
+    {
+      "title": "Who is Lesley Groff, Jeffrey Epstein's former assistant interviewed in House probe?",
+      "url": "https://www.pbs.org/newshour/politics/who-is-lesley-groff-jeffrey-epsteins-former-assistant-being-interviewed-in-house-probe",
+      "source": "PBS NewsHour",
+      "date": "2026-06"
+    },
+    {
+      "title": "Oversight Committee Releases Gates and Groff Transcripts",
+      "url": "https://oversight.house.gov/release/oversight-committee-releases-gates-and-groff-transcripts/",
+      "source": "House Oversight Committee",
+      "date": "2026-06-23"
+    },
+    {
+      "title": "Civil Case Against Jeffrey Epstein's Former Executive Assistant Lesley Groff Dropped",
+      "url": "https://rss.globenewswire.com/news-release/2021/12/30/2359401/0/en/Civil-Case-Against-Jeffrey-Epstein-s-Former-Executive-Assistant-Lesley-Groff-Dropped.html",
+      "source": "GlobeNewswire (press release from her lawyers)",
+      "date": "2021-12-30"
+    },
+    {
+      "title": "Attorneys: Judge Discontinues Epstein Victim's Civil Case Against New Canaan Woman Who Worked for Him",
+      "url": "https://newcanaanite.com/attorneys-epstein-victim-drops-civil-case-against-new-canaan-woman-who-worked-for-him-3758718",
+      "source": "New Canaanite",
+      "date": ""
+    }
   ],
   "Virginia Giuffre": [
-    {"title": "Primary accuser; settled civil suits against Maxwell, Prince Andrew", "url": "https://www.bbc.com/news/world-us-canada-60393843", "source": "BBC"}
+    {
+      "title": "Primary accuser; settled civil suits against Maxwell, Prince Andrew",
+      "url": "https://www.bbc.com/news/world-us-canada-60393843",
+      "source": "BBC"
+    }
   ],
   "George Mitchell": [
-    {"title": "Mitchell denied Giuffre's allegations", "url": "https://www.nytimes.com/2019/08/09/us/politics/george-mitchell-jeffrey-epstein.html", "source": "NYT"}
+    {
+      "title": "Queen's University Belfast cuts ties with George Mitchell, denaming research centre",
+      "url": "https://www.irishtimes.com/ireland/education/2026/02/02/george-mitchells-name-removed-from-us-ireland-scholarship-after-epstein-files-release/",
+      "source": "The Irish Times",
+      "date": "2026-02-02"
+    },
+    {
+      "title": "George Mitchell quits US education body as further Epstein files are released",
+      "url": "https://www.irishtimes.com/politics/2026/02/06/george-mitchell-quits-us-education-body-as-further-epstein-files-are-released",
+      "source": "The Irish Times",
+      "date": "2026-02-06"
+    },
+    {
+      "title": "University severs ties with former chancellor over Epstein links",
+      "url": "https://www.timeshighereducation.com/news/university-severs-ties-former-chancellor-over-epstein-links",
+      "source": "Times Higher Education",
+      "date": "2026-02"
+    }
+  ],
+  "Peter Mandelson": [
+    {
+      "title": "Former British ambassador to the U.S. released on bail after arrest in Epstein investigation",
+      "url": "https://www.nbcnews.com/world/united-kingdom/epstein-files-uk-ambassador-arrested-peter-mandelson-prince-andrew-rcna260288",
+      "source": "NBC News",
+      "date": "2026-02"
+    },
+    {
+      "title": "British police arrest former ambassador to the U.S. Peter Mandelson in probe into Epstein ties",
+      "url": "https://www.pbs.org/newshour/amp/world/british-police-arrest-former-ambassador-to-the-u-s-peter-mandelson-in-probe-into-epstein-ties",
+      "source": "PBS NewsHour / AP",
+      "date": "2026-02-23"
+    },
+    {
+      "title": "UK police launch investigation into ex-envoy Mandelson over Epstein ties",
+      "url": "https://aljazeera.com/news/2026/2/3/uks-mandelson-to-resign-from-house-of-lords-over-epstein-ties",
+      "source": "Al Jazeera",
+      "date": "2026-02-03"
+    },
+    {
+      "title": "Mandelson criminal investigation under threat as Metropolitan Police waits for Epstein files",
+      "url": "https://www.lbc.co.uk/article/mandelson-criminal-investigation-under-threat-as-metropolitan-police-waits-for-e-5HjdgNR_2/",
+      "source": "LBC (citing The Telegraph)",
+      "date": "2026-08"
+    }
+  ],
+  "Hillary Clinton": [
+    {
+      "title": "Clintons will appear for depositions in Epstein probe, staving off contempt vote",
+      "url": "https://www.cnn.com/2026/02/03/politics/clintons-depositions-epstein-contempt",
+      "source": "CNN",
+      "date": "2026-02-03"
+    },
+    {
+      "title": "Bill Clinton, Hillary Clinton depositions, Epstein files",
+      "url": "https://www.npr.org/2026/03/02/nx-s1-5732871/bill-clinton-hillary-clinton-depositions-epstein-files",
+      "source": "NPR",
+      "date": "2026-03-02"
+    }
+  ],
+  "Larry Summers": [
+    {
+      "title": "Larry Summers Steps Down From OpenAI Board Over Epstein Ties",
+      "url": "https://www.bloomberg.com/news/articles/2025-11-19/larry-summers-steps-down-from-openai-board-over-epstein-ties",
+      "source": "Bloomberg",
+      "date": "2025-11-19"
+    },
+    {
+      "title": "Summers To Resign From Teaching Appointments, Relinquish University Professorship Over Epstein Ties",
+      "url": "https://www.thecrimson.com/article/2026/2/25/summers-retire-harvard-epstein/",
+      "source": "The Harvard Crimson",
+      "date": "2026-02-25"
+    },
+    {
+      "title": "Harvard professor Larry Summers to resign as school investigates his ties to Epstein",
+      "url": "https://www.npr.org/2026/02/26/nx-s1-5726434/harvard-professor-larry-summers-to-retire-as-school-investigates-his-ties-to-epstein",
+      "source": "NPR",
+      "date": "2026-02-26"
+    }
+  ],
+  "Kathryn Ruemmler": [
+    {
+      "title": "Kathy Ruemmler, top Goldman Sachs lawyer, resigning amid Epstein fallout",
+      "url": "https://www.cnn.com/2026/02/12/politics/kathy-ruemmler-resigns-goldman-sachs-epstein-fallout",
+      "source": "CNN",
+      "date": "2026-02-12"
+    },
+    {
+      "title": "Kathryn Ruemmler resigning as Goldman Sachs' general counsel after her appearances in the Epstein files",
+      "url": "https://www.cbsnews.com/news/kathryn-ruemmler-resigning-from-goldman-sachs-epstein-files/",
+      "source": "CBS News",
+      "date": "2026-02"
+    },
+    {
+      "title": "Oversight Committee releases Kathryn Ruemmler transcript",
+      "url": "https://oversight.house.gov/release/oversight-committee-releases-kathryn-ruemmler-transcript/",
+      "source": "House Oversight Committee",
+      "date": "2026"
+    }
+  ],
+  "Sultan Ahmed bin Sulayem": [
+    {
+      "title": "Dubai-based DP World replaces chief named in Epstein files",
+      "url": "https://www.aljazeera.com/news/2026/2/13/logistics-giant-dp-world-replaces-chief-named-in-epstein-files",
+      "source": "Al Jazeera",
+      "date": "2026-02-13"
+    },
+    {
+      "title": "Businessman named in Jeffrey Epstein files replaced as chairman of major logistics company",
+      "url": "https://www.nbcnews.com/politics/politics-news/sultan-ahmed-bin-sulayem-jeffrey-epstein-rcna258902?rand=315",
+      "source": "NBC News",
+      "date": "2026-02-13"
+    }
+  ],
+  "Casey Wasserman": [
+    {
+      "title": "Wasserman to sell agency, stay with LA28 Games amid Epstein ties",
+      "url": "https://www.espn.com/olympics/story/_/id/47928858/la-28-olympics-boss-wasserman-sell-agency-amid-epstein-links",
+      "source": "ESPN",
+      "date": "2026-02"
+    },
+    {
+      "title": "Casey Wasserman to Sell Agency Amid Epstein Files Scandal",
+      "url": "https://www.hollywoodreporter.com/music/music-industry-news/casey-wasserman-selling-agency-epstein-files-scandal-1236502827/",
+      "source": "The Hollywood Reporter",
+      "date": "2026-02-13"
+    },
+    {
+      "title": "How M&A Deals Changed Sports Leagues, Teams and Businesses in 2026",
+      "url": "https://sportico.com/business/finance/2026/sports-merger-acquisition-deals-team-sales-year-in-review-1234961509",
+      "source": "Sportico",
+      "date": "2026-12"
+    }
+  ],
+  "Peter Attia": [
+    {
+      "title": "Peter Attia steps down as CBS News contributor",
+      "url": "https://www.cbsnews.com/news/peter-attia-steps-down-as-cbs-news-contributor",
+      "source": "CBS News",
+      "date": "2026-02-23"
+    },
+    {
+      "title": "Peter Attia leaves CBS News contributor role amid fallout from Epstein files",
+      "url": "https://www.nbcnews.com/business/media/peter-attia-leaves-cbs-news-contributor-role-fallout-epstein-files-rcna260314?rand=26684",
+      "source": "NBC News",
+      "date": "2026-02"
+    }
+  ],
+  "Bill Gates": [
+    {
+      "title": "Bill Gates interviewed about Jeffrey Epstein by House Oversight",
+      "url": "https://www.cnbc.com/2026/06/10/bill-gates-jeffrey-epstein-house-oversight-interview.html",
+      "source": "CNBC",
+      "date": "2026-06-10"
+    },
+    {
+      "title": "Gates Foundation reviewing Jeffrey Epstein ties, will slash 20% of staff, WSJ reports",
+      "url": "https://www.cnbc.com/2026/04/21/gates-foundation-jeffrey-epstein-jobs-cuts.html",
+      "source": "CNBC",
+      "date": "2026-04-21"
+    },
+    {
+      "title": "Oversight Committee Releases Gates and Groff Transcripts",
+      "url": "https://oversight.house.gov/release/oversight-committee-releases-gates-and-groff-transcripts/",
+      "source": "House Oversight Committee",
+      "date": "2026-06-23"
+    }
+  ],
+  "Jes Staley": [
+    {
+      "title": "Upper Tribunal upholds Jes Staley ban",
+      "url": "https://www.fca.org.uk/news/press-releases/upper-tribunal-upholds-jes-staley-ban",
+      "source": "Financial Conduct Authority",
+      "date": "2025-06-26"
+    },
+    {
+      "title": "Jes Staley fails to overturn ban over Jeffrey Epstein links",
+      "url": "https://www.irishtimes.com/business/2025/06/26/jes-staley-fails-to-overturn-ban-over-jeffrey-epstein-links",
+      "source": "The Irish Times",
+      "date": "2025-06-26"
+    }
+  ],
+  "Darren Indyke": [
+    {
+      "title": "Federal prosecutors probe Jeffrey Epstein estate executors, WSJ reports",
+      "url": "https://www.cnbc.com/2026/09/23/jeffrey-epstein-estate-executors-investigation.html",
+      "source": "CNBC",
+      "date": "2026-09-23"
+    },
+    {
+      "title": "Epstein's former attorney testifies to House committee, says he didn't know about the abuse",
+      "url": "https://www.pbs.org/newshour/nation/epsteins-former-attorney-testifies-to-house-committee-says-he-didnt-know-about-the-abuse",
+      "source": "PBS NewsHour / AP",
+      "date": "2026-03-19"
+    },
+    {
+      "title": "Epstein's accountant and lawyer told House panel government investigators never interviewed them",
+      "url": "https://www.nbcnews.com/politics/congress/epstein-accountant-kahn-lawyer-indyke-never-interviewed-government-inv-rcna265024",
+      "source": "NBC News",
+      "date": "2026-03"
+    }
+  ],
+  "Richard Kahn": [
+    {
+      "title": "Federal prosecutors probe Jeffrey Epstein estate executors, WSJ reports",
+      "url": "https://www.cnbc.com/2026/09/23/jeffrey-epstein-estate-executors-investigation.html",
+      "source": "CNBC",
+      "date": "2026-09-23"
+    },
+    {
+      "title": "Epstein's accountant says he didn't see any 'red flags' for abuse, trafficking",
+      "url": "https://abcnews.com/Politics/house-oversight-committee-depose-epsteins-longtime-accountant/story?id=130956011",
+      "source": "ABC News",
+      "date": "2026-03-11"
+    }
+  ],
+  "Howard Lutnick": [
+    {
+      "title": "Dems demand Lutnick resign over Epstein interview: 'You lied'",
+      "url": "https://www.cnbc.com/2026/05/14/howard-lutnick-jeffrey-epstein-commerce-trump.html",
+      "source": "CNBC",
+      "date": "2026-05-14"
+    },
+    {
+      "title": "Lutnick downplayed contact with Epstein in House Oversight interview, transcript shows",
+      "url": "https://us.cnn.com/2026/05/13/politics/howard-lutnick-interview-transcript-epstein",
+      "source": "CNN",
+      "date": "2026-05-13"
+    },
+    {
+      "title": "Secretary Howard Lutnick is questioned by House lawmakers over his Epstein ties",
+      "url": "https://www.npr.org/2026/05/06/nx-s1-5814081/howard-lutnick-epstein-files-house-oversight-committee",
+      "source": "NPR",
+      "date": "2026-05-06"
+    }
+  ],
+  "Peggy Siegal": [
+    {
+      "title": "Hollywood Studios, Networks Cut Ties With Peggy Siegal Over Jeffrey Epstein Scandal",
+      "url": "https://news.yahoo.com/hollywood-studios-networks-cut-ties-164616201.html",
+      "source": "Variety via Yahoo",
+      "date": "2019-07"
+    },
+    {
+      "title": "Jeffrey Epstein used Hollywood publicist Peggy Siegal to reenter elite circles, files show",
+      "url": "https://tribune.com.pk/story/2592005/jeffrey-epstein-used-hollywood-publicist-peggy-siegal-to-reenter-elite-circles-files-show",
+      "source": "Express Tribune",
+      "date": "2026"
+    }
+  ],
+  "Eva Andersson-Dubin": [
+    {
+      "title": "Mt. Sinai forms committee to probe Epstein links to breast center founder Eva Dubin, faculty members",
+      "url": "https://cancerletter.com/cancer-policy/20260306_6a/",
+      "source": "The Cancer Letter",
+      "date": "2026-03-06"
+    },
+    {
+      "title": "Mount Sinai Investigating Ties Between Epstein and Leading Doctor at the Hospital",
+      "url": "https://www.tmz.com/2026/03/08/mount-sinai-investigating-ties-between-epstein-and-leading-doctor-at-the-hospital/",
+      "source": "TMZ",
+      "date": "2026-03-08"
+    }
+  ],
+  "Peter Thiel": [
+    {
+      "title": "Jeffrey Epstein files reveal deep tech ties: Musk, Gates",
+      "url": "https://www.nbcnews.com/tech/tech-news/jeffrey-epstein-files-reveal-deep-tech-ties-musk-gates-rcna257092",
+      "source": "NBC News",
+      "date": "2026-02"
+    }
+  ],
+  "Michael Wolff": [
+    {
+      "title": "Judge throws out author Michael Wolff's lawsuit against Melania Trump",
+      "url": "https://www.ctvnews.ca/world/article/judge-throws-out-author-michael-wolffs-lawsuit-against-melania-trump/",
+      "source": "AP via CTV News",
+      "date": "2026-05-22"
+    }
+  ],
+  "Joi Ito": [
+    {
+      "title": "DEF CON bans hackers, technologists named in Epstein documents",
+      "url": "https://www.nextgov.com/people/2026/02/def-con-bans-hackers-technologists-named-epstein-documents/411502/",
+      "source": "Nextgov/FCW",
+      "date": "2026-02"
+    }
+  ],
+  "Reid Hoffman": [
+    {
+      "title": "LinkedIn co-founder Reid Hoffman to leave Microsoft board after nearly a decade",
+      "url": "https://www.geekwire.com/2026/linkedin-co-founder-reid-hoffman-to-leave-microsoft-board-after-nearly-a-decade/",
+      "source": "GeekWire",
+      "date": "2026-06"
+    },
+    {
+      "title": "LinkedIn co-founder Reid Hoffman to step down from Microsoft's board",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/06/06/linkedin-co-founder-reid-hoffman-to-step-down-from-microsoft039s-board",
+      "source": "Reuters via The Star",
+      "date": "2026-06-06"
+    }
+  ],
+  "Elon Musk": [
+    {
+      "title": "Musk expressed interest in visiting Jeffrey Epstein's island, emails show",
+      "url": "https://www.nbcnews.com/tech/elon-musk/expressed-interest-visiting-jeffrey-epstein-island-emails-show-doj-rcna256784",
+      "source": "NBC News",
+      "date": "2026-01-30"
+    },
+    {
+      "title": "Elon Musk, Jeffrey Epstein email visits, Justice Department",
+      "url": "https://fortune.com/2026/01/30/elon-musk-jeffrey-epstein-email-visits-justice-department/",
+      "source": "Fortune",
+      "date": "2026-01-30"
+    }
+  ],
+  "Sarah Ferguson": [
+    {
+      "title": "Charity founded by Sarah Ferguson shuts down after release of Epstein emails with former duchess",
+      "url": "https://www.washingtontimes.com/news/2026/feb/3/charity-founded-sarah-ferguson-shuts-release-epstein-emails-former/",
+      "source": "AP via Washington Times",
+      "date": "2026-02-03"
+    },
+    {
+      "title": "Charities cut ties with Sarah Ferguson after reported email describing Jeffrey Epstein as friend",
+      "url": "https://www.pbs.org/newshour/amp/world/charities-cut-ties-with-sarah-ferguson-after-reported-email-describing-jeffrey-epstein-as-friend",
+      "source": "PBS NewsHour / AP",
+      "date": "2025-09"
+    }
+  ],
+  "Alfredo Rodriguez": [
+    {
+      "title": "FBI video shows Epstein's butler trying to sell address book",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/2/12/fbi-video-shows-epsteins-butler-trying-to-sell-address-book-of",
+      "source": "Al Jazeera",
+      "date": "2026-02-12"
+    },
+    {
+      "title": "Newly released FBI video shows Epstein butler trying to sell his 'little black book'",
+      "url": "https://www.ladbible.com/news/us-news/jeffrey-epstein-butler-alfredo-rodriguez-little-black-book-fbi-agent-662257-20260214",
+      "source": "LADbible",
+      "date": "2026-02-14"
+    }
+  ],
+  "Martin Nowak": [
+    {
+      "title": "Harvard Places Math Professor Martin Nowak on Paid Administrative Leave Over Epstein Ties",
+      "url": "https://www.thecrimson.com/article/2026/2/25/nowak-leave-epstein/",
+      "source": "The Harvard Crimson",
+      "date": "2026-02-25"
+    },
+    {
+      "title": "Harvard University professor Martin Nowak placed on leave pending investigation of Epstein ties",
+      "url": "https://www.bostonglobe.com/2026/02/25/metro/harvard-professor-martin-nowak-epstein-ties/",
+      "source": "The Boston Globe",
+      "date": "2026-02-25"
+    },
+    {
+      "title": "Martin Nowak Placed on Leave a Second Time",
+      "url": "https://www.harvardmagazine.com/university-news/martin-nowak-harvard-administrative-leave-epstein",
+      "source": "Harvard Magazine",
+      "date": "2026-02"
+    }
+  ],
+  "Steve Bannon": [
+    {
+      "title": "Steve Bannon Says He Courted Jeffrey Epstein With Chummy Texts For a Documentary",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/steve-bannon-courted-jeffrey-epstein-texts-documentary-1236507647/",
+      "source": "The Hollywood Reporter",
+      "date": "2026"
+    },
+    {
+      "title": "Here's How Democrats Plan To Investigate Epstein And His Associates Next Year—Including Trump",
+      "url": "https://www.forbes.com/sites/alisondurkee/2026/12/15/heres-how-democrats-plan-to-investigate-epstein-and-his-associates-next-year-including-trump/",
+      "source": "Forbes",
+      "date": "2026-12-15"
+    }
+  ],
+  "Noam Chomsky": [
+    {
+      "title": "Noam Chomsky's wife admits 'serious errors in judgment' over Jeffrey Epstein ties",
+      "url": "https://www.nbcnews.com/news/us-news/noam-chomskys-wife-admits-serious-errors-judgment-jeffrey-epstein-ties-rcna258671",
+      "source": "NBC News",
+      "date": "2026-02"
+    },
+    {
+      "title": "Noam Chomsky's wife apologises for their 'grave mistake' in Epstein ties",
+      "url": "https://www.irishtimes.com/world/us/2026/02/09/noam-chomskys-wife-apologises-for-their-grave-mistake-in-epstein-ties/",
+      "source": "The Irish Times",
+      "date": "2026-02-09"
+    }
+  ],
+  "Alexander Acosta": [
+    {
+      "title": "Chairman Comer statement on transcribed interview with Alexander Acosta",
+      "url": "https://oversight.house.gov/release/chairman-comer-statement-on-transcribed-interview-with-alexander-acosta/",
+      "source": "House Oversight Committee",
+      "date": "2025-09-19"
+    },
+    {
+      "title": "Acosta, who negotiated Epstein's plea deal, appears before House Oversight Committee",
+      "url": "https://abc7.com/post/acosta-negotiated-epsteins-plea-deal-appears-before-house-oversight-committee/17848861/",
+      "source": "ABC News",
+      "date": "2025-09-19"
+    }
+  ],
+  "Naomi Campbell": [
+    {
+      "title": "Epstein files hint at ties to supermodel Naomi Campbell",
+      "url": "https://www.irishtimes.com/world/us/2026/02/16/epstein-files-hint-at-his-ties-to-the-supermodel-naomi-campbell/",
+      "source": "The Irish Times (NYT)",
+      "date": "2026-02-16"
+    },
+    {
+      "title": "Naomi Campbell speaks out as her name emerges in newly released Epstein documents",
+      "url": "https://thegrio.com/2026/02/17/naomi-campbell-speaks-out-as-her-name-emerges-in-newly-released-epstein-documents-dont-come-at-me",
+      "source": "TheGrio",
+      "date": "2026-02-17"
+    }
+  ],
+  "Leon Botstein": [
+    {
+      "title": "Bard President Will Step Down After Investigation Finds He 'Minimized' Ties to Jeffrey Epstein",
+      "url": "https://www.chronicle.com/article/bard-president-will-step-down-after-investigation-finds-he-minimized-ties-to-jeffrey-epstein",
+      "source": "The Chronicle of Higher Education",
+      "date": "2026"
+    },
+    {
+      "title": "Bard College president to retire following probe into his ties to Epstein",
+      "url": "https://www.highereddive.com/news/bard-college-president-retire-probe-ties-epstein/819259/",
+      "source": "Higher Ed Dive",
+      "date": "2026"
+    },
+    {
+      "title": "Former Bard President Resigns College Affiliations Amid Inquiry Into Jeffrey Epstein Ties",
+      "url": "https://www.artnews.com/art-news/news/former-bard-president-resigns-college-affiliations-amid-inquiry-into-jeffrey-epstein-ties-1234801710/",
+      "source": "ARTnews",
+      "date": "2026"
+    }
+  ],
+  "Nathan Myhrvold": [
+    {
+      "title": "Former Microsoft executive's relationship with Jeffrey Epstein comes under scrutiny",
+      "url": "https://www.kuow.org/stories/former-microsoft-executive-s-relationship-with-jeffrey-epstein-comes-under-scrutiny",
+      "source": "KUOW",
+      "date": "2026-02-10"
+    }
+  ],
+  "Richard Branson": [
+    {
+      "title": "Richard Branson distances himself from 'abhorrent' Epstein after their emails appear in new DOJ document dump",
+      "url": "https://www.aol.com/news/richard-branson-distances-himself-abhorrent-010841262.html",
+      "source": "AOL (syndicated)",
+      "date": "2026-01-31"
+    },
+    {
+      "title": "A list of powerful men named in the Epstein files, from Elon Musk to former Prince Andrew",
+      "url": "https://www.pbs.org/newshour/nation/a-list-of-powerful-men-named-in-the-epstein-files-from-elon-musk-to-former-prince-andrew",
+      "source": "PBS NewsHour / AP",
+      "date": "2026-02"
+    }
+  ],
+  "Paul Morris": [
+    {
+      "title": "BofA Banker Courted Epstein for Years Leading Up to His Arrest",
+      "url": "https://news.bloomberglaw.com/banking-law/bofa-banker-courted-epstein-for-years-leading-up-to-his-arrest",
+      "source": "Bloomberg Law",
+      "date": "2026-05"
+    },
+    {
+      "title": "Wyden Wall Street Epstein report",
+      "url": "https://www.finance.senate.gov/imo/media/doc/wyden_wall_street_epstein_report.pdf",
+      "source": "U.S. Senate Finance Committee (minority)",
+      "date": "2026"
+    }
+  ],
+  "Soon-Yi Previn": [
+    {
+      "title": "Woody Allen's wife, Soon-Yi Previn, told Epstein that #MeToo movement 'went too far'",
+      "url": "https://www.yahoo.com/entertainment/celebrity/articles/woody-allen-wife-soon-yi-100040180.html",
+      "source": "Yahoo (syndicated)",
+      "date": "2026-02"
+    }
+  ],
+  "Sergey Brin": [
+    {
+      "title": "Epstein files expose deep ties to Silicon Valley elite, from Gates and Musk to Google founders",
+      "url": "https://www.ynetnews.com/tech-and-digital/article/bjob6rjy11g",
+      "source": "Ynetnews",
+      "date": "2026-02"
+    },
+    {
+      "title": "Google Billionaire Larry Page Subpoenaed in JPMorgan Lawsuit Over Epstein",
+      "url": "https://www.thedailybeast.com/google-billionaire-larry-page-subpoenaed-in-jpmorgan-lawsuit-over-jeffrey-epstein?via=twitter_page",
+      "source": "The Daily Beast",
+      "date": "2023"
+    }
+  ],
+  "Larry Page": [
+    {
+      "title": "Google Billionaire Larry Page Subpoenaed in JPMorgan Lawsuit Over Epstein",
+      "url": "https://www.thedailybeast.com/google-billionaire-larry-page-subpoenaed-in-jpmorgan-lawsuit-over-jeffrey-epstein?via=twitter_page",
+      "source": "The Daily Beast",
+      "date": "2023"
+    }
+  ],
+  "Lawrence Krauss": [
+    {
+      "title": "Prominent physicist asked for Epstein's advice when he was accused of sexual misconduct",
+      "url": "https://www.aol.com/articles/prominent-physicist-asked-epsteins-advice-190733885.html",
+      "source": "AOL (syndicated)",
+      "date": "2026"
+    },
+    {
+      "title": "Epstein, scientists, physics, Virgin Islands conference",
+      "url": "https://www.npr.org/2026/03/09/nx-s1-5721150/epstein-scientists-physics-virgin-islands-conference",
+      "source": "NPR",
+      "date": "2026-03-09"
+    }
+  ],
+  "Mort Zuckerman": [
+    {
+      "title": "Epstein pressed billionaire media mogul to influence coverage, files reveal",
+      "url": "https://www.aljazeera.com/news/2026/2/9/epstein-pressed-billionaire-media-mogul-to-influence-coverage-files-reveal",
+      "source": "Al Jazeera",
+      "date": "2026-02-09"
+    }
+  ],
+  "Rupert Murdoch": [
+    {
+      "title": "Trump lawsuit against Wall Street Journal over Epstein birthday letter is dismissed with prejudice",
+      "url": "https://www.wcvb.com/article/trump-lawsuit-against-wall-street-journal-over-epstein-birthday-letter-is-dismissed-with-prejudice/74303336",
+      "source": "AP via WCVB",
+      "date": ""
+    }
+  ],
+  "Corina Tarnita": [
+    {
+      "title": "Professor Corina Tarnita on the Epstein Files: 'I Wish I Had Never Known Him'",
+      "url": "https://paw.princeton.edu/article/professor-corina-tarnita-epstein-files-i-wish-i-had-never-known-him",
+      "source": "Princeton Alumni Weekly",
+      "date": "2026"
+    },
+    {
+      "title": "Epstein, Corina Tarnita: wire transfer, trip, island",
+      "url": "https://www.dailyprincetonian.com/article/2026/02/princeton-news-broadfocus-epstein-corina-tarnita-wire-transfer-trip-island",
+      "source": "The Daily Princetonian",
+      "date": "2026-02"
+    }
+  ],
+  "Jack Lang": [
+    {
+      "title": "France's ex-minister resigns from Arab World Institute over Epstein ties",
+      "url": "https://www.aljazeera.com/news/2026/2/7/france-to-investigate-former-culture-minister-lang-over-epstein-links",
+      "source": "Al Jazeera",
+      "date": "2026-02-07"
+    },
+    {
+      "title": "Affaire Epstein : une enquête du Parquet national financier a été ouverte pour blanchiment de fraude fiscale aggravée contre Jack Lang et sa fille",
+      "url": "https://www.franceinfo.fr/monde/usa/affaire-jeffrey-epstein/affaire-epstein-une-enquete-du-parquet-national-financier-a-ete-ouverte-pour-blanchiment-de-fraude-fiscale-aggravee-contre-jack-lang-et-sa-fille_7790582.html",
+      "source": "franceinfo",
+      "date": "2026-02-07"
+    },
+    {
+      "title": "French prosecutors widen Epstein probe with raid on Jack Lang's former institute",
+      "url": "https://www.euronews.com/2026/02/16/french-prosecutors-widen-epstein-probe-with-raid-on-jack-langs-former-institute",
+      "source": "Euronews",
+      "date": "2026-02-16"
+    }
+  ],
+  "William Barr": [
+    {
+      "title": "Former AG William Barr sits for deposition in House Oversight's Epstein probe",
+      "url": "https://abcnews.com/US/former-ag-william-barr-sits-deposition-house-oversights/story?id=124746562",
+      "source": "ABC News",
+      "date": "2025-08-18"
+    }
+  ],
+  "Doug Band": [
+    {
+      "title": "Oversight Committee releases Leon Black and Doug Band transcripts",
+      "url": "https://oversight.house.gov/release/oversight-committee-releases-leon-black-and-doug-band-transcripts/",
+      "source": "House Oversight Committee",
+      "date": "2026-07-17"
+    },
+    {
+      "title": "Former Clinton aide appears before House panel in Epstein investigation",
+      "url": "https://www.scrippsnews.com/us-news/crime/epstein-files/former-clinton-aide-appears-before-house-panel-in-epstein-investigation",
+      "source": "Scripps News",
+      "date": "2026-06-30"
+    }
+  ],
+  "Steven Sinofsky": [
+    {
+      "title": "Former Microsoft Windows Boss Sought Epstein Advice on Career",
+      "url": "https://www.bloomberg.com/news/articles/2026-02-01/former-microsoft-windows-boss-sought-epstein-advice-on-career",
+      "source": "Bloomberg",
+      "date": "2026-02-01"
+    },
+    {
+      "title": "Microsoft's Sinofsky saw Surface fail coming – then hit up Epstein for advice on exit",
+      "url": "https://www.theregister.com/2026/02/02/microsoft_sinofsky_epstein/",
+      "source": "The Register",
+      "date": "2026-02-02"
+    }
+  ],
+  "Andrew Farkas": [
+    {
+      "title": "These are the key figures in Harvard's Epstein web",
+      "url": "https://www.axios.com/local/boston/2026/02/19/harvard-epstein-probe-donors-faculty-summers-nowak-church-farkas",
+      "source": "Axios",
+      "date": "2026-02-19"
+    }
+  ],
+  "Barry Krischer": [
+    {
+      "title": "Epstein Oversight Letter (Rep. Lois Frankel)",
+      "url": "https://frankel.house.gov/UploadedFiles/6-12_Epstein_Oversight_Letter.pdf",
+      "source": "Office of Rep. Lois Frankel",
+      "date": "2026-06-12"
+    }
+  ],
+  "Brett Ratner": [
+    {
+      "title": "'Melania' director Brett Ratner explains photo with Jeffrey Epstein after latest DOJ dump",
+      "url": "https://www.foxnews.com/entertainment/brett-ratner-calls-speculation-over-his-epstein-photo-crazy-horrible",
+      "source": "Fox News",
+      "date": "2026-02"
+    },
+    {
+      "title": "Brett Ratner denies Epstein association in Piers Morgan interview",
+      "url": "https://www.thewrap.com/industry-news/public-policy-legal/brett-ratner-denies-epstein-association-piers-morgan-interview/",
+      "source": "TheWrap",
+      "date": "2026"
+    }
+  ],
+  "Steven Pinker": [
+    {
+      "title": "Why Did Jeffrey Epstein Cultivate Famous Scientists?",
+      "url": "https://www.scientificamerican.com/article/why-did-jeffrey-epstein-cultivate-famous-scientists/",
+      "source": "Scientific American",
+      "date": "2026"
+    },
+    {
+      "title": "These are the key figures in Harvard's Epstein web",
+      "url": "https://www.axios.com/local/boston/2026/02/19/harvard-epstein-probe-donors-faculty-summers-nowak-church-farkas",
+      "source": "Axios",
+      "date": "2026-02-19"
+    }
+  ],
+  "Marvin Minsky": [
+    {
+      "title": "AI luminary Marvin Minsky allegedly had sex with trafficking victim on Jeffrey Epstein's island",
+      "url": "https://venturebeat.com/business/ai-luminary-marvin-minsky-allegedly-had-sex-with-trafficking-victim-on-jeffrey-epsteins-island",
+      "source": "VentureBeat",
+      "date": "2019-08"
+    },
+    {
+      "title": "Jeffrey Epstein ordered teen girl to have sex with powerful men, accuser says",
+      "url": "https://www.nbcnews.com/news/us-news/jeffrey-epstein-ordered-teen-girl-have-sex-powerful-men-accuser-n1040996",
+      "source": "NBC News",
+      "date": "2019-08"
+    }
+  ],
+  "Chris Tucker": [
+    {
+      "title": "Epstein file release features photos of Mick Jagger, Michael Jackson, Diana Ross and more stars",
+      "url": "https://www.foxnews.com/entertainment/epstein-file-release-features-photos-mick-jagger-michael-jackson-diana-ross-more-stars.amp",
+      "source": "Fox News",
+      "date": "2025-12"
+    },
+    {
+      "title": "Justice Department Epstein files photos: celebrities",
+      "url": "https://www.blackenterprise.com/justice-department-epstein-files-photos-celebrities",
+      "source": "Black Enterprise",
+      "date": "2025-12"
+    }
+  ],
+  "Brad Karp": [
+    {
+      "title": "The powerful people who have been fired, ousted because of ties to Epstein",
+      "url": "https://www.axios.com/2026/02/05/epstein-files-brad-karp-peter-mandelson",
+      "source": "Axios",
+      "date": "2026-02-05"
+    },
+    {
+      "title": "Goldman Sachs' top lawyer resigns over Epstein ties",
+      "url": "https://www.npr.org/2026/02/13/nx-s1-5713309/goldman-sachs-epstein-ties-resignation",
+      "source": "NPR",
+      "date": "2026-02-13"
+    }
+  ],
+  "Thomas Pritzker": [
+    {
+      "title": "Thomas Pritzker steps down from Hyatt board saying he deeply regrets association with Epstein",
+      "url": "https://www.pbs.org/newshour/nation/thomas-pritzker-steps-down-from-hyatt-board-saying-he-deeply-regrets-association-with-epstein",
+      "source": "PBS NewsHour (AP)",
+      "date": "2026-02-16"
+    },
+    {
+      "title": "Hyatt Hotels chairman Thomas Pritzker steps down over Epstein ties",
+      "url": "https://www.aljazeera.com/news/2026/2/17/hyatt-hotels-chairman-thomas-pritzker-steps-down-over-epstein-ties",
+      "source": "Al Jazeera",
+      "date": "2026-02-17"
+    }
+  ],
+  "Borge Brende": [
+    {
+      "title": "Larry Summers will resign from teaching at Harvard during review of Epstein ties, university says",
+      "url": "https://www.pbs.org/newshour/nation/larry-summers-will-resign-from-teaching-at-harvard-during-review-of-epstein-ties-university-says",
+      "source": "PBS NewsHour (AP)",
+      "date": "2026-02-25"
+    },
+    {
+      "title": "Summers to retire from Harvard",
+      "url": "https://thecrimson.com/article/2026/2/25/summers-retire-harvard-epstein",
+      "source": "The Harvard Crimson",
+      "date": "2026-02-25"
+    },
+    {
+      "title": "WEF CEO resigns as Epstein shame topples global careers",
+      "url": "https://www.axios.com/2026/02/26/wef-ceo-resigns-epstein-files-fallout-brende",
+      "source": "Axios",
+      "date": "2026-02-26"
+    },
+    {
+      "title": "World Economic Forum Chief Borge Brende Steps Down Over Epstein Links",
+      "url": "https://www.forbes.com/sites/siladityaray/2026/02/26/world-economic-forum-ceo-steps-down-over-epstein-ties/",
+      "source": "Forbes",
+      "date": "2026-02-26"
+    }
+  ],
+  "Miroslav Lajcak": [
+    {
+      "title": "Slovakia national security adviser resigns over Epstein files, denies wrongdoing",
+      "url": "https://www.thestar.com.my/news/world/2026/02/01/slovakia-national-security-adviser-resigns-over-epstein-files-denies-wrongdoing",
+      "source": "Reuters via The Star",
+      "date": "2026-02-01"
+    },
+    {
+      "title": "Slovak ex-minister and Fico adviser who quit over Epstein messages 'feels like a fool'",
+      "url": "https://www.euronews.com/2026/02/03/slovak-ex-minister-and-fico-adviser-who-quit-over-epstein-messages-feels-like-a-fool",
+      "source": "Euronews",
+      "date": "2026-02-03"
+    }
+  ],
+  "Terje Roed-Larsen": [
+    {
+      "title": "Thorbjørn Jagland: Norwegian ex-prime minister charged after probe into alleged Epstein ties, lawyers say",
+      "url": "https://edition.cnn.com/2026/02/13/europe/norway-pm-jagland-charged-epstein-ties-intl-hnk",
+      "source": "CNN",
+      "date": "2026-02-13"
+    },
+    {
+      "title": "Jagland also charged with corruption",
+      "url": "https://www.newsinenglish.no/2026/02/12/jagland-also-charged-with-corruption/",
+      "source": "News in English Norway",
+      "date": "2026-02-12"
+    },
+    {
+      "title": "Økokrim: Epstein-etterforskning pågår fortsatt",
+      "url": "https://www.nrk.no/nyheter/okokrim_-epstein-etterforskning-pagar-fortsatt-1.18020323",
+      "source": "NRK",
+      "date": "2026-08"
+    },
+    {
+      "title": "Norsk Epstein-etterforskning går tregt: USA har ikke godkjent rettsanmodning",
+      "url": "https://www.finansavisen.no/jus/2026/09/10/8379488/norsk-epstein-etterforskning-gar-tregt-usa-har-ikke-godkjent-rettsanmodning",
+      "source": "Finansavisen",
+      "date": "2026-09-10"
+    }
+  ],
+  "Caroline Lang": [
+    {
+      "title": "France's ex-minister resigns from Arab World Institute over Epstein ties",
+      "url": "https://www.aljazeera.com/news/2026/2/7/france-to-investigate-former-culture-minister-lang-over-epstein-links",
+      "source": "Al Jazeera",
+      "date": "2026-02-07"
+    },
+    {
+      "title": "Affaire Epstein : une enquête du Parquet national financier a été ouverte pour blanchiment de fraude fiscale aggravée contre Jack Lang et sa fille",
+      "url": "https://www.franceinfo.fr/monde/usa/affaire-jeffrey-epstein/affaire-epstein-une-enquete-du-parquet-national-financier-a-ete-ouverte-pour-blanchiment-de-fraude-fiscale-aggravee-contre-jack-lang-et-sa-fille_7790582.html",
+      "source": "franceinfo",
+      "date": "2026-02-07"
+    },
+    {
+      "title": "French prosecutors widen Epstein probe with raid on Jack Lang's former institute",
+      "url": "https://www.euronews.com/2026/02/16/french-prosecutors-widen-epstein-probe-with-raid-on-jack-langs-former-institute",
+      "source": "Euronews",
+      "date": "2026-02-16"
+    }
   ]
 }

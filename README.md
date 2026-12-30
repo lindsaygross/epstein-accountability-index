@@ -1,6 +1,8 @@
 # The Impunity Index
 
-**Live App:** https://impunity-index-1052042386711.us-central1.run.app/ (first load can take ~15 seconds while the server wakes up)
+**Live site:** https://lindsaygross.me/epstein-accountability-index/ (static, served by GitHub Pages once Pages is enabled for this repo; see [Hosting](#hosting))
+
+> **December 2026 update.** The site is now a static export, so it needs no server. Consequence labels were re-checked against published reporting through 30 Dec 2026, and a sourced timeline of events since the release was added. The raw registry has 1,263 extracted names; the site publishes a score for the 491 that are identifiable people with a measurable footprint, and lists 65 survivors, investigators, prosecutors, judges, counsel, journalists and legislators for context without a score (`data/processed/context_roles.json`). The original Cloud Run deployment is retired.
 
 
 **White Paper**: https://docs.google.com/document/d/1wkXUOo-BXnn0kI2f1_4g1x1zsEUOykprVHxX1lAG3O8/edit?usp=sharing
@@ -322,7 +324,7 @@ The Impunity Index is suitable for **investigative journalism, academic research
 - Academic researchers: accountability gaps, elite network analysis, NLP-assisted legal review
 - Civil society organizations: monitoring case outcomes over time
 
-**Deployment:** Containerized on Google Cloud Run (live at https://impunity-index-1052042386711.us-central1.run.app/). Runs on 4 GB RAM and 2 CPU with scale-to-zero, so it costs near nothing while idle at the price of a ~15 second cold start. An always-on instance would run ~$34/month.
+**Deployment (retired):** The original app was containerized on Google Cloud Run. It ran on 4 GB RAM and 2 CPU with scale-to-zero, so it cost near nothing while idle at the price of a ~15 second cold start. An always-on instance would run ~$34/month.
 
 **Limitations for commercial use:** F1=0.65 on a 14-person test set is insufficient for consequential decisions without human review. Individual scores should be treated as evidence signals, not conclusions — this is made explicit throughout the app interface.
 
@@ -457,3 +459,18 @@ Built for Duke AIPI. Built with Claude AI assistance.
 
 Scaffolded with AI assistance (Claude, Anthropic).
 Claude chat: https://claude.ai/chat/f8744002-3279-48ab-9d9a-8efa1fdb1af1
+
+
+## Hosting
+
+The public site is a static build of the Flask app's data.
+
+```bash
+pip install flask flask-cors pandas numpy scikit-learn joblib
+python scripts/build_site.py        # writes ./site
+python -m http.server 8000 -d site  # preview at http://localhost:8000
+```
+
+`.github/workflows/pages.yml` runs the same build and publishes `site/` on every push to `main`. One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
+
+To update the record, edit `data/processed/people_registry.csv` (consequence tier and description), `consequence_sources.json` (links), `case_timeline.json` (timeline) and `context_roles.json` (people listed without a score), set the review date in `site_meta.json`, and push.

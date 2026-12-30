@@ -14,6 +14,8 @@ the gap between what the documents show and what justice delivered.
 This is an NLP course project (MODULE PROJECT RUBRIC requirements must be met).
 
 **Live app target:** Flask backend at `app/main.py`, port 5001.
+
+**Public site (Dec 2026):** static export. `python scripts/build_site.py` writes `site/` from the Flask app's data; `.github/workflows/pages.yml` publishes it to GitHub Pages on push to `main`. The front end (`app/templates`, `app/static`) reads `data/*.json` with relative paths and uses vendored D3 only. Entries are `scored`, `context` (listed without a score, see `data/processed/context_roles.json`) or `hidden` (see `entry_status` in `app/main.py`). Consequence labels live in `data/processed/people_registry.csv`; record the review date in `site_meta.json`.
 **Deployed URL:** TODO — needs public deployment (Render / Railway / HuggingFace Spaces).
 
 ---

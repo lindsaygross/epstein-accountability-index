@@ -1,3 +1,5 @@
+> **Note (Dec 2026):** the public site is now a static build hosted on GitHub Pages. See the Hosting section of README.md. The Cloud Run instructions below are kept for anyone who wants to run the Flask API as a server.
+
 # Deployment Guide — Google Cloud Run
 
 ## Prerequisites
