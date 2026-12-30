@@ -23,7 +23,7 @@ from typing import Dict, Any, Optional
 import joblib
 import numpy as np
 import pandas as pd
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 logging.basicConfig(
@@ -143,15 +143,62 @@ def get_tier_badge(tier: int) -> Dict[str, str]:
     return badges.get(tier, {'color': 'none', 'label': 'Unknown'})
 
 
+# Entries the entity extractor produced that are not identifiable people:
+# redaction markers, job titles, first names only, protected witnesses.
+_UNIDENTIFIED_RE = re.compile(
+    r"redact|b\(\d\)|\(b\)|unknown|officer|agents?$|#\d|inmate|^various|^parties|supervisors|"
+    r"examiner|^a |@|/|minor victim|lieutenant|^(mr|ms|mrs|dr)\.? \w+$|technician|"
+    r"^estate manager|^executive staff|psychologist \d|assistant$|legal expert|'s spouse",
+    re.IGNORECASE,
+)
+_MONONYMS = {'Oprah', 'Sting', 'Bono', 'Iman', 'Madonna'}
+
+
+def is_identifiable(name: str) -> bool:
+    """False for registry rows that do not name an identifiable person."""
+    s = name.strip()
+    if s in _MONONYMS:
+        return True
+    if _UNIDENTIFIED_RE.search(s) or s.islower():
+        return False
+    return len([t for t in s.split() if re.search(r'[A-Za-z]{2,}', t)]) >= 2
+
+
+def entry_status(name: str, evidence_index: float) -> Dict[str, Any]:
+    """Decide whether a registry row is scored, shown for context, or hidden.
+
+    scored   -> identifiable person with a documentary footprint; gets an impunity index
+    context  -> survivor, investigator, judge, etc. (data/processed/context_roles.json);
+                listed without a score
+    hidden   -> unidentifiable entry or no documentary footprint; left out of the index
+    """
+    ctx = DATA.get('context_roles', {})
+    role = ctx.get('people', {}).get(name)
+    blank = {'role': None, 'role_label': '', 'role_note': ''}
+    if role:
+        meta = ctx.get('roles', {}).get(role, {})
+        return {'status': 'context', 'role': role,
+                'role_label': meta.get('label', role), 'role_note': meta.get('note', '')}
+    if not is_identifiable(name) or evidence_index <= 0:
+        return {'status': 'hidden', **blank}
+    return {'status': 'scored', **blank}
+
+
 def load_data() -> None:
     """Load all required data files and compute derived metrics."""
     logger.info("Loading data files...")
     base_path = Path(__file__).parent.parent
 
+    # People listed for context only (survivors, investigators, judges...)
+    roles_path = base_path / "data" / "processed" / "context_roles.json"
+    if roles_path.exists():
+        with open(roles_path, 'r') as f:
+            DATA['context_roles'] = json.load(f)
+
     # Load full 1264-person registry (from expand_persons.py output)
     registry_path = base_path / "data" / "processed" / "people_registry.csv"
     if registry_path.exists():
-        DATA['registry'] = pd.read_csv(registry_path)
+        DATA['registry'] = pd.read_csv(registry_path).drop_duplicates(subset='name', keep='first')
         logger.info(f"Loaded people registry: {len(DATA['registry'])} people")
 
     # Load evidence scores derived from corpus (doj_pdf, court, wiki, doj_press)
@@ -337,9 +384,16 @@ def index() -> str:
 
 
 @app.route('/about')
+@app.route('/about.html')
 def about() -> str:
     """Render about/disclaimer/ethics page."""
     return render_template('about.html')
+
+
+@app.route('/data/<path:filename>')
+def site_data(filename: str) -> Any:
+    """Serve the JSON the front end reads. Run scripts/build_site.py first."""
+    return send_from_directory(Path(__file__).resolve().parent.parent / 'site' / 'data', filename)
 
 
 # ── API: People & Network ────────────────────────────────────
@@ -401,8 +455,13 @@ def get_all_people() -> Any:
             image_url = DATA.get('image_urls', {}).get(name, '/static/images/people/placeholder.png')
 
             ev_data = evidence_scores.get(name, {})
+            status = entry_status(name, evidence_idx)
+            if status['status'] != 'scored':
+                imp_score = 0.0
             people.append({
                 'name': name,
+                **status,
+                'bio': clean_str(row.get('bio', ''), ''),
                 'impunity_index': imp_score,
                 'evidence_index': evidence_idx,
                 'level': get_impunity_level(imp_score),
@@ -601,8 +660,16 @@ def get_person(name: str) -> Any:
         flights = int(reg_row.get('flights', 0) or 0)
         in_black_book = bool(reg_row.get('in_black_book', False))
 
+    status = entry_status(name, evidence_idx)
+    if status['status'] != 'scored':
+        imp_score = 0.0
+        predictions = {}
+    bio = clean_str(reg_row.get('bio', ''), '') if reg_row is not None else ''
+
     return jsonify({
         'name': name,
+        **status,
+        'bio': bio,
         'impunity_index': imp_score,
         'evidence_index': evidence_idx,
         'level': get_impunity_level(imp_score),

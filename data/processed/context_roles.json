@@ -1,0 +1,112 @@
+{
+  "_about": "People who appear in the files because of what they did about Epstein, or what was done to them, are listed for context and are never given an impunity score. Edit this file to add or remove names. Roles: survivor, investigator, prosecutor, judge, victims_counsel, defense_counsel, journalist, legislator, official, unrelated.",
+  "roles": {
+    "survivor": {
+      "label": "Survivor or accuser",
+      "note": "Reported or testified about abuse. Not scored."
+    },
+    "investigator": {
+      "label": "Investigator",
+      "note": "Appears in the files for investigating the case. Not scored."
+    },
+    "prosecutor": {
+      "label": "Prosecutor",
+      "note": "Appears in the files for prosecuting Epstein or Maxwell. Not scored."
+    },
+    "judge": {
+      "label": "Judge",
+      "note": "Presided over related proceedings. Not scored."
+    },
+    "victims_counsel": {
+      "label": "Victims' counsel",
+      "note": "Represented survivors in court. Not scored."
+    },
+    "defense_counsel": {
+      "label": "Defense counsel",
+      "note": "Appears in the files as a lawyer for Epstein or Maxwell. Not scored."
+    },
+    "journalist": {
+      "label": "Journalist",
+      "note": "Appears in the files for reporting on the case. Not scored."
+    },
+    "legislator": {
+      "label": "Legislator",
+      "note": "Appears in the files for congressional work on their release. Not scored."
+    },
+    "official": {
+      "label": "Official",
+      "note": "Named in an official capacity only. Not scored."
+    },
+    "unrelated": {
+      "label": "Unrelated mention",
+      "note": "Mentioned as a comparison or in an unrelated matter. Not scored."
+    }
+  },
+  "people": {
+    "Virginia Giuffre": "survivor",
+    "Maria Farmer": "survivor",
+    "Annie Farmer": "survivor",
+    "Chauntae Davies": "survivor",
+    "Sarah Ransome": "survivor",
+    "Jennifer Araoz": "survivor",
+    "Alicia Arden": "survivor",
+    "Rina Oh": "survivor",
+    "Juliette Bryant": "survivor",
+    "Haley Robson": "survivor",
+    "Ruslana Korshunova": "survivor",
+    "Jane Doe #1": "survivor",
+    "Jane Doe #2": "survivor",
+    "Jane Does": "survivor",
+    "Michael Reiter": "investigator",
+    "Joseph Recarey": "investigator",
+    "Michael Baden": "investigator",
+    "Geoffrey Berman": "prosecutor",
+    "Audrey Strauss": "prosecutor",
+    "Maurene Comey": "prosecutor",
+    "DAMIAN WILLIAMS": "prosecutor",
+    "Jay Clayton": "prosecutor",
+    "Kenneth Marra": "judge",
+    "Alison Nathan": "judge",
+    "Loretta Preska": "judge",
+    "Richard Berman": "judge",
+    "Debra C. Freeman": "judge",
+    "Raymond J. Lohier, Jr.": "judge",
+    "William H. Pauley, III": "judge",
+    "David Boies": "victims_counsel",
+    "Bradley Edwards": "victims_counsel",
+    "Sigrid McCawley": "victims_counsel",
+    "Paul Cassell": "victims_counsel",
+    "Jack Scarola": "victims_counsel",
+    "Stuart S. Mermelstein": "victims_counsel",
+    "Jack P. Hill": "victims_counsel",
+    "Theodore J. Leopold": "victims_counsel",
+    "Roy Black": "defense_counsel",
+    "Jay Lefkowitz": "defense_counsel",
+    "Kenneth Starr": "defense_counsel",
+    "Gerald Lefcourt": "defense_counsel",
+    "Reid Weingarten": "defense_counsel",
+    "Jack Goldberg": "defense_counsel",
+    "Jack A. Goldberger": "defense_counsel",
+    "David Oscar Markus": "defense_counsel",
+    "Julie K. Brown": "journalist",
+    "Vicky Ward": "journalist",
+    "Thomas Massie": "legislator",
+    "Ro Khanna": "legislator",
+    "William Barr": "official",
+    "TODD BLANCHE": "official",
+    "Bill Cosby": "unrelated",
+    "Gary McKinnon": "unrelated",
+    "Laura Menninger": "defense_counsel",
+    "CHRISTIAN R. EVERDELL": "defense_counsel",
+    "Bobbi C. Sternheim": "defense_counsel",
+    "JEFFREY S. PAGLIUCA": "defense_counsel",
+    "Arthur L. Aidala": "defense_counsel",
+    "Martin Weinberg": "defense_counsel",
+    "Denise George": "prosecutor",
+    "Robert Mueller": "official",
+    "Michael E. Horowitz": "official",
+    "Camille S. Biros": "official",
+    "Kenneth R. Feinberg": "official",
+    "Justice Stevens": "judge"
+  }
+}

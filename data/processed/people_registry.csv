@@ -31,7 +31,7 @@ Aerin Lauder,business,finance,Estee Lauder executive; 3 black book numbers; NYC 
 Ahmed Assed,associate,associate,Attorney,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Al Gore,politician,politics,Former VP; 2 black book numbers; Giuffre testified meeting him at dinner but no wrongdoing alleged,0,0,0,True,American,USA,us_federal,0.0,0,Former VP; 2 black book numbers; Giuffre testified meeting him at dinner but no wrongdoing alleged,,paper_trail
 Al Seckel,associate,associate,Illusionist who co-organized Epstein's island conference; married to Isabel Maxwell,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
-Alan Dershowitz,legal,legal,"Harvard Law professor; Epstein defense attorney who negotiated 2008 NPA; accused by Giuffre, later recanted",33,7,12,True,American,USA,us_federal,0.0,1,"Harvard Law professor; Epstein defense attorney who negotiated 2008 NPA; accused by Giuffre, later recanted",,paper_trail
+Alan Dershowitz,legal,legal,"Harvard Law professor; Epstein defense attorney who negotiated 2008 NPA; accused by Giuffre, later recanted",33,7,12,True,American,USA,us_federal,0.0,1,"Epstein defence lawyer who helped negotiate the 2008 non-prosecution agreement. Virginia Giuffre sued him for defamation in 2019; both sides dropped their claims on 8 November 2022 with no payment, Giuffre saying she 'may have made a mistake' in identifying him. In 2026 the House Oversight Committee sought a transcribed interview; he withdrew from a 20 July 2026 session and the chairman threatened a subpoena.",,reviewed_2026_12
 Alan Greenberg,business,finance,Former Bear Stearns chairman who hired Epstein; deceased,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Alan Greenspan,associate,associate,Chairman Federal Reserve Board,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Alan Grubman,legal,legal,Entertainment attorney listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
@@ -48,7 +48,7 @@ Alexander,associate,associate,"Mentioned in the transcript, potentially a person
 Alexander Acosta,legal,legal,U.S. Attorney who approved Epstein's 2008 NPA; resigned as Labor Secretary in 2019,0,13,9,False,American,USA,us_federal,0.0,1,U.S. Attorney who approved Epstein's 2008 NPA; resigned as Labor Secretary in 2019,,paper_trail
 Alexandra Dixon,associate,associate,Individual listed,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Alfred Taubman,business,finance,Real estate developer listed in Epstein's black book; deceased,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
-Alfredo Rodriguez,associate,associate,Epstein butler who stole the black book; convicted of obstruction; died 2015,280,10,18,False,American,USA,us_federal,0.0,0,,,kaggle_only
+Alfredo Rodriguez,associate,associate,Epstein butler who stole the black book; convicted of obstruction; died 2015,280,10,18,False,American,USA,us_federal,0.0,2,"Epstein's former Palm Beach house manager. He was arrested after trying to sell Epstein's address book to an undercover FBI agent in 2009, pleaded guilty to obstruction of justice and was sentenced to 18 months in federal prison. He has since died.",,reviewed_2026_12
 Alice,associate,associate,Caller who left a message for Jeffery,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Alice Fisher,associate,associate,Assistant Attorney General for the Criminal Division during the relevant period,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Alicia,associate,associate,Caller who left a message for Mr. Epstein,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -125,7 +125,7 @@ Bernard Rapoport,associate,associate,Philanthropist,0,0,0,False,,Unknown,unknown
 Bernie Ecclestone,business,finance,Former Formula One chief listed in Epstein's black book,0,0,0,True,British,UK,uk,0.0,0,,,kaggle_only
 Bernie Steinberg,academic,academia,Former Harvard Hillel director who solicited Epstein donations post-conviction,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Bhavna,associate,associate,Customer service representative or agent handling the reissue,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Bill Clinton,politician,politics,42nd President; 26+ Epstein flight legs; scheduled for House Oversight deposition (Feb 2026),38,8,11,True,American,USA,us_federal,8.9,0,No legal consequences related to Epstein; denied wrongdoing,https://en.wikipedia.org/wiki/Bill_Clinton,hand_labeled
+Bill Clinton,politician,politics,42nd President; 26+ Epstein flight legs; deposed by House Oversight on 27 Feb 2026,38,8,11,True,American,USA,us_federal,8.9,0,No legal consequences related to Epstein; denied wrongdoing,https://en.wikipedia.org/wiki/Bill_Clinton,hand_labeled
 Bill Cosby,associate,associate,comparator high-profile defendant,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Bill Gates,business,finance,Microsoft co-founder; met Epstein 6+ times post-conviction; acknowledged it was a mistake,1,4,8,False,American,USA,us_federal,7.2,1,Epstein meetings cited as factor in divorce from Melinda Gates (2021); faced sustained reputational damage,https://en.wikipedia.org/wiki/Bill_Gates,hand_labeled
 Bill Hammond,associate,associate,Florida pilot on Epstein's Gulfstream and Boeing 727 fleet,44,0,16,False,American,USA,us_federal,0.0,0,,,kaggle_only
@@ -140,10 +140,10 @@ Bob Weinstein,business,finance,Film producer; 4 black book numbers; brother of H
 Bob Wright,business,finance,Former NBC Universal CEO listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Bobbi C. Sternheim,associate,associate,Attorney for Defendant Ghislaine Maxwell,0,57,7,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Bono,celebrity,entertainment,Musician listed in Epstein's black book,0,0,0,True,Irish,Irish,other,0.0,0,,,kaggle_only
-Borge Brende,business,finance,World Economic Forum CEO under investigation for Epstein dinners,0,0,0,False,Norwegian,Norway,eu,0.0,0,,,kaggle_only
+Borge Brende,business,finance,World Economic Forum CEO under investigation for Epstein dinners,0,0,0,False,Norwegian,Norway,eu,0.0,1,Resigned as president of the World Economic Forum on 26 February 2026 after the Forum opened an independent review of his contacts with Epstein. He has not been accused of a crime.,,reviewed_2026_12
 Boris Nikolic,academic,academia,Gates's science advisor; introduced Gates to Epstein; named in Epstein's will,0,0,3,False,Croatian-American,USA,us_federal,0.0,0,,,kaggle_only
 Boustani,associate,associate,defendant in a cited case,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Brad Karp,legal,legal,Paul Weiss chairman who helped Epstein with plea strategy; resigned Feb 2026,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
+Brad Karp,legal,legal,Paul Weiss chairman who helped Epstein with plea strategy; resigned Feb 2026,0,0,0,False,American,USA,us_federal,0.0,1,"Stepped down as chairman of the law firm Paul, Weiss on 4 February 2026 after his email exchanges with Epstein were disclosed. He has not been accused of a crime.",,reviewed_2026_12
 Brad Nowell,associate,associate,"Lead singer of Sublime, deceased musician",0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Bradley Edwards,legal,legal,Attorney who represented dozens of Epstein victims,0,5,5,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Bradley T Gross,associate,associate,Forwarding email chain to Hugh Hurwitz,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -187,12 +187,12 @@ Carlos Gallegos Jr.,associate,associate,Santa Fe businessman and donor,0,0,0,Fal
 Carlos Slim,business,finance,Billionaire listed in Epstein's black book,0,0,0,True,Mexican,Mexico,other,0.0,0,,,kaggle_only
 Carly Simon,celebrity,entertainment,Singer-songwriter; 3 black book numbers; Martha's Vineyard social overlap; sister also listed,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Carol Alt,celebrity,entertainment,Model and actress listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
-Caroline Lang,celebrity,entertainment,French film producer and Jack Lang's daughter; under French investigation,0,0,0,False,French,France,eu,0.0,0,,,kaggle_only
+Caroline Lang,celebrity,entertainment,French film producer and Jack Lang's daughter; under French investigation,0,0,0,False,French,France,eu,0.0,1,French film producer and daughter of Jack Lang. On 6 February 2026 France's national financial prosecutor opened a preliminary investigation into her and her father for suspected laundering of aggravated tax fraud over alleged financial links to Epstein. She had not been charged as of the last reports found.,,reviewed_2026_12
 Carolyn Andriano,other,other,Key witness at Maxwell trial; abused from age 14,0,1,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Carrie Yackee,associate,associate,Sender of emails and faxes,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Case Management Coordinator,associate,associate,Reviews inmate releases,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Casey Tegreene,business,finance,"Intellectual Ventures patent chief; in EFTA email thread with Walker, Gates",0,1,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
-Casey Wasserman,business,finance,LA28 Olympics chairman with documented Maxwell correspondence,0,0,0,False,American,USA,us_federal,6.9,1,Artists and clients publicly departed his talent agency after Epstein file revelations (2026),,hand_labeled
+Casey Wasserman,business,finance,LA28 Olympics chairman with documented Maxwell correspondence,0,0,0,False,American,USA,us_federal,6.9,1,"After 2003 emails with Ghislaine Maxwell surfaced in Justice Department files and clients left his agency, he announced on 13 February 2026 that he would sell the Wasserman talent agency. He remained chairman of the LA28 Olympic organising committee after its board reviewed the matter.",,reviewed_2026_12
 Casey/Caroline,associate,associate,witness who testified at trial,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Cate Blanchett,celebrity,entertainment,"Australian actress; name-dropped by Epstein per witness testimony, no actual connection",0,0,0,False,Australian,Australia,australia,0.0,0,,,kaggle_only
 Catherine Conrad/Rosa,associate,associate,Individual with multiple criminal records,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -215,7 +215,7 @@ Chelsea Handler,celebrity,entertainment,Comedian who attended dinner at Epstein 
 Chelsey,associate,associate,individual being communicated with by Megan,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Chief Psychologist,associate,associate,Psychologist at MCC New York who evaluated Epstein,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Chris Dodd,politician,politics,Former U.S. Senator from Connecticut,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
-Chris Tucker,celebrity,entertainment,Actor/comedian; 7 Epstein flights during 2002 Clinton Foundation Africa trip,7,1,6,False,American,USA,us_federal,0.0,1,Actor/comedian; 7 Epstein flights during 2002 Clinton Foundation Africa trip,,paper_trail
+Chris Tucker,celebrity,entertainment,Actor/comedian; 7 Epstein flights during 2002 Clinton Foundation Africa trip,7,1,6,False,American,USA,us_federal,0.0,0,No consequence found. He flew on Epstein's plane on a 2002 humanitarian trip to Africa with Bill Clinton and appears in photos released in December 2025; he has not been accused of wrongdoing.,,reviewed_2026_12
 Chris Wagner,associate,associate,Likely a flight instructor or supervisor,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Christian Kjaer,associate,associate,Danish businessman; owned Great St. James island; Epstein used fraud to circumvent his refusal to sell,0,0,0,False,Danish,Danish,other,0.0,0,,,kaggle_only
 Christie Brinkley,celebrity,entertainment,Supermodel listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
@@ -271,7 +271,7 @@ Danielle,associate,associate,Commenter on Myspace profile,0,0,0,False,,Unknown,u
 "Daniels, J.",associate,associate,Judge,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Danny Hillis,academic,academia,Computer scientist who connected Epstein with MIT,0,1,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Dara,associate,associate,Passenger/Observer,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Darren Indyke,associate,associate,Epstein's personal attorney and estate co-executor; subpoenaed for House Oversight deposition (Mar 2026),18,4,11,True,American,USA,us_federal,0.0,0,,,kaggle_only
+Darren Indyke,associate,associate,Epstein's personal attorney and estate co-executor; subpoenaed for House Oversight deposition (Mar 2026),18,4,11,True,American,USA,us_federal,0.0,1,"Epstein's longtime lawyer and co-executor of his estate. He was deposed by the House Oversight Committee on 19 March 2026, denying any knowledge of the abuse, and in September 2026 the Wall Street Journal reported that federal prosecutors in New York were investigating him and co-executor Richard Kahn. He has not been charged and denies wrongdoing.",,reviewed_2026_12
 Darrin,associate,associate,Recipient of the email,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Darrin Howard,associate,associate,"Recipient of the email, likely involved in the Epstein case or related matters",0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Dashawn Robertson,associate,associate,Defendant,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -445,7 +445,7 @@ Gavin Andresen,business,finance,Bitcoin lead maintainer who declined Epstein's 2
 Gavin Maloof,associate,associate,member of influential Maloof family and donor to Richardson,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Geoffrey Berman,legal,legal,Former U.S. Attorney who indicted Epstein in 2019,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 George Church,academic,academia,Harvard geneticist who received Epstein funding,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
-George Mitchell,politician,politics,Former U.S. Senate Majority Leader,6,0,3,True,American,USA,us_federal,0.0,1,Former U.S. Senate Majority Leader,,paper_trail
+George Mitchell,politician,politics,Former U.S. Senate Majority Leader,6,0,3,True,American,USA,us_federal,0.0,1,"Former U.S. Senate majority leader named in Virginia Giuffre's deposition, which he denies. In February 2026, after new files contradicted his earlier assurances about contact with Epstein, Queen's University Belfast removed his name from its peace institute and a bust from campus, the US-Ireland Alliance dropped his name from its scholarship, and he resigned from a U.S. education body. No finding of wrongdoing has been made.",,reviewed_2026_12
 George Stephanopoulos,celebrity,entertainment,ABC News anchor who attended post-conviction dinner at Epstein mansion,2,0,3,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Gerald Grosvenor,socialite,socialite,6th Duke of Westminster listed in Epstein's black book; deceased,0,0,0,True,British,UK,uk,0.0,0,,,kaggle_only
 Gerald Kessler,associate,associate,CEO and donor,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -453,7 +453,7 @@ Gerald Lefcourt,legal,legal,Epstein defense attorney who wrote controversial let
 Gerald Peters,associate,associate,Donor and friend of Richardson,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Gerald Sussman,academic,academia,MIT professor who attended Epstein's 2011 island conference,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Gerard 't Hooft,academic,academia,Dutch Nobel physicist who attended Epstein-funded 2006 conference,0,0,0,False,Dutch,Netherlands,eu,0.0,0,,,kaggle_only
-Ghislaine Maxwell,associate,associate,Convicted sex trafficker; Epstein's closest associate and primary recruiter; serving 20 years,413,900,123,True,British,UK,uk,10.0,2,Convicted of sex trafficking and conspiracy; sentenced to 20 years in federal prison (2022),https://en.wikipedia.org/wiki/Ghislaine_Maxwell,hand_labeled
+Ghislaine Maxwell,associate,associate,Convicted sex trafficker; Epstein's closest associate and primary recruiter; serving 20 years,413,900,123,True,British,UK,uk,10.0,2,"Convicted in December 2021 of sex trafficking and conspiracy and sentenced in June 2022 to 20 years in federal prison. She invoked the Fifth Amendment at a House Oversight deposition on 9 February 2026, and on 25 August 2026 U.S. District Judge Paul Engelmayer denied her habeas petition seeking to overturn the conviction; no clemency had been reported as of December 2026.",https://en.wikipedia.org/wiki/Ghislaine_Maxwell,reviewed_2026_12
 Ghislaine Maxwell's spouse,associate,associate,co-signing bail bond and supporting Ghislaine Maxwell,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Ghislaine Nogueras,socialite,socialite,Social contact listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Ghulam J. Khan Maxwell,associate,associate,Pre-trial detainee,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -488,7 +488,7 @@ Henry Kravis,business,finance,Co-founder of KKR listed in Epstein's black book,0
 Henry Pittman,associate,associate,United States Magistrate Judge presiding over the bail hearing,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Henry Rosovsky,academic,academia,Former Harvard dean on Epstein Foundation advisory board,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Heriberto Tellez,associate,associate,Warden of the Metropolitan Detention Center,0,3,1,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Hillary Clinton,politician,politics,Former Secretary of State; scheduled for House Oversight Epstein deposition (Feb 2026),0,0,0,False,American,USA,us_federal,2.9,0,No consequences related to Epstein; minimal documented connection,https://en.wikipedia.org/wiki/Hillary_Clinton,hand_labeled
+Hillary Clinton,politician,politics,Former Secretary of State; deposed by House Oversight on 26 Feb 2026,0,0,0,False,American,USA,us_federal,2.9,0,No consequences related to Epstein; minimal documented connection,https://en.wikipedia.org/wiki/Hillary_Clinton,hand_labeled
 Holly Robson,associate,associate,Account holder,0,3,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Howard Gardner,academic,academia,Harvard education professor who received Epstein funding and maintained post-conviction contact,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Howard Lutnick,business,finance,U.S. Commerce Secretary; business ties with Epstein through Adfin company,0,0,0,False,American,USA,us_federal,7.1,0,No consequences related to Epstein,https://en.wikipedia.org/wiki/Howard_Lutnick,hand_labeled
@@ -528,7 +528,7 @@ JP Morgan (Institutional),business,finance,Bank that maintained Epstein accounts
 Jack A. Goldberger,associate,associate,recipient of the letter and attorney for Jane Doe,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Jack Goldberg,associate,associate,Epstein's attorney,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Jack Horner,academic,academia,Renowned paleontologist who visited Epstein's Zorro Ranch in 2012,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
-Jack Lang,politician,politics,Former French culture minister; 600+ file mentions; resigned Feb 2026,0,0,0,False,French,France,eu,0.0,0,,,kaggle_only
+Jack Lang,politician,politics,Former French culture minister; 600+ file mentions; resigned Feb 2026,0,0,0,False,French,France,eu,0.0,1,Former French culture minister. On 6 February 2026 France's national financial prosecutor opened a preliminary investigation into him and his daughter for suspected laundering of aggravated tax fraud over alleged financial links to Epstein; he resigned as president of the Arab World Institute on 7 February 2026 and police searched the institute on 16 February. He denies the allegations and had not been charged as of the last reports found.,,reviewed_2026_12
 Jack P. Hill,associate,associate,Attorney for Plaintiff,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Jack Scarola,legal,legal,Victims' rights attorney in Epstein civil cases,0,3,3,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Jacob Rothschild,business,finance,Banker listed in Epstein's black book; deceased,0,0,0,True,British,UK,uk,0.0,0,,,kaggle_only
@@ -556,7 +556,7 @@ Jean Luc Bernard,associate,associate,potential deponent,0,0,0,False,,Unknown,unk
 Jean Pierre Bourgeois,other,other,French contact listed in Epstein's black book,0,0,0,True,French,France,eu,0.0,0,,,kaggle_only
 Jean-Georges Vongerichten,other,other,Celebrity chef listed in Epstein's black book,0,0,0,True,French-American,USA,eu,0.0,0,,,kaggle_only
 Jean-Jacques Galtier,other,other,French dentist listed in Epstein's black book,0,0,0,True,French,France,eu,0.0,0,,,kaggle_only
-Jean-Luc Brunel,associate,associate,French modeling agent; charged with sex trafficking; died in custody before trial,21,2,12,True,French,France,eu,0.0,2,French modeling agent; charged with sex trafficking minors; died in French custody February 2022 before trial,,paper_trail
+Jean-Luc Brunel,associate,associate,French modeling agent; charged with sex trafficking; died in custody before trial,21,2,12,True,French,France,eu,0.0,2,French modelling agent and Epstein associate. Charged in France in December 2020 with rape of minors over 15 and sexual harassment; found dead in his cell at La Santé prison in Paris on 19 February 2022 before any trial. He denied the allegations.,,reviewed_2026_12
 Jean-Marie Le Pen,politician,politics,French far-right politician; 2 black book numbers; daughter Marine cited 88 times in EFTA files; died 2026,0,0,0,True,French,France,eu,0.0,0,,,kaggle_only
 Jeff Bezos,business,finance,Amazon founder listed in Epstein's black book,0,0,0,True,American,USA,us_federal,4.5,0,No consequences related to Epstein; minimal documented connection,https://en.wikipedia.org/wiki/Jeff_Bezos,hand_labeled
 Jeff Holman,associate,associate,Person who made a phone call,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -612,7 +612,7 @@ John Phelan,politician,politics,U.S. Navy Secretary who flew on Epstein's Boeing
 John Turner,associate,associate,Oil and gas/real estate professional making a donation,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 John de Jongh,politician,politics,Former USVI Governor; wife worked for Epstein,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 "Johnson, C.J.",associate,associate,Chief Judge,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Joi Ito,academic,academia,Former MIT Media Lab director who resigned over Epstein donations,1,1,1,False,Japanese-American,USA,us_federal,0.0,1,Former MIT Media Lab director who resigned over Epstein donations,,paper_trail
+Joi Ito,academic,academia,Former MIT Media Lab director who resigned over Epstein donations,1,1,1,False,Japanese-American,USA,us_federal,0.0,1,"Resigned as director of the MIT Media Lab in September 2019 over concealed Epstein donations. After Justice Department files in 2026 showed thousands of emails and island visits, the DEF CON conference banned him in February 2026 and U.S. universities reportedly declined to join a Japanese government project he helps lead. He remains president of Chiba Institute of Technology.",,reviewed_2026_12
 Jonathan Mano,associate,associate,Certifying instructor,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Jools Holland,celebrity,entertainment,Musician listed in Epstein's black book,0,0,0,True,British,UK,uk,0.0,0,,,kaggle_only
 "Jordana (""Jordy"") H. Feldman",associate,associate,Independent administrator of the Epstein Victims' Compensation Program and proposed movant,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -651,7 +651,7 @@ Karyna Shuliak,associate,associate,Epstein's girlfriend; $631K in tuition paymen
 Katarina Witt,celebrity,entertainment,Olympic figure skater listed in Epstein's black book,0,0,0,True,German,Germany,eu,0.0,0,,,kaggle_only
 Kate,other,other,Maxwell trial witness (pseudonym); abused from age 17,0,0,0,False,British,UK,uk,0.0,0,,,kaggle_only
 Katherine Slick,associate,associate,Businesswoman and donor,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Kathryn Ruemmler,legal,legal,Former Obama White House Counsel; resigned as Goldman Sachs CLO in Feb 2026 after Epstein ties exposed,0,0,0,False,American,USA,us_federal,6.8,0,Former Obama White House Counsel; met with Epstein; no formal consequences,https://en.wikipedia.org/wiki/Kathryn_Ruemmler,hand_labeled
+Kathryn Ruemmler,legal,legal,Former Obama White House Counsel; resigned as Goldman Sachs CLO in Feb 2026 after Epstein ties exposed,0,0,0,False,American,USA,us_federal,6.8,1,"Announced on 12 February 2026 that she would resign as chief legal officer and general counsel of Goldman Sachs, effective 30 June 2026, after Justice Department files showed extensive friendly correspondence with Epstein. She gave a transcribed interview to the House Oversight Committee on 15 July 2026. She has not been accused of a crime.",https://en.wikipedia.org/wiki/Kathryn_Ruemmler,reviewed_2026_12
 Kathy,associate,associate,"likely administrative or coordinating role, tasked with sending document to DOJ",0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Katie,associate,associate,Commenter and possibly a friend,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Katie Couric,celebrity,entertainment,TV journalist; attended 2010 Epstein dinner; 3 black book numbers; wrote about it in memoir,1,0,3,True,American,USA,us_federal,0.0,0,,,kaggle_only
@@ -673,7 +673,7 @@ Kenneth Starr,legal,legal,Former Solicitor General; Epstein defense attorney,0,0
 Kevin Maxwell,socialite,socialite,Ghislaine Maxwell's brother; son of Robert Maxwell,2,0,2,True,British,UK,uk,0.0,0,,,kaggle_only
 Kevin Pistro,associate,associate,Sender of the email,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Kevin Rudd,politician,politics,Former Australian PM on Epstein's 2014 meeting schedule,0,0,0,False,Australian,Australia,australia,0.0,0,,,kaggle_only
-Kevin Spacey,celebrity,entertainment,Academy Award-winning actor; 6 Epstein flights during 2002 Clinton Foundation Africa trip,6,2,6,True,American,USA,us_federal,0.0,1,Academy Award-winning actor; 6 Epstein flights during 2002 Clinton Foundation Africa trip,,paper_trail
+Kevin Spacey,celebrity,entertainment,Academy Award-winning actor; 6 Epstein flights during 2002 Clinton Foundation Africa trip,6,2,6,True,American,USA,us_federal,0.0,0,No Epstein-related consequence found. He flew on Epstein's plane on a 2002 Africa trip with Bill Clinton and in July 2025 publicly called for the Epstein files to be released. His career losses stem from separate sexual-misconduct allegations.,,reviewed_2026_12
 Kevin Thompson,associate,associate,IT consultant who worked for Epstein,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Kip Thorne,academic,academia,Nobel physicist who attended Epstein-funded 2006 conference,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 L. Cristina Griffith,associate,associate,Recipient of the email,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -695,7 +695,7 @@ Larry Gagosian,business,finance,Art dealer listed in Epstein's black book,0,0,0,
 Larry Laudan,associate,associate,Philosopher of science referenced,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Larry Morrisson,associate,associate,Sender of a package to Jeffrey Epstein,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Larry Page,business,finance,Google co-founder mentioned hundreds of times in Epstein materials,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
-Larry Summers,politician,politics,Former U.S. Treasury Secretary; former Harvard President,5,0,5,True,American,USA,us_federal,7.4,0,Acknowledged meeting Epstein; no consequences,https://en.wikipedia.org/wiki/Lawrence_Summers,hand_labeled
+Larry Summers,politician,politics,Former U.S. Treasury Secretary; former Harvard President,5,0,5,True,American,USA,us_federal,7.4,1,Resigned from the OpenAI board on 19 November 2025 and from several other posts after his emails with Epstein were released. In February 2026 Harvard announced he would resign his teaching appointments and University Professorship at the end of the academic year while the university reviewed his Epstein ties. He has not been accused of a crime.,https://en.wikipedia.org/wiki/Lawrence_Summers,reviewed_2026_12
 Larry Visoski,associate,associate,Epstein's chief pilot for 28 years; key Maxwell trial witness; confirmed passengers,281,4,19,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Laura Edelstein,associate,associate,witness called by the government,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Laura Menninger,legal,legal,Lead defense attorney for Ghislaine Maxwell,0,2,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
@@ -711,14 +711,14 @@ Lee J Loftus,associate,associate,Recipient of the statement from Hugh Hurwitz,0,
 Lee Plourde,associate,associate,BOP official being questioned by a journalist,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Lenny Kravitz,celebrity,entertainment,Musician listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Leo Sims,associate,associate,Rancher,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Leon Black,business,finance,Apollo Global Management co-founder; paid Epstein $158M post-conviction,9,1,5,True,American,USA,us_federal,9.9,1,Stepped down as CEO of Apollo Global Management (2021) following scrutiny of Epstein payments,https://en.wikipedia.org/wiki/Leon_Black,hand_labeled
-Leon Botstein,academic,academia,Bard College president; Epstein flew 'girls' to campus by helicopter in 2013,0,0,0,False,American,USA,us_federal,6.9,0,Bard College president; received Epstein donations; no formal consequences,https://en.wikipedia.org/wiki/Leon_Botstein,hand_labeled
+Leon Black,business,finance,Apollo Global Management co-founder; paid Epstein $158M post-conviction,9,1,5,True,American,USA,us_federal,9.9,1,Stepped down as Apollo chief executive in 2021 after a review of his payments to Epstein. He gave the House Oversight Committee a transcribed interview on 26 June 2026 but refused later subpoenas; on 16 September 2026 the U.S. House voted to hold him in contempt of Congress for defying subpoenas in its Epstein inquiry and referred him to the Justice Department; he has sued to block the subpoenas and had not been charged as of the last reports found.,https://en.wikipedia.org/wiki/Leon_Black,reviewed_2026_12
+Leon Botstein,academic,academia,Bard College president; Epstein flew 'girls' to campus by helicopter in 2013,0,0,0,False,American,USA,us_federal,6.9,1,"President of Bard College for about 50 years. An outside review by WilmerHale found he 'minimized and was not fully accurate' about his Epstein ties, including roughly 25 visits to Epstein's townhouse and undisclosed consulting work; he announced in spring 2026 that he would retire as president and later resigned his remaining Bard affiliations. The review found no crime.",https://en.wikipedia.org/wiki/Leon_Botstein,reviewed_2026_12
 Leonard A. Lauder,associate,associate,Chairman and donor,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Leonardo DiCaprio,celebrity,entertainment,"Actor; name-dropped by Epstein in calls and emails, but no confirmed direct contact",0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Leonic Leonov,other,other,Named on FBI co-conspirator list; unredacted by Congress (Feb 2026); identity unknown,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Les Moonves,business,finance,Former CBS CEO; 4 black book numbers; resigned over separate sexual misconduct allegations,2,0,3,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Les Wexner,business,finance,Founder of L Brands/Victoria's Secret; Epstein's primary financial patron; named FBI co-conspirator; ordered to depose in Ohio State abuse case (Feb 2026),15,10,6,True,American,USA,us_federal,8.4,1,Stepped down as L Brands CEO (2020); severed ties with Epstein; admitted Epstein misappropriated funds,https://en.wikipedia.org/wiki/Les_Wexner,hand_labeled
-Lesley Groff,associate,associate,Epstein's executive assistant for two decades; named co-conspirator with immunity; 92+ flights,92,19,36,True,American,USA,us_federal,0.0,0,Epstein's executive assistant; received immunity under 2008 NPA; close associate named in victim accounts,,kaggle_only
+Lesley Groff,associate,associate,Epstein's executive assistant for two decades; named co-conspirator with immunity; 92+ flights,92,19,36,True,American,USA,us_federal,0.0,0,"Epstein's longtime executive assistant, named as a potential co-conspirator in the 2008 non-prosecution agreement and never charged. Accusers named her as a defendant in two civil suits (one by Jennifer Araoz in New York state court, one federal Jane Doe case); both were withdrawn or dismissed by the end of 2021. She gave a voluntary transcribed interview to the House Oversight Committee on 9 June 2026 and denies knowledge of the abuse.",,reviewed_2026_12
 Leslie (NY Office),associate,associate,Caller who left a message for Sarah,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Lieut B.F. Cong,associate,associate,Prison lieutenant inspecting units,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 "Lilly Ann Sanchez, Esq.",associate,associate,Attorney for Jeffrey Epstein,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -782,9 +782,9 @@ Mark Zuckerberg,business,finance,Meta CEO who attended 2015 dinner arranged via 
 Martha Stewart,celebrity,entertainment,Media mogul named in Epstein calendar entries and dinner invitations,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Martha of Colonial Bank,associate,associate,Made a phone call,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Marti Licom-Vitale,associate,associate,Recipient,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Martin Nowak,academic,academia,Harvard professor whose program received $6.5M from Epstein,0,0,0,False,Austrian-American,USA,eu,0.0,0,,,kaggle_only
+Martin Nowak,academic,academia,Harvard professor whose program received $6.5M from Epstein,0,0,0,False,Austrian-American,USA,eu,0.0,1,"Harvard mathematical biologist whose programme Epstein funded. Harvard sanctioned him in 2021 and closed his Program for Evolutionary Dynamics; on 25 February 2026, after new Justice Department files, Harvard placed him on paid administrative leave pending a new investigation, and he was still on leave in August 2026.",,reviewed_2026_12
 Martin Weinberg,legal,legal,Epstein defense attorney in 2019 federal case,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
-Marvin Minsky,academic,academia,AI pioneer named in Giuffre court filings; deceased,0,0,0,False,American,USA,us_federal,0.0,1,AI pioneer named in Giuffre court filings; deceased,,paper_trail
+Marvin Minsky,academic,academia,AI pioneer named in Giuffre court filings; deceased,0,0,0,False,American,USA,us_federal,0.0,0,"AI pioneer who died on 24 January 2016. Virginia Giuffre's 2016 deposition, unsealed in 2019, alleged she was directed to have sex with him; his widow disputed it. He faced no consequence in his lifetime.",,reviewed_2026_12
 Mary,associate,associate,Correspondent or acquaintance of the profile owner,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Mary Erdoes,business,finance,JPMorgan executive referenced in USVI lawsuit,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Maryon Davies Lewis,associate,associate,Donor/Contributor,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -851,7 +851,7 @@ Minor Victim-6,associate,associate,"Alleged victim, another minor under 14 years
 Minor Victim-7,associate,associate,14-year-old victim of alleged sex trafficking,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Mira Nair,celebrity,entertainment,Filmmaker whose film afterparty was held at Maxwell's townhouse in 2009,0,0,0,False,Indian-American,USA,us_federal,0.0,0,,,kaggle_only
 Miranda,associate,associate,Made a phone call to JE on 02/08/03,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Miroslav Lajcak,politician,politics,Slovak national security adviser and ex-UN GA president; resigned over Epstein texts,0,0,0,False,Slovak,Slovakia,other,0.0,0,,,kaggle_only
+Miroslav Lajcak,politician,politics,Slovak national security adviser and ex-UN GA president; resigned over Epstein texts,0,0,0,False,Slovak,Slovakia,other,0.0,1,Resigned as national security adviser to Slovakia's prime minister on 31 January 2026 after his messages with Epstein appeared in the files. He denies wrongdoing and no criminal proceedings have been reported.,,reviewed_2026_12
 Mohamed Hadid,business,finance,Real estate developer listed in Epstein's black book,0,0,0,True,Palestinian-American,USA,us_federal,0.0,0,,,kaggle_only
 Mohammed bin Salman,royalty,royalty,Crown Prince of Saudi Arabia,0,0,0,False,Saudi,Saudi Arabia,middle_east,0.0,0,,,kaggle_only
 Moira Penza,associate,associate,Former federal prosecutor and legal expert,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -905,7 +905,7 @@ Nadia Bjorlin,celebrity,entertainment,Actress (Days of Our Lives); named in Epst
 Nadia Marcinkova,associate,associate,Slovak-born Epstein associate brought to US as a teenager; named co-conspirator; became his pilot,140,9,33,True,Slovakian,Slovakia,other,0.0,0,Epstein's personal assistant; received immunity under 2008 NPA; named in multiple victim accounts,,kaggle_only
 Nancy Ayers,associate,associate,"Chief, Office of Public Affairs, Federal Bureau of Prisons",0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Nancy Ma,associate,associate,Paralegal on the case,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Naomi Campbell,celebrity,entertainment,British supermodel; 5 Epstein flights; 5 black book numbers; linked to Brunel via modeling,5,0,4,True,British,UK,uk,0.0,1,British supermodel; 5 Epstein flights; 5 black book numbers; linked to Brunel via modeling,,paper_trail
+Naomi Campbell,celebrity,entertainment,British supermodel; 5 Epstein flights; 5 black book numbers; linked to Brunel via modeling,5,0,4,True,British,UK,uk,0.0,0,"No formal consequence found. Justice Department files released in 2026 mention her more than 300 times and show she invited Epstein to events and asked to use his plane; she says she did nothing wrong and never saw inappropriate conduct, and she has not been accused of a crime.",,reviewed_2026_12
 Nat Rothschild,business,finance,British financier listed in Epstein's black book,0,0,0,True,British,UK,uk,0.0,0,,,kaggle_only
 Natalie Bennett,associate,associate,Author,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Natalya Malyshev,associate,associate,Epstein recruiter; named defendant in Sarah Ransome's civil lawsuit,3,0,14,False,Russian,Russia,russia,0.0,0,,,kaggle_only
@@ -976,7 +976,7 @@ Peter Cook,other,other,Architect listed in Epstein's black book,0,0,0,True,Ameri
 Peter Dubinin,associate,associate,Contact listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Peter Gabriel,celebrity,entertainment,Musician listed in Epstein's black book,0,0,0,True,British,UK,uk,0.0,0,,,kaggle_only
 Peter Listerman,associate,associate,Russian businessman and model scout in Epstein's network,0,13,4,True,Russian,Russia,russia,0.0,0,,,kaggle_only
-Peter Mandelson,politician,politics,British politician; former European Commissioner,2,0,4,True,British,UK,uk,8.8,0,Named in documents; denied wrongdoing; no formal consequences,https://en.wikipedia.org/wiki/Peter_Mandelson,hand_labeled
+Peter Mandelson,politician,politics,British politician; former European Commissioner,2,0,4,True,British,UK,uk,8.8,1,"Dismissed as UK ambassador to the United States in September 2025 over his Epstein ties, and announced his resignation from the House of Lords in February 2026. The Metropolitan Police arrested him on 23 February 2026 on suspicion of misconduct in public office over alleged leaks of government information to Epstein and released him on bail; no charge had been reported as of late 2026. He denies wrongdoing.",https://en.wikipedia.org/wiki/Peter_Mandelson,reviewed_2026_12
 Peter Marino,other,other,Architect listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Peter Nygard,business,finance,Fashion executive listed in Epstein's black book; later convicted,0,0,0,True,Canadian,Canada,canada,0.0,0,,,kaggle_only
 Peter Skinner,associate,associate,Attorney at Boies Schiller representing Virginia Roberts,0,2,2,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -996,7 +996,7 @@ Pralaya Cuomo,other,other,Sex trafficking survivor and advocate; appeared on 2 E
 Preet Bharara,associate,associate,United States Attorney,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 "Preska, J.",associate,associate,Judge,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Prince Albert of Monaco,royalty,royalty,Sovereign Prince of Monaco,0,0,0,True,Monegasque,Monegasque,other,0.0,0,,,kaggle_only
-Prince Andrew,royalty,royalty,Duke of York; accused of abuse on three occasions; settled civil suit for ~$12M,26,9,13,True,British,UK,uk,9.9,1,Stripped of military titles and royal patronages; settled civil lawsuit with Virginia Giuffre (2022),"https://en.wikipedia.org/wiki/Prince_Andrew,_Duke_of_York",hand_labeled
+Prince Andrew,royalty,royalty,Duke of York; accused of abuse on three occasions; settled civil suit for ~$12M,26,9,13,True,British,UK,uk,9.9,1,Andrew Mountbatten-Windsor settled Virginia Giuffre's civil suit in 2022 and lost his military titles and patronages. On 19 February 2026 Thames Valley Police arrested him on suspicion of misconduct in public office over his dealings with Epstein while UK trade envoy; he was released under investigation the same day and had not been charged as of late 2026. He denies wrongdoing.,"https://en.wikipedia.org/wiki/Prince_Andrew,_Duke_of_York",reviewed_2026_12
 Prince Bandar bin Sultan,royalty,royalty,Former Saudi Ambassador to U.S. listed in Epstein's black book,0,0,0,True,Saudi,Saudi Arabia,middle_east,0.0,0,,,kaggle_only
 Prince Karim Aga Khan IV,royalty,royalty,Spiritual leader listed in Epstein's black book,0,0,0,True,British-Portuguese,UK,uk,0.0,0,,,kaggle_only
 Prince Michael of Kent,royalty,royalty,Member of the British Royal Family,0,0,0,True,British,UK,uk,0.0,0,,,kaggle_only
@@ -1032,7 +1032,7 @@ Richard Dawkins,academic,academia,Evolutionary biologist who flew on Epstein's j
 Richard Epstein,associate,associate,Inmate or individual with a visiting list,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Richard J. Durbin,associate,associate,US Senator who wrote to the French Minister of Foreign Affairs,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Richard J. Sullivan,associate,associate,Circuit Judge,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Richard Kahn,associate,associate,Epstein estate co-executor; subpoenaed for House Oversight deposition (Feb 2026),0,1,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
+Richard Kahn,associate,associate,Epstein estate co-executor; subpoenaed for House Oversight deposition (Feb 2026),0,1,0,True,American,USA,us_federal,0.0,1,"Epstein's longtime accountant and co-executor of his estate. He was deposed by the House Oversight Committee on 11 March 2026, saying he saw no 'red flags', and in September 2026 the Wall Street Journal reported that federal prosecutors in New York were investigating him and co-executor Darren Indyke. He has not been charged and denies wrongdoing.",,reviewed_2026_12
 Richard L. Fisher,associate,associate,Law Partner and donor,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Richard Parsons,business,finance,Former Citigroup chairman listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Richard Plepler,business,finance,Former HBO CEO listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
@@ -1083,7 +1083,7 @@ Sandra,associate,associate,Caller who left a message for Jeffery,0,0,0,False,,Un
 Sandy Berger,politician,politics,Former National Security Advisor; called Epstein after search warrant executed (deceased),0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Sandy Weill,business,finance,Former Chairman and CEO of Citigroup,1,0,3,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Sara,associate,associate,"Epstein's assistant, allegedly involved in arranging encounters",0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Sarah Ferguson,royalty,royalty,Duchess of York; ex-wife of Prince Andrew,2,0,4,True,British,UK,uk,8.1,1,Publicly distanced from Prince Andrew; reputational damage from association,"https://en.wikipedia.org/wiki/Sarah,_Duchess_of_York",hand_labeled
+Sarah Ferguson,royalty,royalty,Duchess of York; ex-wife of Prince Andrew,2,0,4,True,British,UK,uk,8.1,1,"After a 2011 email calling Epstein a 'supreme friend' surfaced in September 2025, at least six charities dropped her as patron, and she ceased to be Duchess of York when her former husband gave up the title in October 2025. Her charity Sarah's Trust announced its closure on 3 February 2026 after further emails were released. She denies knowing of his crimes.","https://en.wikipedia.org/wiki/Sarah,_Duchess_of_York",reviewed_2026_12
 Sarah Kellen,associate,associate,Epstein's primary scheduler; named co-conspirator with immunity; 364+ flights,364,23,74,True,American,USA,us_federal,0.0,0,Epstein's scheduler and alleged recruiter; received immunity under 2008 non-prosecution agreement,,kaggle_only
 Sarah Ransome,other,other,Epstein survivor and author of 'Silenced No More',0,7,2,False,South African,South Africa,other,0.0,0,,,kaggle_only
 Savell Clifford,associate,associate,Visitor,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -1134,7 +1134,7 @@ Steve Scully,associate,associate,Pilot of Epstein's private aircraft,0,0,0,True,
 Steve Wynn,business,finance,Casino mogul listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Steven Andrew,associate,associate,Participant in the conversation,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Steven Mnuchin,politician,politics,Former Treasury Secretary listed in Epstein's black book,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
-Steven Pinker,academic,academia,Harvard psychologist who had limited Epstein interactions,0,0,0,False,Canadian-American,USA,canada,0.0,1,Harvard psychologist who had limited Epstein interactions,,paper_trail
+Steven Pinker,academic,academia,Harvard psychologist who had limited Epstein interactions,0,0,0,False,Canadian-American,USA,canada,0.0,0,"No formal consequence found. He gave a linguistic opinion used by Epstein's defence in 2007, which he says he regrets, and flew once on Epstein's plane; he has not been accused of wrongdoing and was not reported as a subject of Harvard's Epstein review.",,reviewed_2026_12
 Steven Sinofsky,business,finance,Former Microsoft Windows president who sought Epstein's advice on exit terms,0,0,1,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Steven Spielberg,celebrity,entertainment,Filmmaker; 3 black book numbers; name-dropped by Epstein but no direct allegations,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Steven Tisch,business,finance,Co-owner of NY Giants; 440+ mentions in Epstein DOJ files,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
@@ -1143,7 +1143,7 @@ Strauss Zelnick,business,finance,Take-Two Interactive CEO listed in Epstein's bl
 Stuart S. Mermelstein,associate,associate,attorney representing a witness,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Suann Ingle,associate,associate,"Sender of email to Kendra Melrose on May 11, 2011",0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Sublimehottie (blog author),associate,associate,The author of the Myspace blog posts,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
-Sultan Ahmed bin Sulayem,business,finance,DP World CEO; unredacted by Congress as one of six hidden names in Epstein files,0,0,4,False,Emirati,UAE,middle_east,0.0,0,,,kaggle_only
+Sultan Ahmed bin Sulayem,business,finance,DP World CEO; unredacted by Congress as one of six hidden names in Epstein files,0,0,4,False,Emirati,UAE,middle_east,0.0,1,"Replaced as chairman and chief executive of DP World on 13 February 2026, and as chairman of Dubai's Ports, Customs and Free Zone Corporation, after Justice Department files disclosed years of personal emails with Epstein and investors paused dealings with the company. The emails do not appear to implicate him in Epstein's crimes.",,reviewed_2026_12
 Sumner Redstone,business,finance,Media mogul listed in Epstein's black book; deceased,0,0,0,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Susan,associate,associate,Myspace user,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Susan Elizabeth Brune,associate,associate,counsel for David Farse and conversed with witness about Juror No. 1,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
@@ -1158,14 +1158,14 @@ Tatyana Simanava,associate,associate,Appeared on 2 Epstein flights in 2006; no p
 Ted Turner,associate,associate,Business Executive,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Teddy Forstmann,business,finance,Billionaire buyout pioneer; founder of IMG,3,0,4,True,American,USA,us_federal,0.0,0,,,kaggle_only
 Teresa Helm,other,other,Epstein survivor who spoke publicly about abuse in New Mexico,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
-Terje Roed-Larsen,politician,politics,Norwegian diplomat; former UN Special Envoy,2,0,3,True,Norwegian,Norway,eu,0.0,0,,,kaggle_only
+Terje Roed-Larsen,politician,politics,Norwegian diplomat; former UN Special Envoy,2,0,3,True,Norwegian,Norway,eu,0.0,1,Named a formal suspect ('siktet') by Norway's economic-crime unit Økokrim in 2026 for complicity in aggravated corruption. He has not been indicted and denies guilt; the investigation was continuing in late 2026.,,reviewed_2026_12
 Theodore J. Leopold,associate,associate,attorney writing the letter,0,1,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Theresa,associate,associate,Attorney involved in the juror selection process,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Theresa Trzaskoma,associate,associate,Person who had a discussion with Brune about Juror No. 1,0,4,1,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Thierry Despont,other,other,Architect who worked on Epstein properties,0,0,0,True,French-American,USA,eu,0.0,0,,,kaggle_only
 Thomas M. Valenzuela,associate,associate,President,0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only
 Thomas Massie,politician,politics,U.S. Representative; unmasked six DOJ-redacted names using congressional immunity,0,0,0,False,American,USA,us_federal,0.0,0,,,kaggle_only
-Thomas Pritzker,business,finance,Executive Chairman of Hyatt Hotels Corporation,1,1,3,True,American,USA,us_federal,0.0,0,,,kaggle_only
+Thomas Pritzker,business,finance,Executive Chairman of Hyatt Hotels Corporation,1,1,3,True,American,USA,us_federal,0.0,1,"Retired as executive chairman of Hyatt Hotels on 16 February 2026, saying he had shown 'terrible judgment' in keeping contact with Epstein and Maxwell. He has not been accused of a crime.",,reviewed_2026_12
 Thorbjorn Jagland,politician,politics,Former Norwegian PM and Nobel Committee Chairman; under corruption investigation for Epstein ties,0,0,0,False,Norwegian,Norway,eu,0.0,0,,,kaggle_only
 Tiffany Gramza,associate,associate,Former beauty queen who worked as Epstein assistant,1,0,3,False,American,USA,us_federal,0.0,0,,,kaggle_only
 Tim,associate,associate,"Sender of the email, likely a high-ranking official or staffer",0,0,0,False,,Unknown,unknown,0.0,0,,,kaggle_only

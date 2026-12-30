@@ -1,1287 +1,724 @@
-// Project: The Impunity Index
-// Authors: Lindsay Gross, Shreya Mendi, Andrew Jin
-// Advisor: Brinnae Bent, PhD
-// Claude chat: https://claude.ai/chat/f8744002-3279-48ab-9d9a-8efa1fdb1af1
-// Built with Claude AI assistance
+/* The Impunity Index — front end.
+   Reads the static JSON written by scripts/build_site.py. No server calls. */
 
-/**
- * The Impunity Index — Main Application JavaScript
- */
+(function () {
+    'use strict';
 
-/* ============================================================
-   1. GLOBAL STATE & CONSTANTS
-   ============================================================ */
-
-const STATE = {
-    people: [],
-    edges: [],
-    chartData: [],
-    modelResults: {},
-    experimentResults: [],
-    ablationResults: [],
-    activeFilter: 'all',
-    activeSort: 'impunity',
-    searchQuery: '',
-    gridExpanded: false
-};
-
-const GRID_INITIAL_COUNT = 50;
-
-const LEVEL_COLORS = {
-    Critical: '#ef4444',
-    High:     '#f59e0b',
-    Moderate: '#3b82f6',
-    Low:      '#06b6d4',
-    Minimal:  '#475569'
-};
-
-function getPlotlyTheme() {
-    const isLight = document.documentElement.dataset.theme === 'light';
-    return {
-        paper_bgcolor: isLight ? '#ffffff' : '#111827',
-        plot_bgcolor:  isLight ? '#ffffff' : '#111827',
-        font: { color: isLight ? '#475569' : '#94a3b8', family: 'DM Sans, sans-serif', size: 11 }
+    const TIER = {
+        0: { label: 'No consequence', short: 'None', cls: 't0', mod: '× 1.3' },
+        1: { label: 'Soft consequence', short: 'Soft', cls: 't1', mod: '× 1.0' },
+        2: { label: 'Hard consequence', short: 'Hard', cls: 't2', mod: '× 0.7' },
     };
-}
+    const PAGE = 40;
 
-// Default (will be overridden by getPlotlyTheme() in each chart call)
-const PLOTLY_THEME = {
-    paper_bgcolor: '#111827',
-    plot_bgcolor:  '#111827',
-    font: { color: '#94a3b8', family: 'DM Sans, sans-serif', size: 11 }
-};
+    const S = {
+        meta: {}, people: [], bySlug: new Map(), byName: new Map(),
+        charts: null, timeline: null,
+        list: 'scored', q: '', tier: 'all', sector: '', country: '', flights: false, bb: false,
+        sort: 'imp', dir: -1, shown: PAGE,
+        tlFilter: 'all', tlShown: 12,
+        lastFocus: null,
+    };
 
-/* ============================================================
-   2. DATA LOADING
-   ============================================================ */
+    const $ = (sel, root) => (root || document).querySelector(sel);
+    const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const num = (n) => Number(n || 0).toLocaleString('en-US');
+    const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 
-async function loadAllData() {
-    try {
-        const [people, edges, chartData, modelResults, experimentResults, ablationResults] =
-            await Promise.all([
-                fetch('/api/people').then(r => r.json()),
-                fetch('/api/edges').then(r => r.json()),
-                fetch('/api/chart-data').then(r => r.json()),
-                fetch('/api/model-results').then(r => r.json()).catch(() => ({})),
-                fetch('/api/experiment-results').then(r => r.json()).catch(() => []),
-                fetch('/api/ablation-results').then(r => r.json()).catch(() => [])
-            ]);
-
-        STATE.people = people;
-        STATE.edges = edges;
-        STATE.chartData = chartData;
-        STATE.modelResults = modelResults;
-        STATE.experimentResults = Array.isArray(experimentResults) ? experimentResults : [];
-        STATE.ablationResults = Array.isArray(ablationResults) ? ablationResults : [];
-
-        initNetworkGraph();
-        renderPeopleGrid();
-        renderModelCards();
-        createMetricsBarChart();
-        createConfusionMatrices();
-        createAblationChart();
-        try { createExperimentChart(); } catch(e) { console.warn('Experiment chart:', e); }
-        renderLimitations();
-        try { createScatterPlot(); } catch(e) { console.warn('Scatter plot:', e); }
-        try { createGeoMap(); } catch(e) { console.warn('Geo map:', e); }
-        try { createSemanticSpace(); } catch(e) { console.warn('Semantic space:', e); }
-
-    } catch (err) {
-        console.error('Failed to load data:', err);
+    function fmtDate(iso, long) {
+        if (!iso) return '';
+        const parts = String(iso).split('-').map(Number);
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const full = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const m = (long ? full : months)[(parts[1] || 1) - 1];
+        if (parts.length === 1) return String(parts[0]);
+        if (parts.length === 2 || !parts[2]) return `${m} ${parts[0]}`;
+        return `${parts[2]} ${m} ${parts[0]}`;
     }
-}
 
-/* ============================================================
-   3. ANIMATED STAT COUNTERS
-   ============================================================ */
+    /* ── Boot ─────────────────────────────────────────────── */
 
-function initStatCounters() {
-    const cards = document.querySelectorAll('.stat-card');
-    if (!cards.length) return;
+    document.addEventListener('DOMContentLoaded', () => {
+        setupTheme();
+        setupNotice();
+        Promise.all([
+            fetch('data/index.json').then((r) => r.json()),
+            fetch('data/charts.json').then((r) => r.json()).catch(() => null),
+            fetch('data/timeline.json').then((r) => r.json()).catch(() => null),
+        ]).then(([index, charts, timeline]) => {
+            S.meta = index.meta;
+            S.people = index.people;
+            S.people.forEach((p) => { S.bySlug.set(p.slug, p); S.byName.set(fold(p.name), p); p._k = fold(p.name); });
+            S.charts = charts;
+            S.timeline = timeline;
 
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                observer.unobserve(entry.target);
-            }
+            fillNumbers();
+            renderUnits();
+            setupControls();
+            renderIndex();
+            renderBars();
+            renderTimeline();
+            renderModels();
+            lazy('#strip-chart', renderStrip);
+            lazy('#network-chart', renderNetwork);
+            lazy('#semantic-chart', renderSemantic);
+            setupDrawer();
+            setupNavSpy();
+            route();
+        }).catch((err) => {
+            console.error(err);
+            $('#index-body').innerHTML = '<tr><td colspan="6">The data could not be loaded. Reload the page to try again.</td></tr>';
         });
-    }, { threshold: 0.5 });
+    });
 
-    cards.forEach(c => observer.observe(c));
-}
-
-function animateCounter(card) {
-    const target = parseInt(card.dataset.count) || 0;
-    const suffix = card.dataset.suffix || '';
-    const el = card.querySelector('.stat-number');
-    if (!el) return;
-
-    const duration = 1500;
-    const start = performance.now();
-
-    function tick(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const val = Math.round(eased * target);
-        el.textContent = val.toLocaleString() + suffix;
-        if (progress < 1) requestAnimationFrame(tick);
+    function lazy(sel, fn) {
+        const el = $(sel);
+        if (!el) return;
+        if (!('IntersectionObserver' in window)) { fn(); return; }
+        const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
+        }, { rootMargin: '300px' });
+        io.observe(el);
     }
-    requestAnimationFrame(tick);
-}
 
-/* ============================================================
-   4. D3.js NETWORK GRAPH
-   ============================================================ */
+    /* ── Theme and notice ─────────────────────────────────── */
 
-function initNetworkGraph() {
-    const container = document.getElementById('network-graph');
-    if (!container || !STATE.people.length) return;
+    function setupTheme() {
+        $('#theme-toggle').addEventListener('click', () => {
+            const root = document.documentElement;
+            const dark = root.dataset.theme
+                ? root.dataset.theme === 'dark'
+                : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.theme = dark ? 'light' : 'dark';
+            try { localStorage.setItem('impunity-theme', root.dataset.theme); } catch (e) { /* private mode */ }
+        });
+    }
 
-    const width = container.clientWidth || 900;
-    const height = container.clientHeight || Math.max(600, window.innerHeight * 0.7);
-    container.innerHTML = '';
+    function setupNotice() {
+        const box = $('#notice');
+        let seen = false;
+        try { seen = localStorage.getItem('impunity-notice') === '1'; } catch (e) { /* private mode */ }
+        if (seen) return;
+        box.hidden = false;
+        document.body.classList.add('locked');
+        $('#notice-ok').focus();
+        $('#notice-ok').addEventListener('click', () => {
+            box.hidden = true;
+            document.body.classList.remove('locked');
+            try { localStorage.setItem('impunity-notice', '1'); } catch (e) { /* private mode */ }
+        });
+    }
 
-    const nameSet = new Set(STATE.people.map(p => p.name));
+    /* ── Headline numbers ─────────────────────────────────── */
 
-    // Build full link list first
-    const allLinks = STATE.edges
-        .filter(e => nameSet.has(e.source) && nameSet.has(e.target))
-        .map(e => ({ source: e.source, target: e.target, weight: e.weight }));
+    function fillNumbers() {
+        const m = S.meta;
+        const any = m.tier1 + m.tier2;
+        const values = {
+            scored: num(m.scored),
+            context: num(m.context),
+            any: num(any),
+            documents: num(m.documents),
+            tier2: num(m.tier2),
+            pct0: m.scored ? `${Math.round((m.tier0 / m.scored) * 100)}%` : '—',
+        };
+        $$('[data-n]').forEach((el) => { if (values[el.dataset.n] != null) el.textContent = values[el.dataset.n]; });
 
-    // Only show nodes that have at least one edge (connected nodes)
-    const connectedNames = new Set();
-    allLinks.forEach(l => { connectedNames.add(l.source); connectedNames.add(l.target); });
+        const stamp = m.reviewed ? `Consequences checked ${fmtDate(m.reviewed)}` : `Built ${fmtDate(m.built)}`;
+        $('#hero-stamp').textContent = `Epstein files · ${stamp}`;
+        $('#footer-stamp').textContent = `${stamp}. Scores come from documents released through the DOJ's Epstein Files Transparency Act library.`;
+    }
 
-    const nodes = STATE.people
-        .filter(p => connectedNames.has(p.name))
-        .map(p => ({
-            id:          p.name,
-            score:       p.impunity_index,
-            level:       p.level,
-            consequence: p.consequence_tier,
-            radius:      Math.max(8, Math.sqrt(Math.max(1, p.impunity_index)) * 5),
-            image_url:   p.image_url || ''
+    /* ── Hero unit chart ──────────────────────────────────── */
+
+    function scored() { return S.people.filter((p) => p.status === 'scored'); }
+
+    function renderUnits() {
+        const grid = $('#unit-grid');
+        const readout = $('#unit-readout');
+        const people = scored().slice().sort((a, b) => b.ev - a.ev);
+        const frag = document.createDocumentFragment();
+        people.forEach((p, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `unit ${TIER[p.tier].cls}`;
+            b.style.animationDelay = `${Math.min(i * 3, 1200)}ms`;
+            b.dataset.slug = p.slug;
+            b.setAttribute('aria-label', `${p.name}: ${TIER[p.tier].label.toLowerCase()}`);
+            frag.appendChild(b);
+        });
+        grid.appendChild(frag);
+
+        const show = (slug) => {
+            const p = S.bySlug.get(slug);
+            if (p) readout.innerHTML = `<b>${esc(p.name)}</b> · evidence ${p.ev.toFixed(1)} · ${TIER[p.tier].label.toLowerCase()}`;
+        };
+        grid.addEventListener('mouseover', (e) => { if (e.target.dataset.slug) show(e.target.dataset.slug); });
+        grid.addEventListener('focusin', (e) => { if (e.target.dataset.slug) show(e.target.dataset.slug); });
+        grid.addEventListener('click', (e) => { if (e.target.dataset.slug) openPerson(e.target.dataset.slug); });
+
+        const m = S.meta;
+        $('#unit-legend').innerHTML = [0, 1, 2].map((t) =>
+            `<li><i class="sw ${TIER[t].cls}"></i>${TIER[t].label} <b>${num(m['tier' + t])}</b></li>`).join('');
+    }
+
+    /* ── Index ────────────────────────────────────────────── */
+
+    function setupControls() {
+        const sectors = [...new Set(scored().map((p) => p.sector).filter(Boolean))].sort();
+        $('#sector-filter').insertAdjacentHTML('beforeend', sectors.map((s) => `<option value="${esc(s)}">${esc(cap(s))}</option>`).join(''));
+        const counts = {};
+        scored().forEach((p) => { if (p.country) counts[p.country] = (counts[p.country] || 0) + 1; });
+        const countries = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+        $('#country-filter').insertAdjacentHTML('beforeend', countries.map((c) => `<option value="${esc(c)}">${esc(c)} (${counts[c]})</option>`).join(''));
+
+        let t;
+        $('#q').addEventListener('input', (e) => {
+            clearTimeout(t);
+            t = setTimeout(() => { S.q = fold(e.target.value.trim()); S.shown = PAGE; renderIndex(); }, 90);
+        });
+        $('#tier-filter').addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return;
+            S.tier = b.dataset.tier; S.shown = PAGE;
+            $$('#tier-filter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            renderIndex();
+        });
+        $('#sector-filter').addEventListener('change', (e) => { S.sector = e.target.value; S.shown = PAGE; renderIndex(); });
+        $('#country-filter').addEventListener('change', (e) => { S.country = e.target.value; S.shown = PAGE; renderIndex(); });
+        $('#flights-filter').addEventListener('change', (e) => { S.flights = e.target.checked; S.shown = PAGE; renderIndex(); });
+        $('#bb-filter').addEventListener('change', (e) => { S.bb = e.target.checked; S.shown = PAGE; renderIndex(); });
+
+        $$('.tabs [role="tab"]').forEach((tab) => tab.addEventListener('click', () => {
+            S.list = tab.dataset.list; S.shown = PAGE;
+            if (S.list === 'context' && S.sort === 'imp') { S.sort = 'ev'; S.dir = -1; }
+            if (S.list === 'scored' && S.sort === 'ev') { S.sort = 'imp'; S.dir = -1; }
+            $$('.tabs [role="tab"]').forEach((x) => x.setAttribute('aria-selected', String(x === tab)));
+            $('#context-note').hidden = S.list !== 'context';
+            renderIndex();
         }));
 
-    const links = allLinks;
+        $$('#index-table thead button').forEach((b) => b.addEventListener('click', () => {
+            const key = b.dataset.sort;
+            if (S.sort === key) S.dir *= -1;
+            else { S.sort = key; S.dir = (key === 'name' || key === 'sector') ? 1 : -1; }
+            renderIndex();
+        }));
 
-    const maxWeight = d3.max(links, d => d.weight) || 1;
+        $('#show-more').addEventListener('click', () => { S.shown += PAGE * 2; renderIndex(); });
+        $('#reset-filters').addEventListener('click', resetFilters);
 
-    const svg = d3.select(container).append('svg').attr('width', width).attr('height', height);
-    const g = svg.append('g');
-    svg.call(d3.zoom().scaleExtent([0.25, 5]).on('zoom', e => g.attr('transform', e.transform)));
-
-    const simulation = d3.forceSimulation(nodes)
-        .force('link', d3.forceLink(links).id(d => d.id).distance(90).strength(0.4))
-        .force('charge', d3.forceManyBody().strength(-180))
-        .force('center', d3.forceCenter(width / 2, height / 2))
-        .force('collision', d3.forceCollide().radius(d => d.radius + 3));
-
-    const edgeColor = document.documentElement.dataset.theme === 'light' ? '#94a3b8' : '#475569';
-    const link = g.append('g').selectAll('line').data(links).join('line')
-        .attr('stroke', edgeColor)
-        .attr('stroke-opacity', d => 0.3 + (d.weight / maxWeight) * 0.5)
-        .attr('stroke-width', d => 0.8 + (d.weight / maxWeight) * 3);
-
-    const defs = svg.append('defs');
-    nodes.forEach((d, i) => {
-        defs.append('clipPath').attr('id', `nc-${i}`)
-            .append('circle').attr('cx', 0).attr('cy', 0).attr('r', d.radius - 1.5);
-    });
-
-    const node = g.append('g').selectAll('g').data(nodes).join('g')
-        .attr('cursor', 'pointer').call(makeDrag(simulation));
-
-    node.append('circle')
-        .attr('r', d => d.radius)
-        .attr('fill', '#0f172a')
-        .attr('stroke', d => LEVEL_COLORS[d.level] || '#475569')
-        .attr('stroke-width', 2);
-
-    // Add a default person silhouette circle as fallback for missing images
-    node.append('circle')
-        .attr('r', d => d.radius * 0.55)
-        .attr('fill', '#334155')
-        .attr('class', 'node-fallback-icon');
-
-    // Person silhouette SVG path (head + shoulders)
-    node.append('path')
-        .attr('d', d => {
-            const s = d.radius * 0.45;
-            return `M0,${-s*0.3} a${s*0.35},${s*0.35} 0 1,0 0.001,0 M${-s*0.6},${s*0.7} a${s*0.75},${s*0.6} 0 0,1 ${s*1.2},0`;
-        })
-        .attr('fill', '#64748b')
-        .attr('stroke', 'none')
-        .attr('class', 'node-fallback-icon');
-
-    // Map node id to clip-path index
-    const nodeIdToIdx = {};
-    nodes.forEach((d, i) => { nodeIdToIdx[d.id] = i; });
-
-    node.filter(d => d.image_url && d.image_url !== '/static/images/people/placeholder.png')
-        .append('image')
-        .attr('href', d => d.image_url)
-        .attr('x', d => -d.radius + 1.5).attr('y', d => -d.radius + 1.5)
-        .attr('width', d => (d.radius - 1.5) * 2).attr('height', d => (d.radius - 1.5) * 2)
-        .attr('clip-path', d => `url(#nc-${nodeIdToIdx[d.id]})`)
-        .attr('preserveAspectRatio', 'xMidYMid slice')
-        .on('error', function() { d3.select(this).remove(); });
-
-    const label = g.append('g').selectAll('text').data(nodes).join('text')
-        .text(d => d.id)
-        .attr('font-size', d => Math.max(8, d.radius * 0.7))
-        .attr('fill', '#94a3b8').attr('text-anchor', 'middle')
-        .attr('dy', d => d.radius + 12)
-        .attr('pointer-events', 'none')
-        .style('font-family', 'DM Sans, sans-serif')
-        .style('opacity', d => d.score >= 4 ? 1 : 0);
-
-    node.on('mouseover', function (event, d) {
-        const connected = new Set([d.id]);
-        links.forEach(l => {
-            const s = typeof l.source === 'object' ? l.source.id : l.source;
-            const t = typeof l.target === 'object' ? l.target.id : l.target;
-            if (s === d.id) connected.add(t);
-            if (t === d.id) connected.add(s);
+        const body = $('#index-body');
+        body.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-slug]'); if (tr) openPerson(tr.dataset.slug); });
+        body.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const tr = e.target.closest('tr[data-slug]'); if (!tr) return;
+            e.preventDefault(); openPerson(tr.dataset.slug);
         });
-        node.attr('opacity', n => connected.has(n.__data__.id) ? 1 : 0.1);
-        link.attr('opacity', l => {
-            const s = typeof l.source === 'object' ? l.source.id : l.source;
-            const t = typeof l.target === 'object' ? l.target.id : l.target;
-            return (s === d.id || t === d.id) ? 0.85 : 0.02;
-        });
-        label.style('opacity', n => connected.has(n.id) ? 1 : 0);
-        d3.select(this).select('circle').attr('stroke', '#fff').attr('stroke-width', 3);
-    })
-    .on('mouseout', function () {
-        node.attr('opacity', 1);
-        link.attr('stroke-opacity', d => 0.3 + (d.weight / maxWeight) * 0.5).attr('opacity', null);
-        label.style('opacity', d => d.score >= 4 ? 1 : 0);
-        d3.select(this).select('circle').attr('stroke', d => LEVEL_COLORS[d.level] || '#475569').attr('stroke-width', 2);
-    })
-    .on('click', (event, d) => openPersonModal(d.id));
 
-    simulation.on('tick', () => {
-        link.attr('x1', d => d.source.x).attr('y1', d => d.source.y)
-            .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
-        node.attr('transform', d => `translate(${d.x},${d.y})`);
-        label.attr('x', d => d.x).attr('y', d => d.y);
-    });
-}
-
-function makeDrag(sim) {
-    return d3.drag()
-        .on('start', (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
-        .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
-        .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; });
-}
-
-/* ============================================================
-   5. PEOPLE GRID
-   ============================================================ */
-
-function renderPeopleGrid() {
-    const container = document.getElementById('people-grid');
-    if (!container) return;
-
-    let list = [...STATE.people];
-
-    if (STATE.searchQuery) {
-        const q = STATE.searchQuery.toLowerCase();
-        list = list.filter(p => p.name.toLowerCase().includes(q));
-    }
-
-    if (STATE.activeFilter !== 'all') {
-        list = list.filter(p => p.level.toLowerCase() === STATE.activeFilter);
-    }
-
-    switch (STATE.activeSort) {
-        case 'impunity':
-            list.sort((a, b) => b.impunity_index - a.impunity_index);
-            break;
-        case 'name':
-            list.sort((a, b) => a.name.localeCompare(b.name));
-            break;
-        case 'consequence':
-            list.sort((a, b) => (b.consequence_tier - a.consequence_tier) || (b.impunity_index - a.impunity_index));
-            break;
-        case 'evidence':
-            list.sort((a, b) => b.evidence_index - a.evidence_index);
-            break;
-    }
-
-    if (!list.length) {
-        container.innerHTML = '<p style="text-align:center;color:#475569;grid-column:1/-1;padding:3rem;">No individuals match your criteria.</p>';
-        // Clear expand button
-        const btn = document.getElementById('people-expand-btn');
-        if (btn) btn.style.display = 'none';
-        return;
-    }
-
-    const isSearchOrFilter = STATE.searchQuery || STATE.activeFilter !== 'all';
-    const showAll = STATE.gridExpanded || isSearchOrFilter;
-    const displayList = showAll ? list : list.slice(0, GRID_INITIAL_COUNT);
-
-    function makeCard(p) {
-        const lvl = p.level.toLowerCase();
-        const color = LEVEL_COLORS[p.level] || '#475569';
-        const cLabel = p.badge ? p.badge.label : '';
-        const safeName = p.name.replace(/'/g, "\\'");
-        const imgUrl = p.image_url || '/static/images/people/placeholder.png';
-        return `
-            <div class="person-card level-${lvl}" role="listitem"
-                 onclick="openPersonModal('${safeName}')" tabindex="0"
-                 aria-label="${p.name}, impunity ${p.impunity_index.toFixed(1)}">
-                <img src="${imgUrl}" alt="" class="card-avatar"
-                     onerror="this.style.display='none'" loading="lazy" />
-                <div class="name">${p.name}</div>
-                <div class="score" style="color:${color}">${p.impunity_index.toFixed(1)}</div>
-                <span class="level-badge" style="color:${color}">${p.level}</span>
-                <span class="consequence-badge">${cLabel}</span>
-            </div>`;
-    }
-
-    container.innerHTML = displayList.map(makeCard).join('');
-
-    // Update expand button
-    const btn = document.getElementById('people-expand-btn');
-    if (btn) {
-        if (!isSearchOrFilter && list.length > GRID_INITIAL_COUNT) {
-            btn.style.display = '';
-            if (STATE.gridExpanded) {
-                btn.textContent = `Collapse to top ${GRID_INITIAL_COUNT} ↑`;
-            } else {
-                btn.textContent = `Show all ${list.length.toLocaleString()} individuals ↓`;
-            }
-        } else {
-            btn.style.display = 'none';
-        }
-    }
-}
-
-function setupPeopleControls() {
-    const searchInput = document.getElementById('personSearch');
-    if (searchInput) {
-        searchInput.addEventListener('input', () => {
-            STATE.searchQuery = searchInput.value.trim();
-            STATE.gridExpanded = false;
-            renderPeopleGrid();
+        const focusSearch = () => { $('#index').scrollIntoView(); $('#q').focus({ preventScroll: true }); };
+        $('#open-search').addEventListener('click', focusSearch);
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== '/' || e.metaKey || e.ctrlKey) return;
+            if (/^(input|select|textarea)$/i.test(document.activeElement.tagName)) return;
+            if (!$('#drawer').hidden || !$('#notice').hidden) return;
+            e.preventDefault(); focusSearch();
         });
     }
 
-    const expandBtn = document.getElementById('people-expand-btn');
-    if (expandBtn) {
-        expandBtn.addEventListener('click', () => {
-            STATE.gridExpanded = !STATE.gridExpanded;
-            renderPeopleGrid();
-            if (!STATE.gridExpanded) {
-                // Scroll back to top of people section
-                document.getElementById('people')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+    function resetFilters() {
+        Object.assign(S, { q: '', tier: 'all', sector: '', country: '', flights: false, bb: false, shown: PAGE });
+        $('#q').value = ''; $('#sector-filter').value = ''; $('#country-filter').value = '';
+        $('#flights-filter').checked = false; $('#bb-filter').checked = false;
+        $$('#tier-filter button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tier === 'all')));
+        renderIndex();
+    }
+
+    function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+    function filtered() {
+        const rows = S.people.filter((p) => {
+            if (p.status !== S.list) return false;
+            if (S.q && !p._k.includes(S.q)) return false;
+            if (S.list === 'scored' && S.tier !== 'all' && p.tier !== Number(S.tier)) return false;
+            if (S.sector && p.sector !== S.sector) return false;
+            if (S.country && p.country !== S.country) return false;
+            if (S.flights && !(p.flights > 0)) return false;
+            if (S.bb && !p.bb) return false;
+            return true;
         });
-    }
-
-    document.querySelectorAll('.pill[data-filter]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            STATE.activeFilter = btn.dataset.filter;
-            renderPeopleGrid();
+        const k = S.sort, d = S.dir;
+        rows.sort((a, b) => {
+            let x = a[k], y = b[k];
+            if (k === 'name' || k === 'sector') return d * String(x).localeCompare(String(y)) || a.name.localeCompare(b.name);
+            x = x == null ? -1 : x; y = y == null ? -1 : y;
+            return d * (x - y) || (b.ev - a.ev) || a.name.localeCompare(b.name);
         });
-    });
-
-    const sortSelect = document.getElementById('sortSelect');
-    if (sortSelect) {
-        sortSelect.addEventListener('change', () => {
-            STATE.activeSort = sortSelect.value;
-            renderPeopleGrid();
-        });
-    }
-}
-
-/* ============================================================
-   6. PERSON MODAL
-   ============================================================ */
-
-function openPersonModal(name) {
-    fetch(`/api/person/${encodeURIComponent(name)}`)
-        .then(r => r.json())
-        .then(data => {
-            if (data.error) return;
-            populateModal(data);
-        })
-        .catch(err => console.error('Error loading person:', err));
-}
-
-function populateModal(data) {
-    const modal = document.getElementById('person-modal');
-    if (!modal) return;
-
-    const imgEl = document.getElementById('modal-image');
-    if (imgEl) {
-        imgEl.src = data.image_url || '/static/images/people/placeholder.png';
-        imgEl.alt = data.name;
-        imgEl.onerror = function() { this.src = '/static/images/people/placeholder.png'; };
+        return rows;
     }
 
-    document.getElementById('modal-name').textContent = data.name;
-    const badge = document.getElementById('modal-level');
-    badge.textContent = data.level;
-    badge.style.color = LEVEL_COLORS[data.level] || '#475569';
+    function renderIndex() {
+        const rows = filtered();
+        const page = rows.slice(0, S.shown);
+        const isScored = S.list === 'scored';
 
-    // Bio line under name — nationality + description
-    const bioEl = document.getElementById('modal-bio');
-    if (bioEl) {
-        const parts = [];
-        if (data.nationality && data.nationality !== 'Unknown') parts.push(data.nationality);
-        if (data.consequence_description) parts.push(data.consequence_description);
-        bioEl.textContent = parts.join(' · ');
-    }
-
-    createModalGauge(data.impunity_index);
-
-    // Show internal score breakdown
-    const breakdownEl = document.getElementById('modal-score-breakdown');
-    if (breakdownEl) {
-        const modifier = data.consequence_tier === 0 ? 1.3 : data.consequence_tier === 1 ? 1.0 : 0.7;
-        const modifierLabel = data.consequence_tier === 0 ? '×1.3 (no consequence)' : data.consequence_tier === 1 ? '×1.0 (soft consequence)' : '×0.7 (convicted)';
-        breakdownEl.innerHTML = `
-            <div class="breakdown-row">
-                <span class="breakdown-label modal-tooltip-wrap">Evidence Index <span class="modal-info-icon">&#9432;<span class="modal-info-tooltip">A 0-10 score measuring how often and how prominently this person appears across the document corpus. Based on EFTA document count, DOJ mentions, keyword co-occurrence, flight logs, connections, and black book presence.</span></span></span>
-                <span class="breakdown-value">${(data.evidence_index || 0).toFixed(1)}</span>
-            </div>
-            <div class="breakdown-row">
-                <span class="breakdown-label modal-tooltip-wrap">Consequence Modifier <span class="modal-info-icon">&#9432;<span class="modal-info-tooltip">Adjusts the score based on real-world legal outcomes. No consequence: x1.3 (increases impunity). Soft consequence (resigned, sued): x1.0 (neutral). Hard consequence (convicted, imprisoned): x0.7 (reduces impunity).</span></span></span>
-                <span class="breakdown-value">${modifierLabel}</span>
-            </div>
-            <div class="breakdown-formula">${(data.evidence_index || 0).toFixed(1)} × ${modifier} = <strong>${(data.impunity_index || 0).toFixed(1)}</strong></div>
-            <div class="breakdown-explain">Higher impunity = more evidence, less consequence</div>`;
-    }
-
-    const cEl = document.getElementById('modal-consequence');
-    const cColor = data.badge?.color === 'hard' ? '#ef4444' : data.badge?.color === 'soft' ? '#f59e0b' : '#475569';
-    cEl.innerHTML = `<span style="font-size:0.85rem;padding:0.3rem 0.8rem;border-radius:4px;background:rgba(255,255,255,0.05);border:1px solid ${cColor}33;color:${cColor};font-weight:600;">${data.badge?.label || 'Unknown'}</span>`;
-
-    // NLP Features — prefer ev_data fields (doc_mentions, keyword_cooccurrence, flights, connections, in_black_book)
-    const fEl = document.getElementById('modal-features');
-    if (fEl) {
-        const ev = {
-            docMentions: data.doc_mentions || (data.features && data.features.total_mentions) || 0,
-            cooccurrence: data.keyword_cooccurrence || (data.features && data.features.cooccurrence_score) || 0,
-            flights: data.flights || 0,
-            connections: Array.isArray(data.connections) ? data.connections.length : (data.connections || 0),
-            blackBook: data.in_black_book ? 'Yes' : 'No',
-        };
-        fEl.innerHTML = `
-            <div class="feature-item"><div class="feature-label">EFTA Docs</div><div class="feature-value">${ev.docMentions.toLocaleString()}</div></div>
-            <div class="feature-item"><div class="feature-label">Co-occurrence</div><div class="feature-value">${ev.cooccurrence.toLocaleString()}</div></div>
-            <div class="feature-item"><div class="feature-label">Flight Legs</div><div class="feature-value">${ev.flights.toLocaleString()}</div></div>
-            <div class="feature-item"><div class="feature-label">Connections</div><div class="feature-value">${ev.connections.toLocaleString()}</div></div>
-            <div class="feature-item"><div class="feature-label">Black Book</div><div class="feature-value">${ev.blackBook}</div></div>`;
-    }
-
-    // ML Signals — show consensus probability bar (no predicted/actual, just signal strength)
-    const pEl = document.getElementById('modal-predictions');
-    if (pEl) {
-        const mOrder = ['logistic_regression', 'random_forest_tfidf', 'sentence_transformer_svc'];
-        const mLabels = {
-            logistic_regression: 'Logistic Regression',
-            random_forest_tfidf: 'Random Forest + TF-IDF',
-            sentence_transformer_svc: 'ST + SVC (Semantic)',
-        };
-        if (data.predictions && Object.keys(data.predictions).length) {
-            const mShortLabels = {
-                logistic_regression: 'Log. Regression',
-                random_forest_tfidf: 'RF + TF-IDF',
-                sentence_transformer_svc: 'ST + SVC',
-            };
-            const bars = mOrder.filter(m => data.predictions[m] != null).map(m => {
-                const pred = data.predictions[m];
-                const prob = typeof pred === 'object' ? (pred.probability ?? 0) : 0;
-                const pct = (prob * 100).toFixed(1);
-                const color = prob >= 0.7 ? '#ef4444' : prob >= 0.4 ? '#f59e0b' : '#3b82f6';
-                return `<div style="margin-bottom:0.6rem;">
-                    <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:0.2rem;">
-                        <span style="color:var(--text-secondary)">${mShortLabels[m]}</span>
-                        <span style="color:${color};font-weight:600">${pct}%</span>
-                    </div>
-                    <div style="background:rgba(255,255,255,0.07);border-radius:3px;height:6px;overflow:hidden;">
-                        <div style="background:${color};width:${pct}%;height:100%;border-radius:3px;transition:width 0.6s ease;"></div>
-                    </div>
-                </div>`;
-            });
-            const consensus = data.predictions.consensus;
-            const cProb = consensus ? (typeof consensus === 'object' ? (consensus.probability ?? 0) : 0) : 0;
-            const cColor = cProb >= 0.7 ? '#ef4444' : cProb >= 0.4 ? '#f59e0b' : '#3b82f6';
-            pEl.innerHTML = bars.join('') + (consensus != null ? `
-                <div style="margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid var(--border-subtle);">
-                    <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.25rem;">
-                        <span style="font-weight:600;color:var(--text-primary)">Consensus</span>
-                        <span style="color:${cColor};font-weight:700">${(cProb * 100).toFixed(1)}%</span>
-                    </div>
-                    <div style="background:rgba(255,255,255,0.07);border-radius:3px;height:6px;overflow:hidden;">
-                        <div style="background:${cColor};width:${(cProb*100).toFixed(1)}%;height:100%;border-radius:3px;"></div>
-                    </div>
-                    <p style="font-size:0.72rem;color:var(--text-secondary);margin-top:0.35rem;line-height:1.4;">Mean of 3 models — document evidence pattern, not a legal determination.</p>
-                </div>` : '');
-        } else {
-            pEl.innerHTML = '<p style="color:var(--text-secondary);font-size:0.82rem;">No ML signal data available for this individual.</p>';
-        }
-    }
-
-    const connEl = document.getElementById('modal-connections');
-    if (data.connections && data.connections.length) {
-        connEl.innerHTML = data.connections.map(c => {
-            const safe = c.name.replace(/'/g, "\\'");
-            return `<span class="person-pill" onclick="openPersonModal('${safe}')" title="${c.weight} shared documents">${c.name} <small style="opacity:0.5">(${c.weight})</small></span>`;
+        $('#index-body').innerHTML = page.map((p, i) => {
+            const t = TIER[p.tier];
+            const tierCell = isScored
+                ? `<span class="chip ${t.cls}"><i class="sw ${t.cls}"></i>${t.label}</span>`
+                : `<span class="chip role">${esc(p.role)}</span>`;
+            const impCell = isScored
+                ? `<span class="score${p.imp >= 7.5 ? ' crit' : ''}">${p.imp.toFixed(1)}</span>`
+                : '<span class="score none">Not scored</span>';
+            return `<tr data-slug="${esc(p.slug)}" tabindex="0">
+                <td class="c-rank">${i + 1}</td>
+                <td class="c-name"><span class="p-name">${esc(p.name)}</span>${p.bio ? `<span class="p-bio">${esc(p.bio)}</span>` : ''}</td>
+                <td class="c-sector">${esc(p.sector)}</td>
+                <td class="c-ev"><span class="meter"><i style="--w:${p.ev * 10}%"></i>${p.ev.toFixed(1)}</span></td>
+                <td class="c-tier">${tierCell}</td>
+                <td class="c-imp">${impCell}</td>
+            </tr>`;
         }).join('');
-    } else {
-        connEl.innerHTML = '<p style="color:#475569;font-size:0.82rem;">No co-occurrence connections found.</p>';
-    }
 
-    // Topic distribution badge row (if available)
-    const fEl2 = document.getElementById('modal-features');
-    if (fEl2 && data.topic_distribution && Object.keys(data.topic_distribution).length) {
-        const topicHtml = Object.entries(data.topic_distribution)
-            .sort((a, b) => b[1] - a[1])
-            .map(([topic, count]) => `<span style="display:inline-block;padding:0.15rem 0.5rem;margin:0.15rem;border-radius:10px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);font-size:0.68rem;color:var(--text-secondary);">${topic} <strong style="color:var(--text-accent)">${count}</strong></span>`)
-            .join('');
-        fEl2.innerHTML += `<div style="margin-top:0.5rem;"><div style="font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:0.3rem;font-weight:600;">Document Topics</div>${topicHtml}</div>`;
-    }
+        $('#index-empty').hidden = rows.length > 0;
+        $('#index-table').hidden = rows.length === 0;
+        $('#show-more').hidden = rows.length <= S.shown;
+        $('#show-more').textContent = `Show more (${num(rows.length - page.length)} left)`;
+        $('#result-count').textContent = `${num(rows.length)} ${rows.length === 1 ? 'person' : 'people'}`;
 
-    // Score reasoning + Citations from ChromaDB
-    const summarySection = document.getElementById('modal-summary-section');
-    const citationsEl = document.getElementById('modal-citations');
-
-    summarySection.style.display = '';
-
-    // Show score reasoning above citations
-    const reasoningEl = document.getElementById('modal-summary-text');
-    if (reasoningEl && data.score_reasoning) {
-        reasoningEl.style.display = '';
-        reasoningEl.textContent = data.score_reasoning;
-    } else if (reasoningEl) {
-        reasoningEl.style.display = 'none';
-    }
-
-    citationsEl.innerHTML = '<p style="color:var(--text-secondary);font-size:0.82rem;">Loading citations...</p>';
-
-    // Load document citations
-    fetch(`/api/person/${encodeURIComponent(data.name)}/citations`)
-        .then(r => r.json())
-        .then(result => {
-            if (result.citations && result.citations.length) {
-                const sourceLabel = { doj_pdf: 'DOJ/EFTA Document', jmail_court: 'Court Record', jmail_doj: 'DOJ/EFTA Document', court: 'Court Filing', wikipedia: 'Wikipedia', doj_press: 'DOJ Press', doj_pdf_text: 'DOJ Document' };
-
-                // Deduplicate: same EFTA ID or URL or very similar quote start
-                const seenEfta = new Set();
-                const seenUrls = new Set();
-                const deduplicated = result.citations.filter(c => {
-                    const efta = c.efta_id || '';
-                    const url = c.url || '';
-                    if (efta && seenEfta.has(efta)) return false;
-                    if (url && seenUrls.has(url)) return false;
-                    if (efta) seenEfta.add(efta);
-                    if (url) seenUrls.add(url);
-                    return true;
-                }).slice(0, 8);
-
-                if (!deduplicated.length) {
-                    citationsEl.innerHTML = '<p style="color:var(--text-secondary);font-size:0.82rem;">No document citations found in corpus.</p>';
-                    return;
-                }
-
-                citationsEl.innerHTML = deduplicated.map(c => {
-                    const label = typeof c.source === 'string' ? (sourceLabel[c.source] || c.source || 'Document') : 'Document';
-                    const efta = c.efta_id || '';
-                    const url = c.url || '';
-                    const topic = c.topic || '';
-                    const docSummary = c.doc_summary || '';
-                    const quote = (c.quote || '').replace(/\\n/g, ' ').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
-                    const truncQuote = quote.length > 200 ? quote.slice(0, 200) + '...' : quote;
-                    const topicBadge = topic ? `<span style="font-size:0.55rem;padding:0.1rem 0.35rem;border-radius:8px;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);color:var(--accent-cyan);text-transform:uppercase;letter-spacing:0.04em;">${topic}</span>` : '';
-                    return `
-                        <div class="citation-item">
-                            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;flex-wrap:wrap;">
-                                <span class="citation-type">${label}</span>
-                                ${efta ? `<span class="citation-id">${efta}</span>` : ''}
-                                ${topicBadge}
-                            </div>
-                            ${docSummary ? `<p style="font-size:0.76rem;color:var(--text-primary);margin:0.2rem 0 0.3rem;line-height:1.5;">${docSummary}</p>` : ''}
-                            ${truncQuote ? `<p class="citation-snippet">"${truncQuote}"</p>` : ''}
-                            ${url ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="citation-link">View DOJ Document${efta ? ` (${efta})` : ''} &rarr;</a>` : ''}
-                        </div>`;
-                }).join('');
-            } else {
-                citationsEl.innerHTML = '<p style="color:var(--text-secondary);font-size:0.82rem;">No document citations found in corpus.</p>';
-            }
-        })
-        .catch(() => {
-            citationsEl.innerHTML = '<p style="color:var(--text-secondary);font-size:0.82rem;">Citations unavailable.</p>';
+        $$('#index-table thead button').forEach((b) => {
+            if (b.dataset.sort === S.sort) b.setAttribute('aria-sort', S.dir === 1 ? 'ascending' : 'descending');
+            else b.removeAttribute('aria-sort');
         });
+        $$('#tier-filter button').forEach((b) => { b.disabled = !isScored; });
+    }
 
-    // Load consequence source links
-    fetch(`/api/person/${encodeURIComponent(data.name)}/consequence-sources`)
-        .then(r => r.json())
-        .then(result => {
-            if (result.sources && result.sources.length) {
-                const sourcesHtml = result.sources.map(s =>
-                    `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="citation-link" style="display:block;margin-bottom:0.3rem;">${s.title} <small style="opacity:0.6">(${s.source})</small> &rarr;</a>`
-                ).join('');
-                const cEl = document.getElementById('modal-consequence');
-                if (cEl) {
-                    cEl.innerHTML += `<div style="margin-top:0.8rem;padding-top:0.6rem;border-top:1px solid var(--border-subtle);">
-                        <div style="font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:0.4rem;font-weight:600;">Sources</div>
-                        ${sourcesHtml}
-                    </div>`;
-                }
-            }
-        })
-        .catch(() => {});
+    /* ── Sector and country bars ──────────────────────────── */
 
-    modal.removeAttribute('hidden');
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
-
-function extractBatesNumber(docId) {
-    if (!docId) return '';
-    const parts = docId.split('_');
-    if (parts.length >= 3) return parts.slice(2).join('_');
-    return docId;
-}
-
-function buildDocumentUrl(batesNumber, sourceVolume) {
-    if (!batesNumber) return '';
-    return `https://www.documentcloud.org/documents/search/q:${encodeURIComponent(batesNumber)}`;
-}
-
-function createModalGauge(score) {
-    const level = getLevel(score);
-    Plotly.newPlot('modal-gauge', [{
-        type: 'indicator', mode: 'gauge+number', value: score,
-        number: { suffix: ' / 10', font: { size: 22, color: document.documentElement.dataset.theme === 'light' ? '#0f172a' : '#f8fafc' } },
-        gauge: {
-            axis: { range: [0, 10], tickcolor: document.documentElement.dataset.theme === 'light' ? '#cbd5e1' : '#1e293b', dtick: 2 },
-            bar: { color: LEVEL_COLORS[level] || '#475569' },
-            bgcolor: document.documentElement.dataset.theme === 'light' ? '#f1f5f9' : '#0f172a', borderwidth: 0,
-            steps: [
-                { range: [0, 1],   color: 'rgba(71,85,105,0.15)' },
-                { range: [1, 2.5], color: 'rgba(6,182,212,0.08)' },
-                { range: [2.5, 5], color: 'rgba(59,130,246,0.08)' },
-                { range: [5, 7.5], color: 'rgba(245,158,11,0.08)' },
-                { range: [7.5, 10], color: 'rgba(239,68,68,0.08)' }
-            ]
-        }
-    }], { ...getPlotlyTheme(), height: 165, margin: { t: 10, b: 0, l: 20, r: 20 } },
-    { displayModeBar: false, responsive: true });
-}
-
-function getLevel(score) {
-    if (score >= 7.5) return 'Critical';
-    if (score >= 5.0) return 'High';
-    if (score >= 2.5) return 'Moderate';
-    if (score >= 1.0) return 'Low';
-    return 'Minimal';
-}
-
-function closeModal() {
-    const modal = document.getElementById('person-modal');
-    if (!modal) return;
-    modal.classList.remove('active');
-    modal.setAttribute('hidden', '');
-    document.body.style.overflow = '';
-}
-
-function setupModal() {
-    const modal = document.getElementById('person-modal');
-    if (!modal) return;
-    modal.querySelector('.modal-close')?.addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-}
-
-/* ============================================================
-   7. MODELS & EVALUATION
-   ============================================================ */
-
-function setupModelTabs() {
-    document.querySelectorAll('.tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            tab.classList.add('active');
-            const target = document.getElementById(`tab-${tab.dataset.tab}`);
-            if (target) target.classList.add('active');
-        });
-    });
-}
-
-function renderModelCards() {
-    const data = STATE.modelResults;
-    if (!data || data.error) return;
-    const container = document.getElementById('modelCards');
-    if (!container) return;
-
-    // Show our 3 production models + Legal-BERT as documented failure
-    const models = ['logistic_baseline', 'random_forest_tfidf', 'sentence_transformer_svc', 'legal_bert'];
-    const labels = {
-        logistic_baseline: 'Logistic Regression',
-        random_forest_tfidf: 'Random Forest + TF-IDF',
-        sentence_transformer_svc: 'ST + SVC (Semantic)',
-        legal_bert: 'Legal-BERT (Fine-tuned)'
-    };
-    const bestModel = 'logistic_baseline'; // highest F1
-
-    container.innerHTML = models.filter(m => data[m]).map(m => {
-        const met = data[m];
-        if (!met.accuracy && !met.f1_macro) return ''; // skip v2 entries without test metrics
-        const acc = met.accuracy != null ? (met.accuracy * 100).toFixed(1) : '—';
-        const f1 = met.f1_macro != null ? (met.f1_macro * 100).toFixed(1) : '—';
-        const mcc = (met.mcc || 0).toFixed(3);
-        const prec = ((met.precision_positive || 0) * 100).toFixed(1);
-        const rec = ((met.recall_positive || 0) * 100).toFixed(1);
-        const best = m === bestModel;
-        const deprecated = m === 'legal_bert';
-
-        return `<div class="model-card${best ? ' best' : ''}${deprecated ? ' deprecated' : ''}">
-            <div class="model-card-header">
-                <span class="model-card-name">${labels[m]}${best ? ' ★ Best F1' : ''}${deprecated ? ' — Deprecated' : ''}</span>
-                <span class="model-card-acc" style="${deprecated ? 'color:#ef4444' : ''}">${acc}%</span>
-            </div>
-            <div class="model-card-desc">${met.description || ''}</div>
-            <div class="model-metrics-row">
-                <span class="metric-chip">F1 <span class="metric-val">${f1}%</span></span>
-                <span class="metric-chip">MCC <span class="metric-val">${mcc}</span></span>
-                <span class="metric-chip">Precision <span class="metric-val">${prec}%</span></span>
-                <span class="metric-chip">Recall <span class="metric-val">${rec}%</span></span>
-            </div>
-        </div>`;
-    }).join('');
-}
-
-function createMetricsBarChart() {
-    const data = STATE.modelResults;
-    if (!data || data.error) return;
-
-    const models = ['logistic_baseline', 'random_forest_tfidf', 'sentence_transformer_svc', 'legal_bert'].filter(m => data[m] && data[m].accuracy != null);
-    const labels = { logistic_baseline: 'Logistic', random_forest_tfidf: 'RF+TF-IDF', sentence_transformer_svc: 'ST+SVC', legal_bert: 'Legal-BERT' };
-
-    const metrics = ['accuracy', 'f1_macro', 'mcc', 'precision_positive', 'recall_positive'];
-    const metricLabels = { accuracy: 'Accuracy', f1_macro: 'F1 Macro', mcc: 'MCC', precision_positive: 'Precision', recall_positive: 'Recall' };
-    const colors = ['#3b82f6', '#06b6d4', '#6366f1', '#f59e0b', '#10b981'];
-
-    const traces = metrics.map((metric, i) => ({
-        x: models.map(m => labels[m]),
-        y: models.map(m => data[m][metric] || 0),
-        name: metricLabels[metric],
-        type: 'bar',
-        marker: { color: colors[i], line: { color: '#0f172a', width: 1 } }
-    }));
-
-    const theme = getPlotlyTheme();
-    const gridColor = document.documentElement.dataset.theme === 'light' ? '#e2e8f0' : '#1e293b';
-    Plotly.newPlot('metricsBarChart', traces, {
-        ...theme,
-        barmode: 'group',
-        xaxis: { color: theme.font.color },
-        yaxis: { title: 'Score', color: theme.font.color, gridcolor: gridColor, range: [0, 1.05] },
-        height: 380,
-        margin: { t: 20, b: 50, l: 50, r: 20 },
-        legend: { bgcolor: 'transparent', font: { size: 10, color: theme.font.color }, orientation: 'h', y: -0.2 }
-    }, { responsive: true, displaylogo: false });
-}
-
-function createConfusionMatrices() {
-    const data = STATE.modelResults;
-    if (!data || data.error) return;
-    const container = document.getElementById('confusionMatrices');
-    if (!container) return;
-
-    const models = ['logistic_baseline', 'random_forest_tfidf', 'sentence_transformer_svc', 'legal_bert'].filter(m => data[m] && data[m].confusion_matrix);
-    const labels = { logistic_baseline: 'Logistic Regression', random_forest_tfidf: 'Random Forest + TF-IDF', sentence_transformer_svc: 'ST + SVC', legal_bert: 'Legal-BERT' };
-
-    container.innerHTML = models.map(m => {
-        return `<div class="confusion-panel">
-            <h4>${labels[m]}</h4>
-            <div id="cm-${m}" style="width:100%;height:280px;"></div>
-        </div>`;
-    }).join('');
-
-    const cmTheme = getPlotlyTheme();
-    const isLightCM = document.documentElement.dataset.theme === 'light';
-    models.forEach(m => {
-        const cm = data[m].confusion_matrix;
-        const z = [[cm[0][0], cm[0][1]], [cm[1][0], cm[1][1]]];
-
-        Plotly.newPlot(`cm-${m}`, [{
-            z: z, type: 'heatmap',
-            colorscale: isLightCM ? [[0, '#e0f2fe'], [0.5, '#3b82f6'], [1, '#1e40af']] : [[0, '#0f172a'], [0.5, '#1e40af'], [1, '#3b82f6']],
-            showscale: false, xgap: 2, ygap: 2,
-            hovertemplate: 'Predicted: %{x}<br>Actual: %{y}<br>Count: %{z}<extra></extra>'
-        }], {
-            ...cmTheme,
-            xaxis: { title: 'Predicted', tickvals: [0, 1], ticktext: ['No Cons.', 'Cons.'], color: cmTheme.font.color, side: 'bottom' },
-            yaxis: { title: 'Actual', tickvals: [0, 1], ticktext: ['No Cons.', 'Cons.'], color: cmTheme.font.color, autorange: 'reversed' },
-            height: 260, margin: { t: 10, b: 50, l: 60, r: 10 },
-            annotations: z.flatMap((row, i) => row.map((val, j) => ({
-                x: j, y: i, text: String(val), showarrow: false,
-                font: { color: val > 10 ? '#fff' : (isLightCM ? '#0f172a' : '#e2e8f0'), size: 16, family: 'Space Grotesk' }
-            })))
-        }, { displayModeBar: false, responsive: true });
-    });
-}
-
-function createAblationChart() {
-    if (!STATE.ablationResults.length) return;
-    const data = STATE.ablationResults;
-
-    const labelMap = {
-        'All Features': 'All Features', 'Severity Score Only': 'Severity Only',
-        'NLP Features Only': 'NLP Only', 'Without mention_count': '\u2212 Documents',
-        'Without total_mentions': '\u2212 Total Mentions', 'Without mean_context_sentiment': '\u2212 Sentiment',
-        'Without cooccurrence_score': '\u2212 Co-occurrence', 'Without doc_type_diversity': '\u2212 Doc Types',
-        'Without name_in_subject_line': '\u2212 In Subject', 'Without severity_score': '\u2212 Severity Score',
-        'TF-IDF Only (no tabular)': 'TF-IDF Only', 'Tabular + TF-IDF Combined': 'Tabular+TF-IDF'
-    };
-
-    const labels = data.map(d => labelMap[d.run] || d.run);
-    const f1s = data.map(d => d.f1_macro);
-    const baseF1 = f1s[0] || 0;
-
-    const colors = data.map(d => {
-        if (d.run === 'All Features') return '#3b82f6';
-        if (d.run.includes('Only') || d.run.includes('Combined')) return '#06b6d4';
-        return d.f1_macro < baseF1 ? '#ef4444' : '#10b981';
-    });
-
-    const ablTheme = getPlotlyTheme();
-    const ablGrid = document.documentElement.dataset.theme === 'light' ? '#e2e8f0' : '#1e293b';
-    Plotly.newPlot('ablationChart', [
-        {
-            x: labels, y: f1s, type: 'bar',
-            marker: { color: colors, line: { color: ablTheme.paper_bgcolor, width: 1 } },
-            text: f1s.map(v => v.toFixed(3)), textposition: 'outside',
-            textfont: { color: ablTheme.font.color, size: 10 },
-            hovertemplate: '<b>%{x}</b><br>F1: %{y:.3f}<extra></extra>'
-        },
-        {
-            x: labels, y: Array(labels.length).fill(baseF1),
-            type: 'scatter', mode: 'lines',
-            line: { color: 'rgba(59,130,246,0.4)', width: 1.5, dash: 'dash' },
-            showlegend: false, hoverinfo: 'skip'
-        }
-    ], {
-        ...ablTheme,
-        xaxis: { color: ablTheme.font.color, tickangle: -35 },
-        yaxis: { title: 'F1 Score (Macro)', color: ablTheme.font.color, gridcolor: ablGrid, range: [0, 1.05] },
-        height: 380, margin: { t: 20, b: 110, l: 50, r: 20 }, showlegend: false
-    }, { responsive: true, displayModeBar: false });
-}
-
-function createExperimentChart() {
-    if (!STATE.experimentResults.length) return;
-    if (!document.getElementById('experimentChart')) return;
-    const data = STATE.experimentResults;
-
-    const colors = data.map(d =>
-        d.correlation > 0.3 ? '#10b981' : d.correlation > 0 ? '#f59e0b' : '#ef4444'
-    );
-
-    const expTheme = getPlotlyTheme();
-    const expGrid = document.documentElement.dataset.theme === 'light' ? '#e2e8f0' : '#1e293b';
-    Plotly.newPlot('experimentChart', [{
-        x: data.map(d => d.power_tier),
-        y: data.map(d => d.correlation),
-        type: 'bar',
-        marker: { color: colors, line: { color: expTheme.paper_bgcolor, width: 1 } },
-        text: data.map(d => d.correlation.toFixed(3)),
-        textposition: 'outside',
-        textfont: { color: expTheme.font.color, size: 10 },
-        hovertemplate: '<b>%{x}</b><br>Correlation: %{y:.3f}<br>N=%{customdata}<extra></extra>',
-        customdata: data.map(d => d.n_people)
-    }], {
-        ...expTheme,
-        xaxis: { color: expTheme.font.color },
-        yaxis: { title: 'Correlation', color: expTheme.font.color, gridcolor: expGrid, range: [-0.4, 0.5] },
-        height: 340, margin: { t: 20, b: 50, l: 50, r: 20 }, showlegend: false
-    }, { responsive: true, displayModeBar: false });
-}
-
-function renderLimitations() {
-    const container = document.getElementById('limitationsContent');
-    if (!container) return;
-
-    const st = STATE.modelResults?.stress_test || {};
-
-    container.innerHTML = `
-        <div class="limitation-card">
-            <h4>Class Imbalance (3.4:1 ratio)</h4>
-            <p>51 individuals face documented consequences vs 15 without in the labeled set. A naive majority-class baseline achieves 78.6% accuracy, setting the floor any model must beat.</p>
-            <div class="improvement">
-                <strong>Improvement path:</strong>
-                <p>SMOTE oversampling or expanding the labeled set with more positive examples from the 2,800+ document corpus.</p>
-            </div>
-        </div>
-        <div class="limitation-card">
-            <h4>Small Labeled Set (66 individuals)</h4>
-            <p>Models are trained on 66 hand-labeled people; single misclassifications cause large metric swings in F1. Test set has only 3 positive examples for ST+SVC.</p>
-            <div class="improvement">
-                <strong>Improvement path:</strong>
-                <p>Expand labeled corpus to all 1,264 registry people using the existing ChromaDB citation evidence for annotation.</p>
-            </div>
-        </div>
-        <div class="limitation-card">
-            <h4>ST+SVC Bottleneck (F1 = 0.44)</h4>
-            <p>The sentence transformer + SVC model matches the majority baseline because the test set contains only 3 positive examples — not a code bug, a data limitation.</p>
-            <div class="improvement">
-                <strong>Improvement path:</strong>
-                <p>Fine-tune the sentence encoder on legal domain text or increase training data to unlock the semantic representation's potential.</p>
-            </div>
-        </div>
-        <div class="limitation-card">
-            <h4>Inference on Unlabeled People</h4>
-            <p>RF+TF-IDF uses approximated features for 1,198 of 1,264 people (exact NLP features only available for 66). Approximation uses evidence_scores fields as proxies.</p>
-            <div class="improvement">
-                <strong>Improvement path:</strong>
-                <p>Run full NLP feature extraction (sentiment, doc diversity, subject-line detection) on all 1,264 people using the raw corpus.</p>
-            </div>
-        </div>`;
-}
-
-/* ============================================================
-   8. ANALYSIS CHARTS
-   ============================================================ */
-
-function createScatterPlot() {
-    if (!STATE.chartData.length) return;
-
-    const tiers = ['Low', 'Moderate', 'High', 'Critical'];
-    const colors = ['#06b6d4', '#3b82f6', '#f59e0b', '#ef4444'];
-
-    const traces = tiers.map((tier, i) => {
-        const td = STATE.chartData.filter(d => d.power_tier === tier);
-        return {
-            x: td.map(d => d.evidence_index),
-            y: td.map(d => d.consequence_tier + (Math.random() - 0.5) * 0.15),
-            mode: 'markers', type: 'scatter', name: tier,
-            marker: { size: 10, color: colors[i], opacity: 0.85, line: { color: document.documentElement.dataset.theme === 'light' ? '#ffffff' : '#0f172a', width: 1 } },
-            text: td.map(d => d.name),
-            hovertemplate: '<b>%{text}</b><br>Evidence: %{x:.1f}<br>Consequence: %{y:.0f}<extra></extra>'
+    function renderBars() {
+        const people = scored();
+        const by = (key) => {
+            const g = {};
+            people.forEach((p) => {
+                const k = p[key]; if (!k) return;
+                g[k] = g[k] || { n: 0, any: 0 };
+                g[k].n += 1; if (p.tier > 0) g[k].any += 1;
+            });
+            return g;
         };
-    });
 
-    const scTheme = getPlotlyTheme();
-    const scGrid = document.documentElement.dataset.theme === 'light' ? '#e2e8f0' : '#1e293b';
-    Plotly.newPlot('scatterPlot', traces, {
-        ...scTheme,
-        xaxis: { title: 'Evidence Index (NLP-derived)', color: scTheme.font.color, gridcolor: scGrid, zeroline: false },
-        yaxis: { title: 'Consequence Tier', color: scTheme.font.color, gridcolor: scGrid, zeroline: false,
-                 tickvals: [0, 1, 2], ticktext: ['None', 'Soft', 'Hard'] },
-        height: 420, margin: { t: 20, b: 60, l: 70, r: 20 },
-        hovermode: 'closest',
-        legend: { bgcolor: 'transparent', font: { size: 10, color: scTheme.font.color } }
-    }, { responsive: true, displaylogo: false });
-}
-
-/* ============================================================
-   9. GEOGRAPHIC MAP
-   ============================================================ */
-
-function createGeoMap() {
-    const el = document.getElementById('geo-map');
-    if (!el) return;
-
-    fetch('/api/geo-data')
-        .then(r => r.json())
-        .then(data => {
-            if (!data.length) return;
-
-            const theme = getPlotlyTheme();
-            const isLight = document.documentElement.dataset.theme === 'light';
-
-            // Map country names to ISO-3 codes for Plotly choropleth
-            const countryToISO = {
-                'USA': 'USA', 'UK': 'GBR', 'France': 'FRA', 'Israel': 'ISR',
-                'Germany': 'DEU', 'Canada': 'CAN', 'Australia': 'AUS',
-                'Russia': 'RUS', 'Saudi Arabia': 'SAU', 'UAE': 'ARE',
-                'Brazil': 'BRA', 'Mexico': 'MEX', 'Spain': 'ESP', 'Italy': 'ITA',
-                'Japan': 'JPN', 'China': 'CHN', 'India': 'IND', 'Sweden': 'SWE',
-                'Netherlands': 'NLD', 'Switzerland': 'CHE', 'Austria': 'AUT',
-                'Belgium': 'BEL', 'Denmark': 'DNK', 'Norway': 'NOR', 'Finland': 'FIN',
-                'Portugal': 'PRT', 'Greece': 'GRC', 'Poland': 'POL', 'Czech Republic': 'CZE',
-                'Hungary': 'HUN', 'Romania': 'ROU', 'Ukraine': 'UKR', 'Turkey': 'TUR',
-                'South Africa': 'ZAF', 'Nigeria': 'NGA', 'Egypt': 'EGY', 'Morocco': 'MAR',
-                'Argentina': 'ARG', 'Chile': 'CHL', 'Colombia': 'COL', 'Peru': 'PER',
-                'New Zealand': 'NZL', 'Singapore': 'SGP', 'South Korea': 'KOR',
-                'Thailand': 'THA', 'Philippines': 'PHL', 'Vietnam': 'VNM',
-                'Pakistan': 'PAK', 'Bangladesh': 'BGD', 'Sri Lanka': 'LKA',
-                'Iran': 'IRN', 'Iraq': 'IRQ', 'Jordan': 'JOR', 'Lebanon': 'LBN',
-                'Kuwait': 'KWT', 'Qatar': 'QAT', 'Bahrain': 'BHR', 'Oman': 'OMN',
-                'Unknown': null
-            };
-
-            const locations = [], z = [], text = [], customdata = [];
-            data.forEach(d => {
-                const iso = countryToISO[d.country];
-                if (!iso) return;
-                locations.push(iso);
-                z.push(d.count);
-                customdata.push(d);
-                const top = d.names.slice(0, 3).map(n => `  • ${n.name} (${n.impunity})`).join('<br>');
-                text.push(`<b>${d.country}</b><br>Individuals: ${d.count}<br>Avg Impunity: ${d.avg_impunity}<br>No Consequence: ${d.no_consequence}<br>${top}`);
-            });
-
-            Plotly.newPlot('geo-map', [{
-                type: 'choropleth',
-                locations: locations,
-                z: z,
-                text: text,
-                customdata: customdata,
-                hovertemplate: '%{text}<extra></extra>',
-                colorscale: [
-                    [0, isLight ? '#dbeafe' : '#1e3a5f'],
-                    [0.3, '#3b82f6'],
-                    [0.6, '#f59e0b'],
-                    [1, '#ef4444']
-                ],
-                colorbar: {
-                    title: { text: 'Individuals', font: { color: theme.font.color, size: 11 } },
-                    tickfont: { color: theme.font.color, size: 10 },
-                    len: 0.6, thickness: 12,
-                },
-                marker: { line: { color: isLight ? '#cbd5e1' : '#334155', width: 0.5 } },
-            }], {
-                ...theme,
-                geo: {
-                    showframe: false,
-                    showcoastlines: true,
-                    coastlinecolor: isLight ? '#cbd5e1' : '#334155',
-                    showland: true,
-                    landcolor: isLight ? '#f1f5f9' : '#1e293b',
-                    showocean: true,
-                    oceancolor: isLight ? '#e0f2fe' : '#0f172a',
-                    showcountries: true,
-                    countrycolor: isLight ? '#cbd5e1' : '#334155',
-                    projection: { type: 'natural earth' },
-                    bgcolor: theme.paper_bgcolor,
-                },
-                height: 500,
-                margin: { t: 10, b: 10, l: 0, r: 0 },
-            }, { responsive: true, displaylogo: false });
-        })
-        .catch(err => console.warn('Geo map failed:', err));
-}
-
-/* ============================================================
-   10. SEMANTIC SPACE (t-SNE)
-   ============================================================ */
-
-function createSemanticSpace() {
-    const el = document.getElementById('semantic-plot');
-    if (!el) return;
-
-    el.innerHTML = '<p style="text-align:center;padding:4rem;color:var(--text-secondary);font-size:0.88rem;">Computing t-SNE projection... (first load may take ~30 seconds)</p>';
-
-    fetch('/api/semantic-space')
-        .then(r => r.json())
-        .then(points => {
-            if (!Array.isArray(points) || !points.length) {
-                el.innerHTML = '<p style="text-align:center;padding:4rem;color:var(--text-secondary);font-size:0.85rem;">Semantic embeddings not yet computed for this environment. Available on the deployed version.</p>';
-                return;
-            }
-
-            const theme = getPlotlyTheme();
-            const isLight = document.documentElement.dataset.theme === 'light';
-            const levelColors = {
-                critical: '#ef4444', high: '#f59e0b',
-                moderate: '#3b82f6', low: '#06b6d4',
-                minimal: isLight ? '#cbd5e1' : '#334155'
-            };
-            const levelOrder = ['critical', 'high', 'moderate', 'low', 'minimal'];
-            const levelLabels = {
-                critical: 'Critical', high: 'High',
-                moderate: 'Moderate', low: 'Low', minimal: 'Minimal (background)'
-            };
-
-            const traces = levelOrder.map(level => {
-                const pts = points.filter(p => p.level && p.level.toLowerCase() === level);
-                if (!pts.length) return null;
-                const isMinimal = level === 'minimal';
-                return {
-                    x: pts.map(p => p.x),
-                    y: pts.map(p => p.y),
-                    mode: 'markers',
-                    type: 'scatter',
-                    name: levelLabels[level],
-                    visible: isMinimal ? 'legendonly' : true,
-                    marker: {
-                        size: isMinimal ? 4 : pts.map(p => Math.max(5, Math.min(18, 4 + p.impunity * 1.5))),
-                        color: levelColors[level],
-                        opacity: isMinimal ? 0.35 : 0.8,
-                        line: { color: isLight ? '#fff' : '#0f172a', width: isMinimal ? 0 : 0.5 }
-                    },
-                    text: pts.map(p => p.name),
-                    customdata: pts.map(p => p.impunity),
-                    hovertemplate: '<b>%{text}</b><br>Impunity: %{customdata:.1f}<extra></extra>'
-                };
-            }).filter(Boolean);
-
-            Plotly.newPlot('semantic-plot', traces, {
-                ...theme,
-                xaxis: { visible: false, zeroline: false },
-                yaxis: { visible: false, zeroline: false },
-                height: 550,
-                margin: { t: 20, b: 20, l: 20, r: 20 },
-                hovermode: 'closest',
-                legend: { bgcolor: 'transparent', font: { size: 11, color: theme.font.color } },
-                annotations: [{
-                    text: 'Point size = impunity index · Proximity = similar document contexts',
-                    showarrow: false, x: 0.5, y: -0.02, xref: 'paper', yref: 'paper',
-                    font: { size: 10, color: theme.font.color }, xanchor: 'center'
-                }]
-            }, { responsive: true, displaylogo: false });
-
-            // Click to open person modal
-            el.on('plotly_click', evt => {
-                const pt = evt.points[0];
-                if (pt && pt.text) openPersonModal(pt.text);
-            });
-        })
-        .catch(err => {
-            el.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--text-secondary);">Semantic space unavailable.</p>';
-            console.warn('Semantic space failed:', err);
+        const sec = by('sector');
+        const secRows = Object.keys(sec).filter((k) => sec[k].n >= 5)
+            .sort((a, b) => sec[b].any / sec[b].n - sec[a].any / sec[a].n);
+        const maxShare = Math.max(0.01, ...secRows.map((k) => sec[k].any / sec[k].n));
+        $('#sector-bars').innerHTML = secRows.map((k) => {
+            const share = sec[k].any / sec[k].n;
+            return `<button type="button" class="bar-row" data-sector="${esc(k)}" title="Filter the index to ${esc(k)}">
+                <span class="lbl">${esc(k)}</span>
+                <span class="trk"><i class="t1" style="--w:${(share / maxShare) * 100}%"></i></span>
+                <span class="val">${sec[k].any} of ${sec[k].n}</span></button>`;
+        }).join('');
+        $('#sector-bars').addEventListener('click', (e) => {
+            const b = e.target.closest('[data-sector]'); if (!b) return;
+            resetFilters(); S.sector = b.dataset.sector; $('#sector-filter').value = S.sector;
+            renderIndex(); $('#index').scrollIntoView();
         });
-}
 
-/* ============================================================
-   11. SIDE NAVIGATION
-   ============================================================ */
-
-function setupSideNav() {
-    const sections = document.querySelectorAll('section[id]');
-    const dots = document.querySelectorAll('.nav-dot');
-    if (!sections.length || !dots.length) return;
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                dots.forEach(d => d.classList.remove('active'));
-                const active = document.querySelector(`.nav-dot[href="#${entry.target.id}"]`);
-                if (active) active.classList.add('active');
-            }
+        const cty = by('country');
+        const ctyRows = Object.keys(cty).sort((a, b) => cty[b].n - cty[a].n).slice(0, 9);
+        const maxN = Math.max(1, ...ctyRows.map((k) => cty[k].n));
+        $('#country-bars').innerHTML = ctyRows.map((k) =>
+            `<button type="button" class="bar-row" data-country="${esc(k)}" title="Filter the index to ${esc(k)}">
+                <span class="lbl">${esc(k)}</span>
+                <span class="trk"><i style="--w:${(cty[k].n / maxN) * 100}%"></i></span>
+                <span class="val">${num(cty[k].n)}</span></button>`).join('');
+        $('#country-bars').addEventListener('click', (e) => {
+            const b = e.target.closest('[data-country]'); if (!b) return;
+            resetFilters(); S.country = b.dataset.country; $('#country-filter').value = S.country;
+            renderIndex(); $('#index').scrollIntoView();
         });
-    }, { threshold: 0.25, rootMargin: '-10% 0px -10% 0px' });
-
-    sections.forEach(s => observer.observe(s));
-}
-
-/* ============================================================
-   10. GSAP SCROLL ANIMATIONS
-   ============================================================ */
-
-function setupAnimations() {
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.from('.hero-badge', { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out' });
-    gsap.from('.hero-title', { opacity: 0, y: 40, duration: 1.2, delay: 0.15, ease: 'power3.out' });
-    gsap.from('.hero-tagline', { opacity: 0, y: 20, duration: 0.8, delay: 0.4, ease: 'power3.out' });
-    gsap.from('.hero-cta-row', { opacity: 0, y: 15, duration: 0.6, delay: 0.6, ease: 'power3.out' });
-
-    gsap.utils.toArray('.section-header').forEach(el => {
-        gsap.from(el, {
-            opacity: 0, y: 30, duration: 0.8, ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none none' }
-        });
-    });
-
-    gsap.utils.toArray('.approach-step').forEach((el, i) => {
-        gsap.from(el, {
-            opacity: 0, y: 20, duration: 0.5, delay: i * 0.1, ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
-        });
-    });
-
-    gsap.utils.toArray('.stat-card').forEach((el, i) => {
-        gsap.from(el, {
-            opacity: 0, scale: 0.9, duration: 0.5, delay: i * 0.08, ease: 'back.out(1.5)',
-            scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
-        });
-    });
-}
-
-/* ============================================================
-   11. INITIALIZATION
-   ============================================================ */
-
-function setupThemeToggle() {
-    const saved = localStorage.getItem('theme');
-    if (saved) document.documentElement.dataset.theme = saved;
-
-    const toggle = document.getElementById('theme-toggle');
-    if (!toggle) return;
-    toggle.addEventListener('click', () => {
-        const current = document.documentElement.dataset.theme;
-        const next = current === 'light' ? 'dark' : 'light';
-        document.documentElement.dataset.theme = next;
-        localStorage.setItem('theme', next);
-
-        // Re-render charts with new theme colors
-        if (STATE.people.length) {
-            initNetworkGraph();
-            createMetricsBarChart();
-            createConfusionMatrices();
-            createAblationChart();
-            createExperimentChart();
-            createScatterPlot();
-        }
-    });
-}
-
-/* ============================================================
-   CONTENT WARNING GATE
-   ============================================================ */
-
-function setupContentGate() {
-    const gate = document.getElementById('content-gate');
-    if (!gate) return;
-
-    // Check if user already acknowledged in this session
-    if (sessionStorage.getItem('content-gate-acknowledged')) {
-        gate.classList.add('dismissed');
-        return;
     }
 
-    const checkbox = document.getElementById('gate-age-check');
-    const btn = document.getElementById('gate-continue');
-    if (!checkbox || !btn) return;
+    /* ── Strip chart: evidence by consequence ─────────────── */
 
-    checkbox.addEventListener('change', () => {
-        btn.disabled = !checkbox.checked;
-    });
+    function renderStrip() {
+        const el = $('#strip-chart');
+        if (!window.d3 || !el) return;
+        const people = scored();
+        const W = Math.max(320, el.clientWidth);
+        const narrow = W < 560;
+        const rowH = narrow ? 118 : 104;
+        const m = { t: 8, r: 14, b: 38, l: narrow ? 8 : 150 };
+        const H = m.t + rowH * 3 + m.b;
+        const x = d3.scaleLinear().domain([0, 10]).range([m.l, W - m.r]);
+        const r = narrow ? 3.4 : 4.4;
 
-    btn.addEventListener('click', () => {
-        sessionStorage.setItem('content-gate-acknowledged', 'true');
-        gate.classList.add('dismissed');
-    });
-}
+        const svg = d3.select(el).html('').append('svg').attr('viewBox', `0 0 ${W} ${H}`);
+        const axis = svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+            .call(d3.axisBottom(x).ticks(narrow ? 5 : 10).tickSize(-(rowH * 3)).tickPadding(10));
+        axis.select('.domain').remove();
+        svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Evidence index (0–10) →');
 
-document.addEventListener('DOMContentLoaded', () => {
-    setupContentGate();
-    setupThemeToggle();
-    setupPeopleControls();
-    setupModal();
-    setupModelTabs();
-    setupSideNav();
-    setupAnimations();
-    initStatCounters();
-    loadAllData();
-});
+        [0, 1, 2].forEach((tier, i) => {
+            const y0 = m.t + i * rowH;
+            const rows = people.filter((p) => p.tier === tier);
+            svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', y0).attr('y2', y0).attr('stroke', 'var(--rule)');
+            svg.append('text').attr('class', 'row-label').attr('x', narrow ? m.l : 0).attr('y', y0 + 18).text(TIER[tier].label);
+            svg.append('text').attr('x', narrow ? m.l : 0).attr('y', y0 + 34).text(`${rows.length} ${rows.length === 1 ? 'person' : 'people'}`);
 
-let _resizeTimer;
-window.addEventListener('resize', () => {
-    clearTimeout(_resizeTimer);
-    _resizeTimer = setTimeout(() => { if (STATE.people.length) initNetworkGraph(); }, 400);
-});
+            // Dodge dots vertically so none overlap (simple beeswarm).
+            const placed = [];
+            const cy = y0 + rowH / 2 + (narrow ? 12 : 0);
+            const half = rowH / 2 - r - (narrow ? 14 : 4);
+            rows.slice().sort((a, b) => a.ev - b.ev).forEach((p) => {
+                const px = x(p.ev);
+                let off = 0, step = 0;
+                const clash = (o) => placed.some((q) => Math.abs(q.x - px) < r * 2 && Math.abs(q.o - o) < r * 2);
+                while (clash(off) && Math.abs(off) < half) { step += 1; off = (step % 2 ? 1 : -1) * Math.ceil(step / 2) * (r * 2 + 0.5); }
+                placed.push({ x: px, o: off, p });
+            });
+            svg.append('g').selectAll('circle').data(placed).join('circle')
+                .attr('class', `dot ${TIER[tier].cls}`).attr('r', r)
+                .attr('cx', (d) => d.x).attr('cy', (d) => cy + Math.max(-half, Math.min(half, d.o)))
+                .attr('tabindex', -1)
+                .on('mouseenter', (e, d) => { $('#strip-readout').innerHTML = `<b>${esc(d.p.name)}</b> · evidence ${d.p.ev.toFixed(1)} · ${TIER[tier].label.toLowerCase()}`; })
+                .on('click', (e, d) => openPerson(d.p.slug));
+        });
+        redrawOnResize(el, renderStrip);
+    }
+
+    /* ── Network ──────────────────────────────────────────── */
+
+    function renderNetwork() {
+        const el = $('#network-chart');
+        if (!window.d3 || !el || !S.charts) return;
+        const W = Math.max(320, el.clientWidth);
+        const H = W < 700 ? 440 : 600;
+        const nodes = S.charts.network.nodes.map((slug) => ({ ...S.bySlug.get(slug) })).filter((n) => n.slug);
+        const ids = new Set(nodes.map((n) => n.slug));
+        const links = S.charts.network.edges.filter((e) => ids.has(e.s) && ids.has(e.t)).map((e) => ({ source: e.s, target: e.t, w: e.w }));
+        const rad = d3.scaleSqrt().domain([0, 10]).range([3, W < 700 ? 13 : 19]);
+        const maxW = d3.max(links, (l) => l.w) || 1;
+
+        const svg = d3.select(el).html('').append('svg').attr('viewBox', `0 0 ${W} ${H}`);
+        const link = svg.append('g').selectAll('line').data(links).join('line')
+            .attr('class', 'link').attr('stroke-width', (d) => 0.6 + (d.w / maxW) * 4);
+        const node = svg.append('g').selectAll('circle').data(nodes).join('circle')
+            .attr('class', (d) => `dot ${TIER[d.tier].cls}`).attr('r', (d) => rad(d.ev));
+        const labelled = new Set(nodes.slice().sort((a, b) => b.ev - a.ev).slice(0, W < 700 ? 6 : 14).map((n) => n.slug));
+        const label = svg.append('g').selectAll('text').data(nodes).join('text')
+            .attr('class', 'node-label').attr('text-anchor', 'middle')
+            .text((d) => d.name).style('display', (d) => (labelled.has(d.slug) ? null : 'none'));
+
+        const sim = d3.forceSimulation(nodes)
+            .force('link', d3.forceLink(links).id((d) => d.slug).distance(W < 700 ? 60 : 110).strength((l) => 0.03 + (l.w / maxW) * 0.3))
+            .force('charge', d3.forceManyBody().strength(W < 700 ? -150 : -420))
+            .force('center', d3.forceCenter(W / 2, H / 2))
+            .force('x', d3.forceX(W / 2).strength(W < 700 ? 0.12 : 0.035)).force('y', d3.forceY(H / 2).strength(W < 700 ? 0.1 : 0.11))
+            .force('collide', d3.forceCollide().radius((d) => rad(d.ev) + (W < 700 ? 5 : 9)))
+            .stop();
+        for (let i = 0; i < 260; i += 1) sim.tick();
+        nodes.forEach((d) => {
+            d.x = Math.max(rad(d.ev) + 2, Math.min(W - rad(d.ev) - 2, d.x));
+            d.y = Math.max(rad(d.ev) + 12, Math.min(H - rad(d.ev) - 2, d.y));
+        });
+        link.attr('x1', (d) => d.source.x).attr('y1', (d) => d.source.y).attr('x2', (d) => d.target.x).attr('y2', (d) => d.target.y);
+        node.attr('cx', (d) => d.x).attr('cy', (d) => d.y);
+        label.attr('x', (d) => d.x).attr('y', (d) => d.y - rad(d.ev) - 5);
+
+        const readout = $('#network-readout');
+        const rest = readout.textContent;
+        const focus = (d) => {
+            const near = new Set([d.slug]);
+            links.forEach((l) => { if (l.source.slug === d.slug) near.add(l.target.slug); if (l.target.slug === d.slug) near.add(l.source.slug); });
+            node.classed('dim', (n) => !near.has(n.slug)).classed('hot', (n) => n.slug === d.slug);
+            link.classed('hot', (l) => l.source.slug === d.slug || l.target.slug === d.slug)
+                .classed('dim', (l) => !(l.source.slug === d.slug || l.target.slug === d.slug));
+            label.style('display', (n) => (near.has(n.slug) ? null : 'none'));
+            readout.innerHTML = `<b>${esc(d.name)}</b> · named alongside ${near.size - 1} others here · evidence ${d.ev.toFixed(1)}`;
+        };
+        const clear = () => {
+            node.classed('dim', false).classed('hot', false);
+            link.classed('hot', false).classed('dim', false);
+            label.style('display', (n) => (labelled.has(n.slug) ? null : 'none'));
+            readout.textContent = rest;
+        };
+        node.on('mouseenter', (e, d) => focus(d)).on('mouseleave', clear).on('click', (e, d) => openPerson(d.slug));
+        redrawOnResize(el, renderNetwork);
+    }
+
+    /* ── Semantic map ─────────────────────────────────────── */
+
+    function renderSemantic() {
+        const el = $('#semantic-chart');
+        if (!window.d3 || !el || !S.charts) return;
+        const pts = S.charts.semantic.map((d) => ({ ...d, p: S.bySlug.get(d.slug) })).filter((d) => d.p && d.p.ev >= 1);
+        const W = Math.max(280, el.clientWidth), H = Math.min(420, Math.max(300, W * 0.72));
+        const pad = 12;
+        const x = d3.scaleLinear().domain(d3.extent(pts, (d) => d.x)).range([pad, W - pad]);
+        const y = d3.scaleLinear().domain(d3.extent(pts, (d) => d.y)).range([H - pad, pad]);
+        const svg = d3.select(el).html('').append('svg').attr('viewBox', `0 0 ${W} ${H}`);
+        pts.sort((a, b) => a.p.tier - b.p.tier);
+        svg.selectAll('circle').data(pts).join('circle')
+            .attr('class', (d) => `dot ${TIER[d.p.tier].cls}`)
+            .attr('r', (d) => 2.2 + d.p.ev * 0.35).attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.y))
+            .attr('fill-opacity', (d) => (d.p.tier ? 1 : 0.55))
+            .on('mouseenter', (e, d) => { $('#semantic-readout').innerHTML = `<b>${esc(d.p.name)}</b> · ${esc(d.p.sector)} · ${TIER[d.p.tier].label.toLowerCase()}`; })
+            .on('click', (e, d) => openPerson(d.p.slug));
+        redrawOnResize(el, renderSemantic);
+    }
+
+    const resizeBound = new WeakSet();
+    function redrawOnResize(el, fn) {
+        if (resizeBound.has(el)) return;
+        resizeBound.add(el);
+        let w = el.clientWidth, t;
+        window.addEventListener('resize', () => {
+            clearTimeout(t);
+            t = setTimeout(() => { if (Math.abs(el.clientWidth - w) > 24) { w = el.clientWidth; fn(); } }, 180);
+        });
+    }
+
+    /* ── Timeline ─────────────────────────────────────────── */
+
+    const TL_LABEL = {
+        all: 'All', release: 'Releases', us_proceedings: 'U.S. proceedings',
+        international: 'International', institutional: 'Resignations', survivors: 'Survivors',
+    };
+
+    function renderTimeline() {
+        const tl = S.timeline;
+        const items = (tl && tl.items) || [];
+        const section = $('#timeline');
+        if (!items.length) { section.hidden = true; $$('a[href="#timeline"]').forEach((a) => { a.hidden = true; }); return; }
+        if (tl.as_of) $('#timeline-dek').textContent += ` Last checked ${fmtDate(tl.as_of)}.`;
+
+        const cats = ['all', ...Object.keys(TL_LABEL).filter((c) => c !== 'all' && items.some((i) => i.category === c))];
+        const bar = $('#timeline-filter');
+        bar.innerHTML = cats.map((c) => `<button type="button" data-cat="${c}" aria-pressed="${c === S.tlFilter}">${TL_LABEL[c]}</button>`).join('');
+        bar.addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return;
+            S.tlFilter = b.dataset.cat; S.tlShown = 12;
+            $$('button', bar).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            drawTimeline();
+        });
+        $('#timeline-more').addEventListener('click', () => { S.tlShown += 100; drawTimeline(); });
+        $('#timeline-list').addEventListener('click', (e) => { const b = e.target.closest('[data-slug]'); if (b) openPerson(b.dataset.slug); });
+        drawTimeline();
+    }
+
+    function drawTimeline() {
+        const all = S.timeline.items.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        const rows = all.filter((i) => S.tlFilter === 'all' || i.category === S.tlFilter);
+        $('#timeline-list').innerHTML = rows.slice(0, S.tlShown).map((i) => {
+            const people = (i.people || []).map((n) => S.byName.get(fold(n))).filter(Boolean);
+            const links = (i.sources || []).filter((s) => safeUrl(s.url)).slice(0, 3)
+                .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.outlet || 'Source')} ↗</a>`).join('');
+            return `<li>
+                <div class="tl-date">${esc(fmtDate(i.date))}<em>${esc(TL_LABEL[i.category] || '')}</em></div>
+                <div class="tl-body">
+                    <h3>${esc(i.headline)}</h3>
+                    ${i.detail ? `<p>${esc(i.detail)}</p>` : ''}
+                    ${links ? `<div class="tl-links">${links}</div>` : ''}
+                    ${people.length ? `<div class="tl-people">${people.map((p) => `<button type="button" class="pill" data-slug="${esc(p.slug)}">${esc(p.name)}</button>`).join('')}</div>` : ''}
+                </div></li>`;
+        }).join('');
+        $('#timeline-more').hidden = rows.length <= S.tlShown;
+    }
+
+    /* ── Models ───────────────────────────────────────────── */
+
+    function renderModels() {
+        if (!S.charts) return;
+        const m = S.charts.models || {};
+        const rows = [
+            ['majority_classifier', 'Majority baseline', 'Always answers "no consequence"'],
+            ['logistic_baseline', 'Logistic regression', '7 tabular features, balanced classes'],
+            ['random_forest_tfidf', 'Random forest + TF-IDF', 'Tabular features plus 500 bigrams'],
+            ['sentence_transformer_svc', 'Sentence embeddings + SVC', 'MiniLM embeddings, frozen encoder'],
+            ['legal_bert', 'Legal-BERT, fine-tuned', 'Negative result, kept on record'],
+        ].filter((r) => m[r[0]]);
+        const best = rows.slice().sort((a, b) => (m[b[0]].f1_macro || 0) - (m[a[0]].f1_macro || 0))[0];
+        const pct = (v) => (v == null ? '—' : `${(v * 100).toFixed(1)}%`);
+        const dec = (v) => (v == null ? '—' : Number(v).toFixed(2));
+        const cm = (c) => (!c || c.length !== 2 ? '—'
+            : `<span class="cm" title="Rows: actual none, actual consequence. Columns: predicted none, predicted consequence."><span class="ok">${c[0][0]}</span><span>${c[0][1]}</span><span>${c[1][0]}</span><span class="ok">${c[1][1]}</span></span>`);
+        $('#model-table').innerHTML = `<thead><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th><th>Precision</th><th>Recall</th><th>MCC</th><th>Confusion</th></tr></thead><tbody>${
+            rows.map(([key, name, note]) => {
+                const r = m[key];
+                return `<tr class="${best && key === best[0] ? 'best' : ''}"><td>${name}${best && key === best[0] ? ' · best F1' : ''}<small>${note}</small></td>
+                    <td>${pct(r.accuracy)}</td><td>${dec(r.f1_macro)}</td><td>${dec(r.precision_positive)}</td><td>${dec(r.recall_positive)}</td><td>${dec(r.mcc)}</td><td>${cm(r.confusion_matrix)}</td></tr>`;
+            }).join('')}</tbody>`;
+
+        const ab = (S.charts.ablation || []).slice(0, 9);
+        const top = Math.max(0.01, ...ab.map((a) => a.f1_macro));
+        $('#ablation-bars').innerHTML = ab.map((a, i) =>
+            `<div class="bar-row"><span class="lbl" title="${esc(a.run)}">${esc(a.run.replace(/_/g, ' '))}</span>
+                <span class="trk"><i class="${i === 0 ? 'ref' : ''}" style="--w:${(a.f1_macro / top) * 100}%"></i></span>
+                <span class="val">${Number(a.f1_macro).toFixed(2)}</span></div>`).join('');
+    }
+
+    /* ── Profile drawer ───────────────────────────────────── */
+
+    function setupDrawer() {
+        $('#drawer-close').addEventListener('click', closePerson);
+        $('#scrim').addEventListener('click', closePerson);
+        document.addEventListener('keydown', (e) => {
+            const drawer = $('#drawer');
+            if (drawer.hidden) return;
+            if (e.key === 'Escape') { closePerson(); return; }
+            if (e.key !== 'Tab') return;
+            const f = $$('a[href], button:not([disabled]), [tabindex="0"]', drawer).filter((x) => x.offsetParent !== null);
+            if (!f.length) return;
+            const first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+        $('#drawer-copy').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            const done = () => { btn.textContent = 'Link copied'; setTimeout(() => { btn.textContent = 'Copy link'; }, 1600); };
+            if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, done); else done();
+        });
+        $('#drawer-body').addEventListener('click', (e) => { const b = e.target.closest('[data-slug]'); if (b) openPerson(b.dataset.slug); });
+        window.addEventListener('hashchange', route);
+    }
+
+    function route() {
+        const m = location.hash.match(/^#p\/(.+)$/);
+        if (m && S.bySlug.has(decodeURIComponent(m[1]))) showPerson(decodeURIComponent(m[1]));
+        else if (!$('#drawer').hidden) hideDrawer();
+    }
+
+    function openPerson(slug) {
+        if (!S.bySlug.has(slug)) return;
+        if ($('#drawer').hidden) S.lastFocus = document.activeElement;
+        if (location.hash === `#p/${slug}`) showPerson(slug); else location.hash = `p/${slug}`;
+    }
+
+    function closePerson() {
+        history.pushState('', document.title, location.pathname + location.search);
+        hideDrawer();
+    }
+
+    function hideDrawer() {
+        $('#drawer').hidden = true; $('#scrim').hidden = true;
+        document.body.classList.remove('locked');
+        if (S.lastFocus && S.lastFocus.focus) S.lastFocus.focus({ preventScroll: true });
+    }
+
+    function showPerson(slug) {
+        const base = S.bySlug.get(slug);
+        const drawer = $('#drawer'), body = $('#drawer-body');
+        drawer.hidden = false; $('#scrim').hidden = false;
+        document.body.classList.add('locked');
+        drawer.setAttribute('aria-label', `Profile: ${base.name}`);
+        $('#drawer-kicker').textContent = base.status === 'scored' ? 'Profile' : 'Listed for context';
+        body.innerHTML = `<h2 class="d-name">${esc(base.name)}</h2><p class="d-loading">Loading documents and sources…</p>`;
+        body.scrollTop = 0;
+        drawer.focus({ preventScroll: true });
+
+        fetch(`data/person/${encodeURIComponent(slug)}.json`).then((r) => r.json()).then((d) => {
+            if (location.hash !== `#p/${slug}`) return;
+            body.innerHTML = profileHtml(base, d);
+        }).catch(() => {
+            body.innerHTML = `<h2 class="d-name">${esc(base.name)}</h2><p class="d-loading">This profile could not be loaded.</p>`;
+        });
+    }
+
+    function profileHtml(base, d) {
+        const t = TIER[d.consequence_tier] || TIER[0];
+        const isScored = d.status === 'scored';
+        const meta = [
+            base.sector ? `<span class="chip role">${esc(base.sector)}</span>` : '',
+            d.nationality && d.nationality !== 'nan' ? `<span class="chip role">${esc(d.nationality)}</span>` : (base.country ? `<span class="chip role">${esc(base.country)}</span>` : ''),
+            !isScored && d.role_label ? `<span class="chip role">${esc(d.role_label)}</span>` : '',
+        ].join('');
+
+        let html = `<h2 class="d-name">${esc(d.name)}</h2>
+            ${d.bio ? `<p class="d-bio">${esc(d.bio)}</p>` : ''}
+            <div class="d-meta">${meta}</div>`;
+
+        if (isScored) {
+            const crit = d.impunity_index >= 7.5;
+            html += `<div class="d-score">
+                <div class="big${crit ? ' crit' : ''}">${d.impunity_index.toFixed(1)}<small>/ 10</small></div>
+                <div>
+                    <div class="lvl">Impunity index · ${esc(d.level)}</div>
+                    <div class="d-eq">evidence <b>${d.evidence_index.toFixed(1)}</b> ${t.mod} <span>(${t.label.toLowerCase()})</span></div>
+                    <div class="d-rule${crit ? ' crit' : ''}"><i style="--w:${d.impunity_index * 10}%"></i></div>
+                </div>
+                <p class="fine">A high score means a large documentary footprint and little consequence. It is not a finding of wrongdoing.</p>
+            </div>`;
+        } else {
+            html += `<div class="d-context"><b>${esc(d.role_label || 'Listed for context')}.</b> ${esc(d.role_note || '')} People in this group appear in the files because of what they did about Epstein or what was done to them.</div>`;
+        }
+
+        if (isScored) {
+            const sources = (d.sources || []).filter((s) => safeUrl(s.url));
+            const fallback = !sources.length && safeUrl(d.source_url) ? `<a href="${esc(d.source_url)}" target="_blank" rel="noopener">Background ↗</a>` : '';
+            html += `<section class="d-section d-cons"><h3>What happened</h3>
+                <span class="chip ${t.cls}"><i class="sw ${t.cls}"></i>${t.label}</span>
+                ${d.consequence_description ? `<p>${esc(d.consequence_description)}</p>` : '<p class="fine">No consequence connected to Epstein has been recorded for this person.</p>'}
+                ${sources.length || fallback ? `<div class="d-sources">${sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} ↗<small>${esc([s.source || s.outlet, s.date].filter(Boolean).join(' · '))}</small></a>`).join('')}${fallback}</div>` : ''}
+                ${S.meta.reviewed ? `<p class="fine">Status checked ${esc(fmtDate(S.meta.reviewed))}. <a href="about.html#corrections">Report an error</a></p>` : ''}
+            </section>`;
+        }
+
+        const facts = [
+            [num(d.jmail_doc_count), 'emails and EFTA documents'],
+            [num(d.doc_mentions), 'mentions in the DOJ corpus'],
+            [num(d.keyword_cooccurrence), 'appearances near case keywords'],
+            [num(d.flights), 'flight-log legs'],
+            [num((d.connections || []).length), 'people named alongside'],
+            [d.in_black_book ? 'Yes' : 'No', "in Epstein's contact book"],
+        ];
+        html += `<section class="d-section"><h3>In the files</h3>
+            <div class="d-facts">${facts.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div></section>`;
+
+        const cites = (d.citations || []).slice(0, 6);
+        if (cites.length) {
+            html += `<section class="d-section"><h3>Documents</h3><div class="d-docs">${cites.map((c) => {
+                const quote = String(c.quote || '').replace(/\s+/g, ' ').trim();
+                const url = safeUrl(c.url);
+                return `<article class="d-doc"><header><span>${esc(c.topic || c.source || 'Document')}</span>
+                    ${c.efta_id ? (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(c.efta_id)} ↗</a>` : `<span>${esc(c.efta_id)}</span>`) : ''}</header>
+                    ${quote ? `<blockquote>“${esc(quote.length > 260 ? `${quote.slice(0, 260)}…` : quote)}”</blockquote>` : ''}</article>`;
+            }).join('')}</div>
+            <p class="fine" style="margin-top:.9rem">Excerpts are pulled automatically and may be partial. If a link does not open, search the EFTA number in the <a href="https://www.justice.gov/epstein" target="_blank" rel="noopener">DOJ library</a>.</p></section>`;
+        }
+
+        const conns = (d.connections || []).filter((c) => c.slug);
+        if (conns.length) {
+            html += `<section class="d-section"><h3>Named in the same documents</h3><div class="d-list">${
+                conns.map((c) => `<button type="button" class="pill" data-slug="${esc(c.slug)}">${esc(c.name)}<small>${c.weight}</small></button>`).join('')}</div></section>`;
+        }
+
+        const preds = d.predictions || {};
+        const order = [['logistic_regression', 'Logistic regression'], ['random_forest_tfidf', 'Random forest + TF-IDF'], ['sentence_transformer_svc', 'Embeddings + SVC'], ['consensus', 'Average']];
+        const bars = order.filter(([k]) => preds[k] && preds[k].probability != null);
+        if (isScored && bars.length) {
+            html += `<section class="d-section"><h3>Model signal</h3><div class="d-models">${bars.map(([k, label]) => {
+                const pr = preds[k].probability;
+                return `<div class="bar-row"><span class="lbl">${label}</span><span class="trk"><i style="--w:${pr * 100}%"></i></span><span class="val">${(pr * 100).toFixed(0)}%</span></div>`;
+            }).join('')}</div>
+            <p class="fine" style="margin-top:.8rem">How strongly each model associates this person's document pattern with people who faced a consequence. The models are weak (see <a href="#models" id="to-models">Models</a>) and this is not a prediction about the person.</p></section>`;
+        }
+        return html;
+    }
+
+    /* ── Nav highlight ────────────────────────────────────── */
+
+    function setupNavSpy() {
+        if (!('IntersectionObserver' in window)) return;
+        const links = new Map($$('.mast-nav a[href^="#"]').map((a) => [a.getAttribute('href').slice(1), a]));
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                links.forEach((a) => a.classList.remove('current'));
+                const a = links.get(e.target.id); if (a) a.classList.add('current');
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        links.forEach((a, id) => { const sec = document.getElementById(id); if (sec) io.observe(sec); });
+    }
+})();
