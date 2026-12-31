@@ -273,7 +273,7 @@
                 : '<span class="score none">Not scored</span>';
             return `<tr data-slug="${esc(p.slug)}" tabindex="0">
                 <td class="c-rank">${i + 1}</td>
-                <td class="c-name"><span class="p-name">${esc(p.name)}</span>${p.bio ? `<span class="p-bio">${esc(p.bio)}</span>` : ''}</td>
+                <td class="c-name"><span class="who">${avatar(p)}<span class="who-t"><span class="p-name">${esc(p.name)}</span>${p.bio ? `<span class="p-bio">${esc(p.bio)}</span>` : ''}</span></span></td>
                 <td class="c-sector">${esc(p.sector)}</td>
                 <td class="c-ev"><span class="meter"><i style="--w:${p.ev * 10}%"></i>${p.ev.toFixed(1)}</span></td>
                 <td class="c-tier">${tierCell}</td>
@@ -607,6 +607,25 @@
         if (S.lastFocus && S.lastFocus.focus) S.lastFocus.focus({ preventScroll: true });
     }
 
+    // A verified portrait where one exists, initials otherwise.
+    function initials(name) {
+        const w = String(name).replace(/[^\p{L}\s'-]/gu, ' ').trim().split(/\s+/).filter((x) => !/^(jr|sr|ii|iii|iv)$/i.test(x));
+        if (!w.length) return '?';
+        return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
+    }
+    function avatar(p, big) {
+        const cls = big ? 'av av-lg' : 'av';
+        const px = big ? 96 : 40;
+        return p.ph
+            ? `<span class="${cls}"><img src="static/portraits/${esc(p.ph)}" alt="" width="${px}" height="${px}" loading="lazy" decoding="async"></span>`
+            : `<span class="${cls} av-none" aria-hidden="true">${esc(initials(p.name))}</span>`;
+    }
+    function photoCredit(ph) {
+        if (!ph) return '';
+        const by = ph.credit ? `${esc(ph.credit)}, ` : '';
+        return `<p class="d-credit">Photo: ${by}${esc(ph.license)}, <a href="${esc(ph.source)}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`;
+    }
+
     function showPerson(slug) {
         const base = S.bySlug.get(slug);
         const drawer = $('#drawer'), body = $('#drawer-body');
@@ -635,9 +654,9 @@
             !isScored && d.role_label ? `<span class="chip role">${esc(d.role_label)}</span>` : '',
         ].join('');
 
-        let html = `<h2 class="d-name">${esc(d.name)}</h2>
+        let html = `<div class="d-head">${avatar(base, true)}<h2 class="d-name">${esc(d.name)}</h2></div>
             ${d.bio ? `<p class="d-bio">${esc(d.bio)}</p>` : ''}
-            <div class="d-meta">${meta}</div>`;
+            <div class="d-meta">${meta}</div>${photoCredit(d.photo)}`;
 
         if (isScored) {
             const crit = d.impunity_index >= 7.5;

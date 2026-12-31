@@ -127,6 +127,22 @@
 
         <h2>Credits</h2>
         <p>Built at Duke by Lindsay Gross, Shreya Mendi and Andrew Jin, advised by Brinnae Bent, PhD. We are indebted to Epstein Overview and JMail World for organising the documents, and to the open-source tools epstein-files-downloader, Epstein-Files and EpsteinProcessor.</p>
+        <h2 id="photos">Photographs</h2>
+        <p>Portraits come from Wikimedia Commons and appear only where the person could be matched to their Wikidata entry. Most people in the index have no freely licensed photograph, so they are shown with initials. A photograph identifies a person and says nothing about what they did. If one is wrong, please <a href="https://github.com/lindsaygross/epstein-accountability-index/issues/new" target="_blank" rel="noopener">tell us</a> and we will remove it.</p>
+        <details class="credits"><summary>Photo credits and licences</summary><ul id="photo-credits"><li>Loading credits…</li></ul></details>
+        <script>
+            fetch('data/photo-credits.json').then(function (r) { return r.json(); }).then(function (rows) {
+                var ul = document.getElementById('photo-credits'); ul.textContent = '';
+                rows.forEach(function (c) {
+                    var li = document.createElement('li'), a = document.createElement('a');
+                    a.href = c.source; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.name;
+                    li.appendChild(a);
+                    li.appendChild(document.createTextNode(': ' + (c.credit ? c.credit + ', ' : '') + c.license));
+                    ul.appendChild(li);
+                });
+            }).catch(function () { document.getElementById('photo-credits').textContent = 'Credits could not be loaded.'; });
+        </script>
+
         <p><a href="https://docs.google.com/document/d/1wkXUOo-BXnn0kI2f1_4g1x1zsEUOykprVHxX1lAG3O8/edit?usp=sharing" target="_blank" rel="noopener">White paper</a> · <a href="https://youtu.be/9y8Qd8SjJng" target="_blank" rel="noopener">Demo video</a> · <a href="https://github.com/lindsaygross/epstein-accountability-index" target="_blank" rel="noopener">Code</a></p>
     </main>
 
