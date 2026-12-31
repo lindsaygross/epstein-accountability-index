@@ -346,6 +346,14 @@ button { cursor: pointer; }
 .index-table tbody tr:hover .p-name { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .c-rank { width: 3rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.who { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+.who-t { min-width: 0; }
+.av { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--muted); }
+.av img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
+.av-lg { width: 6rem; height: 6rem; font-size: 1.3rem; }
+.d-head { display: flex; align-items: center; gap: 1.1rem; }
+.d-credit { margin-top: 0.7rem; font-size: 0.72rem; color: var(--muted); }
+.d-credit a { color: inherit; }
 .p-name { font-family: var(--serif); font-size: 1.14rem; font-weight: 500; line-height: 1.25; }
 .p-bio { display: block; margin-top: 0.1rem; font-size: 0.82rem; color: var(--muted); max-width: 34rem; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
 .c-sector { text-transform: capitalize; color: var(--muted); font-size: 0.86rem; white-space: nowrap; }
@@ -611,3 +619,9 @@ button.pill:hover small { color: inherit; }
     .masthead, .scrim, .notice, .hero-actions, .controls, .more-row { display: none !important; }
     .drawer { position: static; width: auto; box-shadow: none; border: 0; }
 }
+
+/* Photo credits on the method page */
+.credits { margin-top: 1rem; }
+.credits summary { cursor: pointer; font-family: var(--mono); font-size: 0.8rem; }
+.credits ul { margin-top: 0.8rem; padding-left: 1.1rem; columns: 2 18rem; column-gap: 2.5rem; font-size: 0.8rem; color: var(--muted); }
+.credits li { break-inside: avoid; margin-bottom: 0.3rem; overflow-wrap: anywhere; }

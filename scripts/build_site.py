@@ -65,6 +65,9 @@ def build(out: Path) -> None:
     slug_of = {p["name"]: slugify(p["name"], taken) for p in shown}
     sources = load_json(PROCESSED / "consequence_sources.json", {})
 
+    portraits = load_json(PROCESSED / "portraits.json", {})
+    portrait_dir = ROOT / "app" / "static" / "portraits"
+    portraits = {n: v for n, v in portraits.items() if (portrait_dir / v["file"]).exists()}
     index_rows = []
     for p in shown:
         index_rows.append({
@@ -84,6 +87,8 @@ def build(out: Path) -> None:
             "docs": p["doc_mentions"],
             "kw": p["keyword_cooccurrence"],
         })
+        if p["name"] in portraits:
+            index_rows[-1]["ph"] = portraits[p["name"]]["file"]
 
     # ── Per-person files ──────────────────────────────────────
     from urllib.parse import quote
@@ -101,6 +106,8 @@ def build(out: Path) -> None:
             if c["name"] in slug_of
         ]
         detail.pop("image_url", None)
+        if name in portraits:
+            detail["photo"] = {k: portraits[name][k] for k in ("credit", "license", "source")}
         detail.pop("badge", None)
         write_json(out / "data" / "person" / f"{slug_of[name]}.json", detail)
 
@@ -145,6 +152,10 @@ def build(out: Path) -> None:
         "models": get("/api/model-results") or {},
         "ablation": get("/api/ablation-results") or [],
     })
+    write_json(out / "data" / "photo-credits.json", [
+        {"name": p["name"], **{k: portraits[p["name"]][k] for k in ("credit", "license", "source")}}
+        for p in sorted(shown, key=lambda p: p["name"]) if p["name"] in portraits
+    ])
     write_json(out / "data" / "timeline.json", load_json(PROCESSED / "case_timeline.json", {"items": []}))
 
     # ── Pages and assets ──────────────────────────────────────
