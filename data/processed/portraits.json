@@ -1,4 +1,12 @@
 {
+ "Adam Back": {
+  "credit": "Alexleso75",
+  "file": "Q348671.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_Adam_Back_photographe_Alexandre_Sitter.webp",
+  "wikidata": "Q348671"
+ },
  "Adnan Khashoggi": {
   "credit": "Roland Godefroy",
   "file": "Q359381.jpg",
@@ -6,6 +14,14 @@
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:AdnanKhashoggi06_(cropped).JPG",
   "wikidata": "Q359381"
+ },
+ "Al Gore": {
+  "credit": "Unknown photographerUnknown photographer",
+  "file": "Q19673.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Al_Gore,_Vice_President_of_the_United_States,_official_portrait_1994.jpg",
+  "wikidata": "Q19673"
  },
  "Alan Dershowitz": {
   "credit": "news.flcourts.gov",
@@ -15,6 +31,38 @@
   "source": "https://commons.wikimedia.org/wiki/File:Alan_Dershowitz_in_2024_(cropped).jpg",
   "wikidata": "Q183058"
  },
+ "Alec Baldwin": {
+  "credit": "Gage Skidmore",
+  "file": "Q170572.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Alec_Baldwin_by_Gage_Skidmore.jpg",
+  "wikidata": "Q170572"
+ },
+ "Amir Taaki": {
+  "credit": "Mitch Altman",
+  "file": "Q4746642.jpg",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Amir.taaki.Bratislava.December.2012.jpg",
+  "wikidata": "Q4746642"
+ },
+ "Andrew Cuomo": {
+  "credit": "Pat Arnow",
+  "file": "Q11673.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Andrew_Cuomo_by_Pat_Arnow_cropped.jpeg",
+  "wikidata": "Q11673"
+ },
+ "Andrew Stein": {
+  "credit": "David Shankbone",
+  "file": "Q4758635.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Andrew_Stein_at_the_2009_Tribeca_Film_Festival.jpg",
+  "wikidata": "Q4758635"
+ },
  "Ariane de Rothschild": {
   "credit": "Drewcents Drewcents",
   "file": "Q2861214.jpg",
@@ -23,6 +71,14 @@
   "source": "https://commons.wikimedia.org/wiki/File:Ariane_de_Rothschild.jpg",
   "wikidata": "Q2861214"
  },
+ "Barack Obama": {
+  "credit": "Official White House Photo by Pete Souza",
+  "file": "Q76.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+  "wikidata": "Q76"
+ },
  "Barry Diller": {
   "credit": "David Shankbone",
   "file": "Q587455.jpg",
@@ -30,6 +86,14 @@
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Barry_Diller_Shankbone_Metropolitan_Opera_2009.jpg",
   "wikidata": "Q587455"
+ },
+ "Bernie Ecclestone": {
+  "credit": "Governo do Estado de São Paulo",
+  "file": "Q172724.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bernie_Ecclestone,_S%C3%A3o_Paulo_2022_(52498924277)_(cropped).jpg",
+  "wikidata": "Q172724"
  },
  "Bill Clinton": {
   "credit": "Bob McNeely, The White House",
@@ -55,6 +119,38 @@
   "source": "https://commons.wikimedia.org/wiki/File:Brett_Ratner_2012_Shankbone.JPG",
   "wikidata": "Q319204"
  },
+ "Brock Pierce": {
+  "credit": "DavidCLeePhotography",
+  "file": "Q2925904.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Brock_Pierce_in_Midway,_Utah,_in_2018.jpg",
+  "wikidata": "Q2925904"
+ },
+ "Bruce Willis": {
+  "credit": "Gage Skidmore",
+  "file": "Q2680.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bruce_Willis_by_Gage_Skidmore_3.jpg",
+  "wikidata": "Q2680"
+ },
+ "Carla Bruni": {
+  "credit": "Diana Guylene",
+  "file": "Q143945.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carla_Cannes_2021.jpg",
+  "wikidata": "Q143945"
+ },
+ "Carlos Slim": {
+  "credit": "Secretaría de Cultura Ciudad de México from México",
+  "file": "Q170419.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carlos_Slim_(45680472234)_(cropped).jpg",
+  "wikidata": "Q170419"
+ },
  "Casey Wasserman": {
   "credit": "Joyce N. Boghosian, Official White House Photographer",
   "file": "Q5048600.jpg",
@@ -62,6 +158,62 @@
   "license_url": "",
   "source": "https://commons.wikimedia.org/wiki/File:Casey_Wasserman_2025_(54702622778)_(cropped).jpg",
   "wikidata": "Q5048600"
+ },
+ "Charlie Rose": {
+  "credit": "Charlie_Rose_2009_TFF_2.jpg: Rubenstein derivative work: TheCuriousGnome (talk)",
+  "file": "Q715515.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Charlie_Rose_portrait.jpg",
+  "wikidata": "Q715515"
+ },
+ "Chelsea Clinton": {
+  "credit": "UKinUSA",
+  "file": "Q229671.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chelsea_Clinton_at_the_British_Embassy_in_Washington,_D.C._on_January_8,_2024_(cropped).jpg",
+  "wikidata": "Q229671"
+ },
+ "Chelsea Handler": {
+  "credit": "David Shankbone",
+  "file": "Q262502.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Andre_Balazs_Chelsea_Handler_2012_Shankbone_(cropped).JPG",
+  "wikidata": "Q262502"
+ },
+ "Chris Tucker": {
+  "credit": "Gage Skidmore",
+  "file": "Q219717.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chris_Tucker_by_Gage_Skidmore.jpg",
+  "wikidata": "Q219717"
+ },
+ "Cindy Crawford": {
+  "credit": "Kevin Paul",
+  "file": "Q199801.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cindy_Crawford_at_WWD_Style_Awards_2026_(cropped).jpg",
+  "wikidata": "Q199801"
+ },
+ "Corina Tarnita": {
+  "credit": "NBeale",
+  "file": "Q89456789.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:CorinaTarnitaJun08.jpg",
+  "wikidata": "Q89456789"
+ },
+ "David Blaine": {
+  "credit": "David Shankbone",
+  "file": "Q353983.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:David_Blaine_by_David_Shankbone.jpg",
+  "wikidata": "Q353983"
  },
  "David Boies": {
   "credit": "David Shankbone",
@@ -79,6 +231,14 @@
   "source": "https://commons.wikimedia.org/wiki/File:David_Copperfield_(by_Homer_Liwag;_2014)_02.jpg",
   "wikidata": "Q139637"
  },
+ "David Geffen": {
+  "credit": "Tony Barnard, Los Angeles Times",
+  "file": "Q115055.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:David_Geffen.jpg",
+  "wikidata": "Q115055"
+ },
  "David Gelernter": {
   "credit": "Repdan",
   "file": "Q92680.jpg",
@@ -86,6 +246,30 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:David_Gelernter.jpg",
   "wikidata": "Q92680"
+ },
+ "David Gross": {
+  "credit": "LANL",
+  "file": "Q40262.jpg",
+  "license": "Attribution",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:David_Gross_LANL.jpg",
+  "wikidata": "Q40262"
+ },
+ "David Rockefeller": {
+  "credit": "Gotfryd, Bernard, photographer",
+  "file": "Q11239.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:David_Rockefeller,_1984_(cropped).jpg",
+  "wikidata": "Q11239"
+ },
+ "Demi Moore": {
+  "credit": "Gabriel Hutchinson",
+  "file": "Q43044.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Demi_Moore_at_the_2026_Cannes_Film_Festival_(cropped).jpg",
+  "wikidata": "Q43044"
  },
  "Donald Trump": {
   "credit": "Daniel Torok",
@@ -95,6 +279,22 @@
   "source": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025)_(3x4).jpg",
   "wikidata": "Q22686"
  },
+ "Donna Karan": {
+  "credit": "Colleen Sturtevant",
+  "file": "Q464497.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Donna_Karan_2025.jpg",
+  "wikidata": "Q464497"
+ },
+ "Dustin Hoffman": {
+  "credit": "Sara Komatsu",
+  "file": "Q42930.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dustin_Hoffman_at_the_2025_Toronto_International_Film_Festival._02_(cropped).jpg",
+  "wikidata": "Q42930"
+ },
  "Ehud Barak": {
   "credit": "Adi Cohen Zedek (עדי כהן צדק)",
   "file": "Q125731.jpg",
@@ -103,6 +303,30 @@
   "source": "https://commons.wikimedia.org/wiki/File:Ehud_Barak_2016_-_Herzliya_Conference_2016_3015_(cropped).jpg",
   "wikidata": "Q125731"
  },
+ "Ehud Olmert": {
+  "credit": "State Department photo by Michael Gross",
+  "file": "Q93181.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Clinton_and_Olmert_2009_(cropped).png",
+  "wikidata": "Q93181"
+ },
+ "Eli Broad": {
+  "credit": "Jeremiah Garcia",
+  "file": "Q1139602.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eli_Broad_(cropped).jpg",
+  "wikidata": "Q1139602"
+ },
+ "Elle Macpherson": {
+  "credit": "Eva Rinaldi",
+  "file": "Q224097.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Elle_Macpherson_2011.jpg",
+  "wikidata": "Q224097"
+ },
  "Elon Musk": {
   "credit": "Gage Skidmore",
   "file": "Q317521.jpg",
@@ -110,6 +334,14 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(54816836217)_(cropped_2)_(b).jpg",
   "wikidata": "Q317521"
+ },
+ "Eric Schmidt": {
+  "credit": "Charles Haynes",
+  "file": "Q92747.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eric_E_Schmidt,_2005_(looking_left).jpg",
+  "wikidata": "Q92747"
  },
  "Flavio Briatore": {
   "credit": "Minerva97",
@@ -135,6 +367,30 @@
   "source": "https://commons.wikimedia.org/wiki/File:George_John_Mitchell.jpg",
   "wikidata": "Q368920"
  },
+ "Gerard 't Hooft": {
+  "credit": "Wammes Waggel",
+  "file": "Q184592.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gerard_%27t_Hooft.jpg",
+  "wikidata": "Q184592"
+ },
+ "Ghislaine Maxwell": {
+  "credit": "Ghislaine Maxwell",
+  "file": "Q5556756.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ghislaine_Maxwell_(cropped).jpg",
+  "wikidata": "Q5556756"
+ },
+ "Glenn Dubin": {
+  "credit": "Psmckiernan",
+  "file": "Q16189009.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:GlennDubin.jpg",
+  "wikidata": "Q16189009"
+ },
  "Graydon Carter": {
   "credit": "David Shankbone",
   "file": "Q5598301.jpg",
@@ -151,6 +407,30 @@
   "source": "https://commons.wikimedia.org/wiki/File:Hardeep_Singh_Puri_-_2018_(45176824921)_(cropped).jpg",
   "wikidata": "Q5655835"
  },
+ "Henry Kissinger": {
+  "credit": "U.S. Department of State from United States",
+  "file": "Q66107.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Henry_A._Kissinger,_U.S._Secretary_of_State,_1973-1977.jpg",
+  "wikidata": "Q66107"
+ },
+ "Hillary Clinton": {
+  "credit": "United States Department of State",
+  "file": "Q6294.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg",
+  "wikidata": "Q6294"
+ },
+ "Howard Lutnick": {
+  "credit": "Daniel Torok",
+  "file": "Q16194176.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Howard_Lutnick_2025.jpg",
+  "wikidata": "Q16194176"
+ },
  "Ira Magaziner": {
   "credit": "ICANN",
   "file": "Q3915969.jpg",
@@ -158,6 +438,14 @@
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:ICANN_History_Project_Interview_with_Ira_Magaziner_(102E)_37s.jpg",
   "wikidata": "Q3915969"
+ },
+ "Ivana Trump": {
+  "credit": "By Christopherpeterson at English Wikipedia, CC BY 3.0, https://commons.wikimedia.org/w/index.php?curid=3071583",
+  "file": "Q242351.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ivana_Trump_cropped_retouched.jpg",
+  "wikidata": "Q242351"
  },
  "Jack Lang": {
   "credit": "Osmar Arouck",
@@ -183,6 +471,30 @@
   "source": "https://commons.wikimedia.org/wiki/File:Jay_Lefkowitz.jpg",
   "wikidata": "Q6166846"
  },
+ "Jeff Bezos": {
+  "credit": "Seattle City Council from Seattle",
+  "file": "Q312556.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos_at_Amazon_Spheres_Grand_Opening_in_Seattle_-_2018_(39074799225)_(cropped).jpg",
+  "wikidata": "Q312556"
+ },
+ "Jeff Koons": {
+  "credit": "Bengt Oberger",
+  "file": "Q297525.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jeff_Koons_01.JPG",
+  "wikidata": "Q297525"
+ },
+ "Jeffrey Epstein": {
+  "credit": "State of Florida",
+  "file": "Q2904131.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Epstein_2013_mugshot.jpg",
+  "wikidata": "Q2904131"
+ },
  "Jes Staley": {
   "credit": "Prime Minister's Office",
   "file": "Q6185687.jpg",
@@ -191,6 +503,14 @@
   "source": "https://commons.wikimedia.org/wiki/File:The_CEO,_Barclays,_Mr._Jes_Staley_calling_on_the_Prime_Minister,_Shri_Narendra_Modi,_in_New_Delhi_on_July_20,_2016_(cropped).jpg",
   "wikidata": "Q6185687"
  },
+ "Joan Rivers": {
+  "credit": "Harry Langdon",
+  "file": "Q240933.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Joan_Rivers_1987.jpg",
+  "wikidata": "Q240933"
+ },
  "John Brockman": {
   "credit": "nrkbeta",
   "file": "Q1314332.jpg",
@@ -198,6 +518,14 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:John_Brockman_at_DLD.jpg",
   "wikidata": "Q1314332"
+ },
+ "John Cleese": {
+  "credit": "Miguel Discart & Kiri Karma",
+  "file": "Q25014.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Cleese_2026.jpg",
+  "wikidata": "Q25014"
  },
  "Josh Harris": {
   "credit": "Josh Harris",
@@ -231,6 +559,46 @@
   "source": "https://commons.wikimedia.org/wiki/File:Kevin_Spacey-9243_(cropped).jpg",
   "wikidata": "Q25144"
  },
+ "Larry Ellison": {
+  "credit": "Oracle PR Hartmann Studios",
+  "file": "Q92759.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Larry_Ellison_picture.png",
+  "wikidata": "Q92759"
+ },
+ "Lawrence Krauss": {
+  "credit": "Jvangiel",
+  "file": "Q470468.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Laurence_Krauss.JPG",
+  "wikidata": "Q470468"
+ },
+ "Leon Botstein": {
+  "credit": "American Symphony Orchestra",
+  "file": "Q2905309.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leon_Botstein_conducting_portrait.jpg",
+  "wikidata": "Q2905309"
+ },
+ "Leonardo DiCaprio": {
+  "credit": "Raph_PH",
+  "file": "Q38111.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leonardo_DiCaprio_-_BFI_Southbank_3_(crop).jpg",
+  "wikidata": "Q38111"
+ },
+ "Les Moonves": {
+  "credit": "David Shankbone",
+  "file": "Q6531032.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Les_Moonves_at_the_2009_Tribeca_Film_Festival.jpg",
+  "wikidata": "Q6531032"
+ },
  "Les Wexner": {
   "credit": "Union20 at English Wikipedia",
   "file": "Q1675849.jpg",
@@ -247,6 +615,30 @@
   "source": "https://commons.wikimedia.org/wiki/File:Loretta_A._Preska.jpg",
   "wikidata": "Q49672"
  },
+ "Mark Epstein": {
+  "credit": "@notuitionever",
+  "file": "Q108187195.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cooper_Union_Board_of_Trustees_Chairman_Mark_Epstein_Addresses_the_Cooper_Community.jpg",
+  "wikidata": "Q108187195"
+ },
+ "Mark Zuckerberg": {
+  "credit": "The White House",
+  "file": "Q36215.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg",
+  "wikidata": "Q36215"
+ },
+ "Martin Nowak": {
+  "credit": "NBeale at English Wikipedia",
+  "file": "Q87451.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Martin_A._Nowak.jpg",
+  "wikidata": "Q87451"
+ },
  "Marvin Minsky": {
   "credit": "The original uploader was Sethwoodworth at English Wikipedia.",
   "file": "Q204815.jpg",
@@ -254,6 +646,22 @@
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb_(3x4_cropped).jpg",
   "wikidata": "Q204815"
+ },
+ "Michael Baden": {
+  "credit": "Shawn Prez",
+  "file": "Q6828346.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_Baden_in_2023.png",
+  "wikidata": "Q6828346"
+ },
+ "Michael Jackson": {
+  "credit": "Matthew Rolston; Distributed by Epic Records",
+  "file": "Q2831.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg",
+  "wikidata": "Q2831"
  },
  "Michael Wolff": {
   "credit": "Financial Times",
@@ -295,6 +703,14 @@
   "source": "https://commons.wikimedia.org/wiki/File:Nathan_Wolfe_2011_Shankbone.JPG",
   "wikidata": "Q15438588"
  },
+ "Nicholas Christakis": {
+  "credit": "Paul Schnaittacher",
+  "file": "Q1094336.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nicholas_Christakis.jpg",
+  "wikidata": "Q1094336"
+ },
  "Nicholas Negroponte": {
   "credit": "Gin Kai, U.S. Naval Academy, Photographic Studio",
   "file": "Q92601.jpg",
@@ -302,6 +718,30 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Nicholas_Negroponte_USNA_20090415_cropped.jpg",
   "wikidata": "Q92601"
+ },
+ "Paul Allen": {
+  "credit": "Miles Harris",
+  "file": "Q162005.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Paul_G._Allen_(cropped).jpg",
+  "wikidata": "Q162005"
+ },
+ "Peter Attia": {
+  "credit": "Jop van Velthuis",
+  "file": "Q23712954.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2025_Peter_Attia_(cropped).jpg",
+  "wikidata": "Q23712954"
+ },
+ "Peter Gabriel": {
+  "credit": "MerleEllaPatsy",
+  "file": "Q175195.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_Gabriel,_Denver_2023.jpg",
+  "wikidata": "Q175195"
  },
  "Peter Mandelson": {
   "credit": "World Economic Forum from Cologny, Switzerland",
@@ -327,6 +767,22 @@
   "source": "https://commons.wikimedia.org/wiki/File:Prince_Andrew,_Duke_of_York_(cropped).jpg",
   "wikidata": "Q153330"
  },
+ "Ralph Fiennes": {
+  "credit": "Dick Thomas Johnson from Tokyo, Japan",
+  "file": "Q28493.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ralph_Fiennes_from_%22The_White_Crow%22_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2018_(31747095048).jpg",
+  "wikidata": "Q28493"
+ },
+ "Ralph Lauren": {
+  "credit": "Arnaldo Anaya-Lucca",
+  "file": "Q296647.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ralph_Lauren_2013.jpg",
+  "wikidata": "Q296647"
+ },
  "Reid Hoffman": {
   "credit": "U.S. Secretary of Defense",
   "file": "Q211098.jpg",
@@ -342,6 +798,22 @@
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:5.3.10RichardBransonByDavidShankbone.jpg",
   "wikidata": "Q194419"
+ },
+ "Richard Dawkins": {
+  "credit": "Steve Jurvetson",
+  "file": "Q44461.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dinner_with_Richard_Dawkins_and_CFI..._like_a_candle_in_the_dark.jpg",
+  "wikidata": "Q44461"
+ },
+ "Robert De Niro": {
+  "credit": "Harald Krichel",
+  "file": "Q36949.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Robert_de_Niro_Cannes_Film_Festival_(3x4_cropped).jpg",
+  "wikidata": "Q36949"
  },
  "Robert F. Kennedy Jr.": {
   "credit": "U.S. Department of Health and Human Services",
@@ -359,6 +831,14 @@
   "source": "https://commons.wikimedia.org/wiki/File:Robert_Maxwell_1989.jpg",
   "wikidata": "Q333468"
  },
+ "Robert Mueller": {
+  "credit": "Federal Bureau of Investigation",
+  "file": "Q715156.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Director_Robert_S._Mueller-_III.jpg",
+  "wikidata": "Q715156"
+ },
  "Robert Trivers": {
   "credit": "Lois Nelson",
   "file": "Q918334.jpg",
@@ -367,6 +847,38 @@
   "source": "https://commons.wikimedia.org/wiki/File:Robert_Trivers_speaking_at_University_of_California,_Santa_Cruz_(1978)_(cropped).jpg",
   "wikidata": "Q918334"
  },
+ "Ronald Perelman": {
+  "credit": "David Shankbone",
+  "file": "Q557049.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ron_Perelman_Shankbone_2009_Vanity_Fair.jpg",
+  "wikidata": "Q557049"
+ },
+ "Rupert Murdoch": {
+  "credit": "Eva Rinaldi",
+  "file": "Q53944.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rupert_Murdoch_-_Flickr_-_Eva_Rinaldi_Celebrity_and_Live_Music_Photographer.jpg",
+  "wikidata": "Q53944"
+ },
+ "Sergey Brin": {
+  "credit": "The White House",
+  "file": "Q92764.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_DC_Summit_2026_(cropped).jpg",
+  "wikidata": "Q92764"
+ },
+ "Seth Lloyd": {
+  "credit": "Dmitry Rozhkov",
+  "file": "Q92941.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Seth_Lloyd.jpg",
+  "wikidata": "Q92941"
+ },
  "Soon-Yi Previn": {
   "credit": "David Shankbone",
   "file": "Q1140914.jpg",
@@ -374,6 +886,14 @@
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Soon_Yi_Previn_at_the_Tribeca_Film_Festival.jpg",
   "wikidata": "Q1140914"
+ },
+ "Stephen Hawking": {
+  "credit": "NASA",
+  "file": "Q17714.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Stephen_Hawking.StarChild.jpg",
+  "wikidata": "Q17714"
  },
  "Stephen Kosslyn": {
   "credit": "PARIMAL AND PRAMOD CHAUDHARI CENTER FOR LEARNING AND TEACHING (PPCCLT)",
@@ -391,6 +911,14 @@
   "source": "https://commons.wikimedia.org/wiki/File:Steven_Pinker_in_2023_A_04_(cropped).jpg",
   "wikidata": "Q212730"
  },
+ "Steven Spielberg": {
+  "credit": "Raph_PH",
+  "file": "Q8877.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Steven_Spielberg_2025.jpg",
+  "wikidata": "Q8877"
+ },
  "Thomas Massie": {
   "credit": "House Creative Services",
   "file": "Q2426031.jpg",
@@ -399,6 +927,38 @@
   "source": "https://commons.wikimedia.org/wiki/File:Massie_Thomas_119th_Congress_(cropped_2).jpg",
   "wikidata": "Q2426031"
  },
+ "Tom Ford": {
+  "credit": "nicolas genin from Paris, France",
+  "file": "Q318149.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tom_Ford_cropped_2009.jpg",
+  "wikidata": "Q318149"
+ },
+ "Tony Blair": {
+  "credit": "Pavel Golovkin",
+  "file": "Q9545.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tony_Blair_2010_(cropped).jpg",
+  "wikidata": "Q9545"
+ },
+ "Tony Randall": {
+  "credit": "",
+  "file": "Q286717.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:1976_Tony_Randall.jpg",
+  "wikidata": "Q286717"
+ },
+ "Vera Wang": {
+  "credit": "David Shankbone",
+  "file": "Q230728.jpg",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vera_Wang_2009_portrait_Tribeca.jpg",
+  "wikidata": "Q230728"
+ },
  "Vicky Ward": {
   "credit": "Chloe Crespi",
   "file": "Q15453149.jpg",
@@ -406,6 +966,14 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Vicky-ward-author-photo.jpg",
   "wikidata": "Q15453149"
+ },
+ "Walter Cronkite": {
+  "credit": "Rob Bogaerts for Anefo",
+  "file": "Q31073.jpg",
+  "license": "CC BY-SA 3.0 nl",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Walter_Cronkite_(1985).jpg",
+  "wikidata": "Q31073"
  },
  "William Barr": {
   "credit": "The United States Department of Justice",
