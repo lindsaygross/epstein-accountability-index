@@ -2,7 +2,7 @@
 
 **Live site:** https://lindsaygross.me/epstein-accountability-index/ (static, served by GitHub Pages once Pages is enabled for this repo; see [Hosting](#hosting))
 
-> **December 2026 update.** The site is now a static export, so it needs no server. Consequence labels were re-checked against published reporting through 30 Dec 2026, and a sourced timeline of events since the release was added. The raw registry has 1,263 extracted names; the site publishes a score for the 491 that are identifiable people with a measurable footprint, and lists 65 survivors, investigators, prosecutors, judges, counsel, journalists and legislators for context without a score (`data/processed/context_roles.json`). The original Cloud Run deployment is retired.
+> **December 2026 update.** The site is now a static export, so it needs no server. Consequence labels were re-checked against published reporting through 30 Dec 2026, and a sourced timeline of events since the release was added. The raw registry has 1,263 extracted names; the site publishes a score for the 486 that are identifiable people with a measurable footprint, and lists 70 survivors, investigators, prosecutors, judges, counsel, journalists and legislators for context without a score (`data/processed/context_roles.json`). The original Cloud Run deployment is retired.
 
 
 **White Paper**: https://docs.google.com/document/d/1wkXUOo-BXnn0kI2f1_4g1x1zsEUOykprVHxX1lAG3O8/edit?usp=sharing
